@@ -1,0 +1,2855 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage{booktabs,array,multirow}
+\usepackage{microtype}
+\usepackage[left=0.64in,right=0.64in,top=0.58in,bottom=0.58in]{geometry}
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{7.5pt plus 2pt minus 1.5pt}{3pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{5pt plus 1.5pt minus 1pt}{2pt plus 1pt}
+\titlespacing*{\paragraph}{0pt}{3pt plus 1pt minus 1pt}{0.55em}
+\linespread{0.93}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{NavyLink}{RGB}{24,64,122}
+\definecolor{TileBlue}{RGB}{215,232,248}
+\definecolor{TileGreen}{RGB}{216,240,220}
+\definecolor{TileOrange}{RGB}{252,232,208}
+\definecolor{TilePurple}{RGB}{234,220,245}
+\definecolor{FrameGray}{RGB}{90,98,108}
+\definecolor{CrimsonAccent}{RGB}{168,36,42}
+\usepackage[colorlinks=true,linkcolor=NavyLink,citecolor=NavyLink,urlcolor=NavyLink]{hyperref}
+
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\floatsep}{5pt plus 2pt minus 2pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3.5pt}
+\setlength{\belowcaptionskip}{1.5pt}
+\setlength{\abovedisplayskip}{4pt plus 1.5pt minus 1.5pt}
+\setlength{\belowdisplayskip}{4pt plus 1.5pt minus 1.5pt}
+\setlength{\abovedisplayshortskip}{2.5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayshortskip}{2.5pt plus 1pt minus 1pt}
+
+\newtheoremstyle{cmpplain}{4.5pt plus 1.5pt minus 1pt}{4.5pt plus 1.5pt minus 1pt}{\itshape}{}{\bfseries}{.}{0.5em}{}
+\newtheoremstyle{cmpdef}{4.5pt plus 1.5pt minus 1pt}{4.5pt plus 1.5pt minus 1pt}{\normalfont}{}{\bfseries}{.}{0.5em}{}
+\newtheoremstyle{cmprem}{4pt plus 1pt minus 1pt}{4pt plus 1pt minus 1pt}{\normalfont}{}{\itshape}{.}{0.5em}{}
+\theoremstyle{cmpplain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{cmpdef}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{cmprem}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont\topsep3.5\p@\@plus1.5\p@\relax\trivlist\item[\hskip\labelsep\itshape#1\@addpunct{.}]\ignorespaces}{\popQED\endtrivlist\@endpefalse}
+\makeatother
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+
+\title{\vspace{-1.4em}\large\textbf{Zero-Exception Many-Body Hardy Inequalities, Sharp Local Exclusion,\\and Global \texorpdfstring{$C^{0,2/3}$}{C\textasciicircum(0,2/3)} Regularity for Two-Dimensional Abelian Anyons}}
+\author{Jouni Helminen}
+\date{December 2026\vspace{-1.0em}}
+
+\begin{document}
+\setlength{\emergencystretch}{2em}
+\maketitle
+
+\begin{abstract}
+\noindent We resolve four interconnected quantitative problems for ideal two-dimensional Abelian anyons with
+statistics parameter $\alpha \in \R$. First, we complete the \emph{two-sided regularization
+obstruction}: alongside the $+2\pi/\ln(1/a)$ hard-core Bose overshoot that traps hard-core
+transfers at $O(1/\ln(2+d^{-1}))$, \emph{every} bounded $g=0$ vector-potential smearing of radius
+$R>0$ suffers a dual $-\Omega(1/\ln(1/R))$ undershoot peak ($2.066419/\ln(1/R)$ for disk smearing),
+whereas $g=2$ Pauli smearing cancels $R^{2\alpha}$ identically to $O(R^2)$ uniformly in $\alpha\in[0,1]$.
+Second, dilating Gabriel-shrunk regions $\cV_{ij}(\gamma)$ into $\gamma\in(2/\sqrt{3},2)$ induces a
+nearest-neighbor tree contraction $\lambda_\gamma<1$ with exact $4$-ary branching factor $\le 4$,
+proving the first zero-exception full nearest-neighbor ($C_{\mathrm{H},1}=0.034301$, $+51.7\%$ via
+depth-$1$ $4$-ary counting, with asymptotic window $C_{\mathrm{H},1}^*(N,\alpha)\in[0.034301,1]$)
+and linear-in-$\alpha$ second-nearest-neighbor ($C_{\mathrm{H},2}=1.9735\times 10^{-4}$, $2.26\times$
+via depth-$2$ $4$-ary counting) magnetic Hardy inequalities, together with
+$\Omega(\sqrt{n})$ breakdown at $\gamma=2/\sqrt{3}$ and sharpness of $2\alpha^2/5$. Third, we
+climb a complete quantitative global regularity ladder for the ideal thermodynamic energy density
+$c(\alpha) = e_{0,\alpha}(1)$ on all of $\R$: direct \emph{two-sided truncated chiral Jastrow
+intertwining} yields log-free global $C^{0,1/3}(\R)$ (alongside a sharp $\frac{4}{\pi^2}$ annular
+logarithmic Hardy inequality, an exact $\frac{1}{4}$ disk mass-loss bound, and a bosonic-clump
+$\Omega(n^2)$ wall); combining the subharmonic mean-value inequality for $|z|^{-1}$ with Lieb's
+sharp 2D Hardy--Littlewood--Sobolev constant $2\sqrt{\pi}$ proves \emph{universal log-free 2D
+Coulomb--Hardy inequalities} ($\sum_j |A_j|^2 \le 16 n\sum_k \rho_k^{-2}$ and
+$24\sum_k \rho_k^{-2} + 64 n\sum_k (r_k^{(2)})^{-2}$), yielding global $C^{0,1/2}(\R)$ in five
+lines; and pairing Coulomb--Hardy with \emph{exact pointwise parallelogram second-difference
+cancellation} and \emph{one-sided Zygmund dyadic telescoping} shatters the $1/2$ barrier to
+\textbf{log-free global $C^{0,2/3}(\R)$ regularity}
+$|c(\alpha)-c(\beta)| \le A_{2/3}\bar{\gamma}^{1/3}|\alpha-\beta|^{2/3} + A_1\min(|\alpha-\beta|,1)$
+on all of $\R$ (preserving exact Lipschitz $O(|\alpha|)$ at bosons, with explicit two-sided bosonic
+V-cusp $1.84895 \le \liminf_{\delta\downarrow 0} c(\delta)/\delta \le \limsup_{\delta\downarrow 0} c(\delta)/\delta \le 33.352$
+giving non-$C^1$ slope jump $\Delta c'(2k) \ge 3.6979$ at every $2k\in 2\Z$ and ruling out two-sided
+$o(|\delta|)$ Zygmund regularity on $\R$) and \textbf{optimal, unimprovable log-free global
+$C^{0,1/2}(\R)$ regularity} ($C^{0,2/3}_{\mathrm{loc}}(\R\setminus 2\Z)$) of the harmonic-trap
+local-density prefactor $\frac{4}{3\sqrt{\pi}}\sqrt{c(\alpha)}$, backed by exact hexagonal-disk,
+Stokes, and free-fermion Weyl obstructions establishing $2/3$ as the structural optimum of unscreened
+finite-box trial-state transfers. Fourth, a four-line Bessel Neumann bound, rank-1
+Weinstein--Aronszajn reduction ($n=2,3,4$), and an eight-line $2\times 2$ induction ($n\ge 5$) yield
+$E^{\cN}_{0,\alpha}(n,1)\ge 0.63461\,\alpha(n-1)_+$ and $\kappa_0\ge 0.15865$ ($17.27\times$
+Lundholm--Seiringer uniformly; $201.2\times$ as $\alpha\downarrow 0$), producing via
+multiplicity-$4$ Besicovitch covering and an exact $\frac{9}{8}$ Poincar\'e--$L^1$ Sobolev bound
+explicit Lieb--Thirring constants $C_{\mathrm{LT}}(\alpha)\ge 0.01806\,\alpha$ and
+$C_{\mathrm{LT}}^{(1)}(\alpha)\ge 1.209\times 10^{-3}\alpha^2$ (upgraded from $7.986\times 10^{-4}\alpha^2$),
+the harmonic-trap bound $E^{\mathrm{osc}}_{N,\alpha}\ge 0.1011\sqrt{\alpha}\,\omega N^{3/2}$, and a
+scale-free zero-log layer-cake pair bound. Across two standalone Lean~4.36.0 / Mathlib modules
+totaling $5{,}286$ lines ($87$ zero-\texttt{sorry} theorems and lemmas; \texttt{leanchecker} and
+\texttt{lean-forge} \texttt{[CLEAN]}, standard axioms only), we formally machine-check all
+algebraic, geometric, ODE, covering, Wirtinger, Frullani, Coulomb--Hardy combinatorial,
+box-balance, Zygmund telescoping, and sharpness steps (taking standard analytic PDE/HLS bounds such
+as Lieb's sharp 2D HLS norm and Lundholm--Seiringer's linear upper bound as explicit hypotheses),
+supplemented by independent symbolic and numerical audits.
+\end{abstract}
+
+\noindent\textbf{Keywords:} two-dimensional anyons; magnetic Hardy inequalities; 2D Coulomb--Hardy
+inequalities; Hardy--Littlewood--Sobolev inequality; local exclusion principle; Lieb--Thirring
+inequalities; chiral Jastrow intertwining; Zygmund semi-concavity; global H\"older regularity.\\
+\textbf{MSC (2020):} Primary 81V27, 82B10; Secondary 81V70, 81Q10, 35P15.
+
+\section{Introduction and Main Theorems}
+\label{sec:intro}
+
+\subsection{Model, Notation, and Historical Context}
+
+Identical quantum particles confined to $\R^2$ admit fractional exchange statistics indexed by
+a real parameter $\alpha \in \R$, continuously interpolating between bosons ($\alpha \in 2\Z$) and
+spinless fermions ($\alpha \in 2\Z + 1$)~\cite{LeinaasMyrheim1977,Wilczek1982}. In the magnetic
+gauge representation on the permutation-symmetric Hilbert space $L^2_{\mathrm{sym}}(\Omega^N)$
+(for $\Omega = \R^2$ or an open square $Q_b = (0,b)^2$, in units $\hbar^2/(2m) = 1$), the
+statistical interaction is carried by the singular Aharonov--Bohm covariant gradient
+\begin{equation}
+  \label{eq:covariant}
+  D_j^\alpha := -i\nabla_{x_j} + \alpha A_j(X),
+  \qquad
+  A_j(X) := \sum_{k \neq j} A(x_j - x_k),
+  \qquad
+  A(x) := \frac{x^\perp}{|x|^2},
+  \quad x^\perp := (-x_2, x_1),
+\end{equation}
+for $X = (x_1,\dots,x_N) \in (\R^2)^N \setminus \Delta_N$, where
+$\Delta_N := \{X \in (\R^2)^N : x_i = x_j \text{ for some } i < j\}$ denotes the collision diagonal.
+We write
+\begin{equation}
+  \label{eq:forms}
+  T_\alpha[\Psi] := \sum_{j=1}^N \int_{\R^{2N}} |D_j^\alpha \Psi(X)|^2 \, dX,
+  \qquad
+  q_\alpha[\Psi] := \sum_{j=1}^n \int_{Q_b^n} |D_j^\alpha \Psi(X)|^2 \, dX
+\end{equation}
+for the ideal kinetic quadratic forms on $\R^{2N}$ and on the box $Q_b^n$, with Dirichlet core
+$\cC^{\cD}(n,b) := C_c^\infty(Q_b^n \setminus \Delta_n) \cap L^2_{\mathrm{sym}}(Q_b^n)$ (and
+$\cC^{\cD}(\R^{2N}) := C_c^\infty(\R^{2N} \setminus \Delta_N) \cap L^2_{\mathrm{sym}}(\R^{2N})$)
+and Neumann/Dirichlet form domains $\cQ^{\cN}_{0,\alpha}(n,b)$, $\cQ^{\cD}_{0,\alpha}(n,b)$, and
+$\cQ_{0,\alpha}(\R^{2N})$ constructed by closure as in~\cite{LundholmSolovej2014,LundholmSeiringer2018,AFS2026}.
+The associated ideal finite-box ground-state energies are
+\[
+  E^{\cB}_{0,\alpha}(n,b) := \inf\big\{ q_\alpha[\Psi] : \Psi \in \cQ^{\cB}_{0,\alpha}(n,b),\; \|\Psi\|_2 = 1 \big\},
+  \qquad \cB \in \{\cD, \cN\},
+\]
+with $E^{\cB}_{0,\alpha}(0,b) = 0$. Scaling, conjugation, and $2$-periodicity yield
+$E^{\cB}_{0,\alpha}(n,b) = b^{-2} E^{\cB}_{0,\alpha}(n,1)$ and
+$E^{\cB}_{0,\alpha+2}(n,b) = E^{\cB}_{0,-\alpha}(n,b) = E^{\cB}_{0,\alpha}(n,b)$.
+The one-particle density of a normalized state $\Psi \in \cQ_{0,\alpha}(\R^{2N})$ is
+$\rho_\Psi(x) := N\int_{\R^{2(N-1)}} |\Psi(x, x_2, \dots, x_N)|^2 \, dx_2\cdots dx_N$
+($\int_{\R^2} \rho_\Psi = N$). For $X \in (\R^2)^N \setminus \Delta_N$, we denote by
+$\rho_j(X) := \min_{k \neq j} |x_j - x_k|$ the nearest-neighbor distance of particle $j$, by
+$r_j^{(2)}(X)$ ($N \ge 3$) its second-nearest-neighbor distance, and by
+$\rho(X) := \min_{1 \le j \le N} \rho_j(X)$ the global closest-pair distance.
+
+Three foundational advances frame our work. First, Lundholm and
+Solovej~\cite{LundholmSolovej2013a,LundholmSolovej2013b,LundholmSolovej2014} established the
+first many-body magnetic Hardy inequality
+$T_\alpha[\Psi] \ge c_{\mathrm{LSol}}\alpha_N^2 \int \sum_{j=1}^N \rho_j(X)^{-2}|\Psi|^2\,dX$ and
+a corresponding Lieb--Thirring inequality, both carrying
+$\alpha_N := \min_{0\le p \le N-2}\dist((2p+1)\alpha,2\Z)$, which vanishes at every
+even-numerator rational ($\alpha = 2/3, 2/5, 4/5, \dots$) and collapses to $0$ as $N\to\infty$
+at every irrational $\alpha$. Second, Lundholm and Seiringer~\cite{LundholmSeiringer2018} closed
+the zero-exception \emph{existence} gap for the Lieb--Thirring inequality and extensive fermionic
+energy scale across all $\alpha \in (0,1]$ (see also Larson--Lundholm~\cite{LarsonLundholm2018}
+for extended anyons), proving via a two- and three-body Poincar\'e--Wirtinger local exclusion
+principle that $E^{\cN}_{0,\alpha}(n,1) \ge c_{\mathrm{LS}}(\alpha)(n-1)_+$ with
+$c_{\mathrm{LS}}(\alpha) = \frac{0.147}{4}\alpha = 0.03675\,\alpha$, $c(\alpha) \ge \kappa_0\alpha$
+with $\kappa_0 = \frac{0.147}{16} = 0.0091875$, and $E^{\cD}_{0,\alpha}(n,1) \le C_2(n+\alpha n^2)$.
+Third, Ataei, Fournais, and Solovej~\cite{AFS2026} proved existence, Dirichlet/Neumann
+independence, and qualitative joint continuity of the canonical thermodynamic limit
+$e_{a,\alpha}(\rho)$ (with $e_{0,\alpha}(\rho) = c(\alpha)\rho^2$, $c(0)=0$, $c(1)=2\pi$). Our
+companion paper~\cite{Helminen2026} upgraded~\cite{AFS2026} quantitatively, proving Weyl-sharp
+ideal boundary rates
+\begin{equation}
+  \label{eq:weyl-companion}
+  0 \le E^{\cD}_{0,\alpha}(n,1) - c(\alpha) n^2 \le C_W\big(\alpha^{1/2} n^{3/2} + n\big)
+  \qquad \forall \alpha \in [0,1],\; \forall n \ge 1,
+\end{equation}
+a Gabriel-shrunk ($\gamma = 2/\sqrt{3}$, max degree $\le 5$) closest-pair Hardy inequality
+($2\alpha^2/5$, zero rational exceptions), power-law hard-core removal, local H\"older regularity
+$c \in C^{0,\theta(\alpha_0)}_{\mathrm{loc}}(\R\setminus 2\Z)$ ($\theta = 1/5$ at fermions,
+$1/6$ at $\alpha=2/3$, $1/7$ at semions), and the global modulus $O(1/\ln(2+|\alpha-\beta|^{-1}))$.
+
+Three sharp quantitative problems remained open: (i) breaking the $1/\ln(1/d)$ global continuity
+barrier near bosons $\alpha = 0$ (which~\cite[Remark~6.7]{Helminen2026} showed is insurmountable
+for any hard-core regularization route due to Lieb--Yngvason's $e_{a,0}(1)\sim 2\pi/\ln(1/a)$~\cite{LiebYngvason2001});
+(ii) establishing zero-exception \emph{full nearest-neighbor} ($\sum_{j=1}^N \rho_j(X)^{-2}$) and
+\emph{second-nearest-neighbor} many-body magnetic Hardy inequalities free of $\alpha_N$-zeros; and
+(iii) closing the $684\times$ gap between Lundholm--Seiringer's $\kappa_0 = 0.0091875$ and the
+fermionic scale $2\pi$ while computing explicit zero-exception Lieb--Thirring constants.
+
+\begin{table}[t]
+\centering
+\caption{Summary of main results compared with prior benchmarks~\cite{LundholmSolovej2013a,LundholmSeiringer2018,AFS2026,Helminen2026}.}
+\label{tab:main-comparison}
+\scriptsize
+\renewcommand{\arraystretch}{0.92}
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Problem / Quantity & Best Prior Result & Present Work \\
+\midrule
+Global regularity of $\alpha \mapsto c(\alpha)$ on $\R$
+  & $O(1/\ln(2 + d^{-1}))$~\cite{Helminen2026} (cont.~\cite{AFS2026})
+  & \textbf{Global $C^{0,2/3}(\R)$}: $\le A_{2/3}\bar{\gamma}^{1/3} d^{2/3} + A_1\min(d,1)$ (Thm.~\ref{thm:global-two-thirds}) \\
+Local H\"older exp.\ at $\alpha_0 = \frac{1}{2}, \frac{2}{3}, 1$
+  & $\frac{1}{7}, \frac{1}{6}, \frac{1}{5}$ ($\sup \frac{2\alpha_0}{6\alpha_0+\sqrt{5}}$)~\cite{Helminen2026}
+  & Uniform $\mathbf{2/3}$ on all of $\R$ (ladder $\frac{1}{3} \to \frac{1}{2} \to \frac{2}{3}$) \\
+Bounded $g = 0$ flux smearing on $B(0,1)$
+  & Unresolved near $\alpha = 0$
+  & Universal $\Omega(1/\ln(1/R))$ peak ($\frac{2.0664}{\ln(1/R)}$, Thm.~\ref{thm:obstruction}) \\
+Full NN Hardy $\sum_{j=1}^N \rho_j(X)^{-2}$
+  & $c \alpha_N^2$~\cite{LundholmSolovej2013a} (zeros at $\alpha = \frac{2}{3},\dots$)
+  & Zero-exception $0.034301\,\alpha^2$ ($\forall N\ge 2, \alpha\in[0,1]$, Thms.~\ref{thm:full-hardy}, \ref{thm:four-ary-tree}) \\
+Full 2-NN linear Hardy $\sum_j (r_j^{(2)})^{-2}$
+  & Open without $\alpha_N$-zeros
+  & Zero-exception $1.9735\times 10^{-4}\,\mu_{\mathrm{Neu}}(\alpha)$ ($\forall N\ge 3$, Thms.~\ref{thm:full-hardy}, \ref{thm:four-ary-tree}) \\
+Universal 2D Coulomb--Hardy $\sum_j |A_j|^2$
+  & Uncontrolled without cutoff $R$
+  & $\le 16 n\sum_k \rho_k^{-2}$ and $\le 24\sum_k \rho_k^{-2} + 64 n\sum_k (r_k^{(2)})^{-2}$ (Thm.~\ref{thm:coulomb-hardy}) \\
+Local exclusion $E^{\cN}_{0,\alpha}(n,1) \ge c_1(\alpha)(n-1)_+$
+  & $c_{\mathrm{LS}}(\alpha) = 0.03675\,\alpha$~\cite{LundholmSeiringer2018}
+  & $c_1(\alpha) \ge 0.63461\,\alpha$ (elem.\ $0.59004\,\alpha$; $7.396\,\alpha$ as $\alpha\downarrow 0$) \\
+Homogeneous bound $\kappa_0 = \inf_\alpha c(\alpha)/\alpha$
+  & $\kappa_0 = 0.0091875$~\cite{LundholmSeiringer2018}
+  & $\kappa_0 \ge 0.15865$ ($17.27\times$ LS; $\liminf_{\alpha\downarrow 0}\ge 1.8489 = 201.2\times$) \\
+Zero-exception Lieb--Thirring $C_{\mathrm{LT}}(\alpha)$
+  & Qualitative existence~\cite{LundholmSeiringer2018}
+  & $0.01806\,\alpha$ (Route 2); $1.209\times 10^{-3}\alpha^2$ (Route 1, Thms.~\ref{thm:lt-trap}, \ref{thm:four-ary-tree}) \\
+Harmonic trap $E^{\mathrm{osc}}_{N,\alpha}$ \& LDA prefactor
+  & Qualitative / $\alpha_N$-restricted
+  & $\ge 0.1011\sqrt{\alpha}\,\omega N^{3/2}$; \textbf{sharp} $\sqrt{c}\in C^{0,1/2}(\R)$ \& V-cusp $\Delta c'(2k)\ge 3.6979$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Exact AFS-Independent vs.\ AFS-Dependent Scope~\cite{AFS2026}]
+\label{rem:afs-dependency-global}
+Table~\ref{tab:afs-scope} records the exact logical boundary relative to Ataei--Fournais--Solovej~\cite{AFS2026}
+(\texttt{arXiv:2612.39050v1}). Every finite-box, $\R^{2N}$, and $\liminf/\limsup$ functional
+inequality in this paper is \emph{100\% independent} of~\cite{AFS2026}; only writing the
+thermodynamic limit as a single canonical function $c(\alpha) = \lim_{n\to\infty} n^{-2} E^{\cD/\cN}_{0,\alpha}(n,1)$
+(and invoking the Weyl-sharp finite-box-to-limit bridge~\eqref{eq:weyl-companion}) uses~\cite{AFS2026}.
+\end{remark}
+
+\begin{table}[t]
+\centering
+\caption{Exact logical dependency audit relative to Ataei--Fournais--Solovej~\cite{AFS2026}.}
+\label{tab:afs-scope}
+\scriptsize
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}@{}}
+\toprule
+Dependency Class & Results in This Paper & Exact Logical Status \\
+\midrule
+\textbf{100\% Independent of~\cite{AFS2026}}
+  & Thms.~\ref{thm:obstruction}, \ref{thm:full-hardy}, \ref{thm:coulomb-hardy}, \ref{thm:wa-exclusion} (finite-box Neumann \& $\liminf$), \ref{thm:lt-trap}(i)--(ii) \& finite-$N$ (iii), \ref{thm:chiral-intertwining}, \ref{thm:annular-hardy}, \ref{thm:bosonic-vcusp} ($\liminf/\limsup$), \ref{thm:four-ary-tree}; Props.~\ref{prop:conformal-breakdown}--\ref{prop:pentagon-sharpness}, 5.3, 6.3
+  & Completely unconditional on $\R^{2N}$ and finite boxes $Q_b$ (and for $\liminf/\limsup$ as $n\to\infty$). \\
+\addlinespace[1.5pt]
+\textbf{Uses~\cite{AFS2026} solely for limit existence / D=N equality}
+  & Thms.~\ref{thm:global-two-thirds} \& \ref{thm:global-holder} stated for the single canonical limit $c(\alpha)$; canonical-limit wording of Thms.~\ref{thm:wa-exclusion}, \ref{thm:lt-trap}(iii), \ref{thm:bosonic-vcusp}
+  & Replaces $\liminf/\limsup$ by $c(\alpha) = \lim_{n\to\infty} n^{-2} E^{\cD/\cN}_{0,\alpha}(n,1)$ (with finite-$n$ bounds still unconditional). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Statements of the Main Theorems}
+
+Table~\ref{tab:main-comparison} summarizes the quantitative advances proved in this paper. We now
+state our six main theorems cleanly; their complete, self-contained proofs occupy
+Sections~\ref{sec:obstruction}--\ref{sec:wa-lt}.
+
+\begin{theorem}[Two-sided regularization obstruction and $g = 2$ Pauli cancellation]
+  \label{thm:obstruction}
+  Consider the relative two-body ideal anyon Dirichlet operator
+  $H_{0,\alpha} = (-i\nabla + \alpha A)^2$ on the unit disk $B(0,1) \subset \R^2$ (acting on
+  even-parity states $\psi(-x) = \psi(x)$), with ground-state energy $E_{0,\alpha} = j_{\alpha,1}^2$
+  for $\alpha \in [0,1]$.
+  \begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+    \item \emph{(Exact $g = 0$ disk-smearing peak.)} For the uniform disk-smeared vector potential
+    $A_R(x) := x^\perp \min(|x|^{-2}, R^{-2})$ ($0 < R < 1$) and lowest eigenvalue
+    $E^{\mathrm{ext}}_{R,\alpha}$ of $(-i\nabla + \alpha A_R)^2$ on $B(0,1)$, although
+    $E^{\mathrm{ext}}_{R,0} = E_{0,0}$ identically, the uniform approximation error satisfies
+    \begin{equation}
+      \label{eq:g0-exact-peak}
+      \sup_{\alpha \in (0,1]} \big(E_{0,\alpha} - E^{\mathrm{ext}}_{R,\alpha}\big)
+      = \frac{2(x_* - 1)}{J_1(j_{0,1})^2 \ln(1/R)}\big(1 + o(1)\big)
+      = \frac{2.066419\dots}{\ln(1/R)}\big(1 + o(1)\big)
+      \qquad (R \downarrow 0),
+    \end{equation}
+    attained along $\alpha_*(R) = \frac{x_*}{2\ln(1/R)}(1 + o(1))$, where $x_* \approx 1.2784645$ is
+    the unique positive root of $e^{x_*}(x_* - 1) = 1$.
+    \item \emph{(Universal no-go theorem for arbitrary bounded $g = 0$ regularizations.)} Let
+    $A_R : B(0,1) \to \R^2$ be \emph{any} measurable vector potential satisfying $A_R(x) = A(x)$ for
+    $R \le |x| < 1$ and $\|A_R\|_{L^\infty(B(0,R))} \le M/R$ ($M \ge 0$), and let $E^{(A_R)}_\alpha$
+    be the lowest even-parity Dirichlet eigenvalue of $(-i\nabla + \alpha A_R)^2$ on $B(0,1)$.
+    Then for all $R \in (0, e^{-1/2}]$,
+    \begin{equation}
+      \label{eq:g0-universal-nogo}
+      \sup_{\alpha \in (0,1]} \big(E_{0,\alpha} - E^{(A_R)}_\alpha\big)
+      \ge \frac{1}{J_1(j_{0,1})^2 \big(2\ln(1/R) + M^2\big)}
+      = \Omega\!\left(\frac{1}{\ln(1/R)}\right).
+    \end{equation}
+    \item \emph{(Exact $g = 2$ Pauli cancellation.)} Adding the $g = 2$ Pauli--Zeeman term
+    $+\alpha\operatorname{curl} A_R = +\frac{2\alpha}{R^2}\1_{|x|<R}$ yields the supersymmetric
+    chiral operator $H^{\mathrm{Pauli}}_{R,\alpha} = (D_1^{\alpha,R} + i D_2^{\alpha,R})^*(D_1^{\alpha,R} + i D_2^{\alpha,R})$,
+    whose zero-energy inner radial solution $u_{\mathrm{in}}(s) = e^{\alpha s^2/2}$ ($s = r/R$)
+    matches the ideal exterior logarithmic derivative $\eta_{\mathrm{in}}(\alpha) \equiv \alpha$
+    identically for all $\alpha \in [0,1]$, annihilating the $R^{2\alpha}$ error to all orders and
+    leaving $|E^{\mathrm{Pauli}}_{R,\alpha} - E_{0,\alpha}| = O(R^2)$ uniformly in $\alpha \in [0,1]$
+    ($O(R^{2+2\alpha})$ in $m=0$, $O(R^{4-2\alpha})$ in $m=-2$).
+  \end{enumerate}
+\end{theorem}
+
+Together with~\cite[Remark~6.7]{Helminen2026}, Theorem~\ref{thm:obstruction} establishes a complete
+\emph{two-sided regularization obstruction}: hard-core regularization ($a > 0$) overshoots by
+$+2\pi/\ln(1/a)$ at $\alpha = 0$, whereas every bounded $g = 0$ flux smearing undershoots by
+$-\Omega(1/\ln(1/R))$ at $\alpha_* \asymp 1/\ln(1/R)$. Part~(iii), however, reveals that singular
+short-range flux errors can be bypassed directly on the ideal core $\cC^{\cD}(n,b)$ without any
+regularization Hamiltonian. In Section~\ref{sec:global-holder}, two-sided truncated chiral Jastrow
+intertwining directly yields log-free global $C^{0,1/3}(\R)$ regularity
+(Theorem~\ref{thm:global-holder}); then, combining the zero-exception Hardy inequalities
+(Theorem~\ref{thm:full-hardy}) with universal 2D Coulomb--Hardy inequalities
+(Theorem~\ref{thm:coulomb-hardy}) and exact pointwise second-difference cancellation,
+Section~\ref{sec:two-thirds} doubles the global exponent to log-free $C^{0,2/3}(\R)$ and
+establishes unimprovable global $C^{0,1/2}(\R)$ regularity for $\sqrt{c(\alpha)}$.
+
+\begin{theorem}[One-sided Zygmund semi-concavity, log-free global $C^{0,2/3}(\R)$ regularity, and sharp $C^{0,1/2}(\R)$ for $\sqrt{c(\alpha)}$]
+  \label{thm:global-two-thirds}
+  Let $\tilde{\beta} := \dist(\beta, 2\Z) \in [0,1]$ and
+  $\bar{\gamma} := \max(\dist(\alpha, 2\Z), \dist(\beta, 2\Z)) \in [0,1]$, with uniform constants
+  $C_W, C_2 > 0$ from~\eqref{eq:weyl-companion} and~\cite{LundholmSeiringer2018},
+  $C_{\mathrm{H},1}, C_{\mathrm{H},2}$ from Theorem~\ref{thm:full-hardy}, and $\kappa_0$ from
+  Theorem~\ref{thm:wa-exclusion}.
+  \begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+    \item \emph{(Uniform log-free one-sided Zygmund semi-concavity on all of $\R$.)} For every
+    $\beta, \delta \in \R$ (interpreting $\delta^2/0 := +\infty$),
+    \begin{align}
+      c(\beta + \delta) + c(\beta - \delta) - 2 c(\beta)
+      &\le K_{\mathrm{NN}}\,|\delta|^{2/3},
+      \label{eq:zygmund-nn}\\
+      c(\beta + \delta) + c(\beta - \delta) - 2 c(\beta)
+      &\le K_1\,\tilde{\beta}^{1/3}\,|\delta|^{2/3} + K_2\,\min\!\left(|\delta|,\; \frac{\delta^2}{\tilde{\beta}}\right),
+      \label{eq:zygmund-2nn}
+    \end{align}
+    where $K_{\mathrm{NN}} := 4 C_W + \frac{128 C_2}{C_{\mathrm{H},1}}$ (requiring only nearest-neighbor
+    Hardy Theorem~\ref{thm:full-hardy}(i)), $K_1 := 4 C_W + \frac{256 C_2}{C_{\mathrm{H},2}}$, and
+    $K_2 := \frac{96 C_2}{C_{\mathrm{H},1}}$.
+    \item \emph{(Log-free global $C^{0,2/3}(\R)$ regularity of ideal point anyons.)} For every
+    $\alpha, \beta \in \R$,
+    \begin{equation}
+      \label{eq:global-two-thirds-main}
+      \big|c(\alpha) - c(\beta)\big|
+      \le A_{2/3}\,\bar{\gamma}^{1/3}\,|\alpha - \beta|^{2/3} + A_1\,\min(|\alpha - \beta|,\, 1)
+      \le (A_{2/3} + A_1)\,|\alpha - \beta|^{2/3},
+    \end{equation}
+    where $A_{2/3} := \frac{(5/4)^{1/3}}{2(1 - 2^{-1/3})}\,K_1 \approx 2.6108\,K_1$ and
+    $A_1 := 6 C_2 + \frac{1}{3} K_2$ (and via~\eqref{eq:zygmund-nn} alone,
+    $|c(\alpha) - c(\beta)| \le (2 C_2 + \frac{K_{\mathrm{NN}}}{2(1 - 2^{-1/3})})|\alpha - \beta|^{2/3}$
+    on all of $\R$). In particular,~\eqref{eq:global-two-thirds-main} preserves exact Lipschitz
+    scaling $O(|\alpha|)$ at bosons $\beta \in 2\Z$ and strictly doubles the $C^{0,1/3}(\R)$
+    exponent of chiral intertwining.
+    \item \emph{(Optimal log-free global $C^{0,1/2}(\R)$ regularity of $\sqrt{c(\alpha)}$.)} For
+    every $\alpha, \beta \in \R$,
+    \begin{equation}
+      \label{eq:sqrt-sharp-half}
+      \big|\sqrt{c(\alpha)} - \sqrt{c(\beta)}\big|
+      \le C_{\mathrm{sqrt}}\,|\alpha - \beta|^{1/2},
+      \qquad
+      C_{\mathrm{sqrt}} := \max\!\left(\sqrt{2 C_2},\; \frac{2^{-1/6} A_{2/3} + 2^{-1/2} A_1}{\sqrt{\kappa_0}}\right),
+    \end{equation}
+    while $\sqrt{c} \in C^{0,2/3}_{\mathrm{loc}}(\R \setminus 2\Z)$. Since
+    $\kappa_0|\alpha| \le c(\alpha) \le C_2|\alpha|$ forces $\sqrt{c(\alpha)} \asymp |\alpha|^{1/2}$
+    at bosons, the global exponent $1/2$ in~\eqref{eq:sqrt-sharp-half} is unimprovable on $\R$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Bosonic V-Cusp, Non-$C^1$ Singularity at $2\Z$, and No Two-Sided $o(|\delta|)$ Zygmund Regularity]
+  \label{thm:bosonic-vcusp}
+  Let $c(\alpha)$ denote the homogeneous ideal anyon energy density (with all statements holding
+  unconditionally for $\liminf/\limsup$ of finite-box densities independently of~\cite{AFS2026}).
+  \begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+    \item \emph{(Self-contained two-sided bosonic slope.)} Combining the Weinstein--Aronszajn
+    $n = 4$ lower bound (Theorem~\ref{thm:wa-exclusion}) with the explicit Chiral-Jastrow radial
+    mean-field trial state $\psi_{\mathrm{rad}}(r) = \sqrt{10/\pi}\,(1 - 4r^2)_+^{3/4}$ on
+    $B(0,\frac{1}{2}) \subset Q_1$ inside Theorem~\ref{thm:chiral-intertwining} yields
+    \begin{equation}
+      \label{eq:bosonic-two-sided-slope}
+      1.84895 \;=\; \frac{22.1874}{12}
+      \;\le\; \liminf_{\delta \downarrow 0} \frac{c(\delta)}{\delta}
+      \;\le\; \limsup_{\delta \downarrow 0} \frac{c(\delta)}{\delta}
+      \;\le\; 2\sqrt{30\,I_{\mathrm{MF}}} + \frac{25}{2}
+      \;=\; 33.35151 \;<\; 33.352,
+    \end{equation}
+    where $I_{\mathrm{MF}} = 10\bigl(2H_4 - H_{3/2} - H_{13/2}\bigr) = 3.623212\dots$ is the exact
+    2D Biot--Savart radial mean-field integral.
+    \item \emph{(Strict non-$C^1$ V-cusp and Zygmund obstruction on $\R$.)} By $2$-periodicity and
+    evenness ($c(2k \pm \delta) = c(\delta)$ with $c(2k) = 0$), every bosonic point $2k \in 2\Z$
+    carries a strict non-$C^1$ V-cusp with slope jump $\Delta c'(2k) \ge 3.6979 > 0$ and symmetric
+    second difference
+    \begin{equation}
+      \label{eq:no-two-sided-zygmund}
+      c(2k + \delta) + c(2k - \delta) - 2 c(2k) \;=\; 2 c(\delta) \;\ge\; 3.6979\,|\delta|\bigl(1 - o(1)\bigr)
+      \qquad (\delta \to 0).
+    \end{equation}
+    Consequently, no two-sided little-Zygmund regularity $o(|\delta|)$ can hold globally on $\R$:
+    the one-sided upper semi-concavity of Theorem~\ref{thm:global-two-thirds} is structurally sharp.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bosonic-vcusp}]
+  For the lower bound in~\eqref{eq:bosonic-two-sided-slope}, Theorem~\ref{thm:wa-exclusion} gives
+  $\liminf_{\delta \downarrow 0} \kappa_0(\delta) \ge \frac{22.1874}{12} = 1.84895$. For the
+  self-contained upper bound, place $n = \lfloor c/\delta \rfloor$ bosons in $Q_L = [-L/2, L/2]^2$
+  at unit density ($L = \sqrt{n}$) in the product state $\Psi_0(X) = \prod_{j=1}^n L^{-1}\psi_{\mathrm{rad}}(x_j/L)$
+  with $\psi_{\mathrm{rad}}(r) = \sqrt{10/\pi}\,(1 - 4r^2)_+^{3/4}$ (kinetic energy
+  $E_0 = \int |\nabla\psi_{\mathrm{rad}}|^2 = 30$, $L^4$ norm $\|\psi_{\mathrm{rad}}\|_4^4 = \frac{25}{4\pi}$,
+  enclosed mass $M(r) = 1 - (1 - 4r^2)^{5/2}$), and apply Theorem~\ref{thm:chiral-intertwining}
+  with cutoff $R = \delta^{3/4}$. Because $0 \le W_{\delta,R} \le 1$, expanding the exact Hermitian
+  square in~\eqref{eq:intertwine-fwd} gives: (a) kinetic term $q_0[\Psi_0]/n = 30/n$; (b) exact
+  cross term $2\delta\,\mathrm{Re}\langle L_j^{0,+}\Psi_0, (\widetilde{A}_{j,R,1}+i\widetilde{A}_{j,R,2})\Psi_0\rangle$:
+  since $L_j^{0,+}\Psi_0$ is purely radial and $A_{\mathrm{MF}}(r) = (M(r)/r)\hat{e}_\theta$ is
+  purely tangential, integrating by parts gives
+  $-2\pi\delta\int_0^{1/2} \rho_1'(r) M(r)\,dr = 2\pi\delta \|\psi_{\mathrm{rad}}\|_4^4 = \frac{25}{2}\delta$
+  plus $o(\delta)$ as $R \to 0$; (c) vector-potential square $\delta^2 n I_{\mathrm{MF}} + O(\delta^2\ln(L/R))$,
+  where $I_{\mathrm{MF}} = \int_{B(0,1/2)} (M(r)/r)^2 \rho_1(r)\,dx = 10(2H_4 - H_{3/2} - H_{13/2}) = 3.623212\dots$;
+  and (d) Jensen denominator $\exp(-O(\delta n R^2)) = \exp(-O(\delta^{3/2})) \to 1$. Dividing by
+  $\delta$, taking $\delta \downarrow 0$ (where the $O(\delta\ln(1/\delta))$ pair-variance term vanishes),
+  and minimizing $30/c + c I_{\mathrm{MF}} + \frac{25}{2}$ at $c = \sqrt{30/I_{\mathrm{MF}}}$ yields
+  $2\sqrt{30 I_{\mathrm{MF}}} + \frac{25}{2} = 33.35151 < 33.352$. Part~(ii) follows immediately
+  from $c(2k \pm \delta) = c(\delta)$ and $c(2k) = 0$.
+\end{proof}
+
+\begin{theorem}[Zero-exception full nearest-neighbor and second-nearest-neighbor magnetic Hardy inequalities]
+  \label{thm:full-hardy}
+  Let $\alpha \in [0,1]$ (with zero rational or irrational exceptions).
+  \begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+    \item \emph{(Full nearest-neighbor $\alpha^2$-Hardy inequality.)} For every $N \ge 2$ and every
+    $\Psi \in \cQ_{0,\alpha}(\R^{2N})$,
+    \begin{equation}
+      \label{eq:full-nn-hardy}
+      T_\alpha[\Psi]
+      \ge C_{\mathrm{H},1}\,\alpha^2 \int_{\R^{2N}} \left(\sum_{j=1}^N \frac{1}{\rho_j(X)^2}\right) |\Psi(X)|^2 \, dX,
+    \end{equation}
+    where $C_{\mathrm{H},1} = \sup_{\gamma \in (2/\sqrt{3}, 2)} \frac{2}{D(\gamma) C_{\mathrm{geom},1}(\gamma)} \ge 0.022606$
+    (attained at $\gamma = 1.8929$, $D = 25$; the clean choice $\gamma = 1.85$, $D = 21$ gives
+    $C_{\mathrm{H},1} \ge 0.021350$).
+    \item \emph{(Full second-nearest-neighbor linear-in-$\alpha$ Hardy inequality.)} For every
+    $N \ge 3$ and every $\Psi \in \cQ_{0,\alpha}(\R^{2N})$,
+    \begin{equation}
+      \label{eq:full-2nn-hardy}
+      T_\alpha[\Psi]
+      \ge C_{\mathrm{H},2}\,\mu_{\mathrm{Neu}}(\alpha)
+          \int_{\R^{2N}} \left(\sum_{j=1}^N \frac{1}{\big(r_j^{(2)}(X)\big)^2}\right) |\Psi(X)|^2 \, dX,
+    \end{equation}
+    where $\mu_{\mathrm{Neu}}(\alpha) = (j'_{\alpha,1})^2 \ge \frac{4\alpha(\alpha+1)}{\alpha+2} \ge 2\alpha$
+    is the lowest radial Neumann eigenvalue of $-\Delta + \alpha^2/r^2$ on $B(0,1)$, and
+    $C_{\mathrm{H},2} \ge 8.74 \times 10^{-5}$ at $\gamma = 1.4371$, $D = 8$ (hence
+    $C_{\mathrm{H},2}\,\mu_{\mathrm{Neu}}(\alpha) \ge 2 C_{\mathrm{H},2}\,\alpha \ge 1.748 \times 10^{-4}\,\alpha$).
+  \end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Universal log-free 2D Coulomb--Hardy inequalities]
+  \label{thm:coulomb-hardy}
+  For every configuration $X = (x_1,\dots,x_n) \in (\R^2)^n \setminus \Delta_n$, the statistical
+  vector potential $A_j(X) = \sum_{k \neq j} (x_j - x_k)^\perp/|x_j - x_k|^2$ obeys three universal
+  pointwise inequalities (with zero cutoffs and zero logarithmic factors in Parts~(i)--(ii)):
+  \begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+    \item \emph{(Nearest-neighbor form, all $n \ge 2$.)}
+    \begin{equation}
+      \label{eq:coulomb-nn}
+      \sum_{j=1}^n \big|A_j(X)\big|^2
+      \le \sum_{j=1}^n \left(\sum_{k \neq j} \frac{1}{|x_j - x_k|}\right)^2
+      \le 16\, n \sum_{k=1}^n \frac{1}{\rho_k(X)^2}.
+    \end{equation}
+    \item \emph{(Decoupled second-nearest-neighbor form, all $n \ge 3$.)}
+    \begin{equation}
+      \label{eq:coulomb-2nn}
+      \sum_{j=1}^n \big|A_j(X)\big|^2
+      \le \sum_{j=1}^n \left(\sum_{k \neq j} \frac{1}{|x_j - x_k|}\right)^2
+      \le 24 \sum_{k=1}^n \frac{1}{\rho_k(X)^2} + 64\, n \sum_{k=1}^n \frac{1}{\big(r_k^{(2)}(X)\big)^2}.
+    \end{equation}
+    \item \emph{(Scale-invariant pair-sum bathtub bound, all $n \ge 2$.)}
+    \begin{equation}
+      \label{eq:coulomb-pairsum}
+      \sum_{1 \le j < k \le n} \frac{1}{|x_j - x_k|^2}
+      \le 9 (\ln n) \sum_{k=1}^n \frac{1}{\rho_k(X)^2}.
+    \end{equation}
+    \item \emph{(Zero-exception quantum operator form.)} Combining Parts~(i)--(ii) with
+    Theorem~\ref{thm:full-hardy}, for every $\beta \in (0,1]$ and every
+    $\Psi \in \cQ_{0,\beta}(\R^{2n})$,
+    \begin{align}
+      \sum_{j=1}^n \|A_j\Psi\|_2^2
+      &\le \frac{16\, n}{C_{\mathrm{H},1}\,\beta^2}\, T_\beta[\Psi] \qquad (n \ge 2),
+      \label{eq:coulomb-qm-nn}\\
+      \sum_{j=1}^n \|A_j\Psi\|_2^2
+      &\le \left(\frac{24}{C_{\mathrm{H},1}\,\beta^2} + \frac{32\, n}{C_{\mathrm{H},2}\,\beta}\right) T_\beta[\Psi]
+      \qquad (n \ge 3).
+      \label{eq:coulomb-qm-2nn}
+    \end{align}
+  \end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Weinstein--Aronszajn local exclusion and improved homogeneous bound $\kappa_0$]
+  \label{thm:wa-exclusion}
+  For $\alpha \in (0,1]$, let $\mu(\alpha)$ denote either the exact radial Neumann eigenvalue
+  $\mu_{\mathrm{Neu}}(\alpha) = (j'_{\alpha,1})^2$ or its elementary lower bound
+  $\mu_{\mathrm{elem}}(\alpha) := \frac{4\alpha(\alpha+1)}{\alpha+2}$. For each $n \in \{2,3,4\}$
+  and $\theta \in (0,1)$, let $\lambda_n(\alpha,\theta) \in (0, \theta\pi^2)$ be the unique positive
+  root of the one-dimensional integral equation
+  \begin{equation}
+    \label{eq:wa-int-eq}
+    \frac{\lambda}{\theta\pi^2}
+    = \int_0^{1/2} 4(1 - 2R)\,\frac{4}{n-1}\Big(1 - (1 - \pi R^2)^{n-1}\Big)\,
+      \frac{(1 - \theta)\, n\, \mu(\alpha)}{4 R^2 (\theta\pi^2 - \lambda) + (1 - \theta)\, n\, \mu(\alpha)}\, dR,
+  \end{equation}
+  and set $E_n^{\mathrm{WA}}(\alpha) := \sup_{\theta \in (0,1)} \lambda_n(\alpha,\theta)$ and
+  $c_1(\alpha) := \min\bigl(E_2^{\mathrm{WA}}(\alpha),\; \frac{1}{2} E_3^{\mathrm{WA}}(\alpha),\; \frac{1}{3} E_4^{\mathrm{WA}}(\alpha)\bigr)$.
+  Then $E^{\cN}_{0,\alpha}(n,1) \ge c_1(\alpha)\,(n - 1)_+$ and $c(\alpha) \ge \frac{1}{4} c_1(\alpha)$
+  for every integer $n \ge 0$ and every $\alpha \in [0,1]$. Uniformly for all $\alpha \in (0,1]$,
+  \begin{equation}
+    \label{eq:kappa0-ex}
+    c_1(\alpha) \ge 0.63461\,\alpha \;\;\text{(elem.\ $0.59004\,\alpha$)},
+    \qquad
+    \kappa_0 := \inf_{\alpha \in (0,1]} \frac{c(\alpha)}{\alpha} \ge 0.15865
+    \;\;\text{(elem.\ $0.14751$; $17.27\times$ / $16.06\times$ LS)},
+  \end{equation}
+  and in the dilute-statistics limit $\alpha \downarrow 0$,
+  $\liminf_{\alpha\downarrow 0} c_1(\alpha)/\alpha \ge 7.3958$ and
+  $\liminf_{\alpha\downarrow 0} c(\alpha)/\alpha \ge 1.8489$ ($201.2\times$ Lundholm--Seiringer).
+\end{theorem}
+
+\begin{theorem}[Explicit zero-exception Lieb--Thirring inequalities and harmonically trapped anyons]
+  \label{thm:lt-trap}
+  For every $N \ge 2$, every $\alpha \in [0,1]$, and every normalized $\Psi \in \cQ_{0,\alpha}(\R^{2N})$,
+  $T_\alpha[\Psi] \ge C_{\mathrm{LT}}(\alpha) \int_{\R^2} \rho_\Psi(x)^2 \, dx$ holds with two
+  independent explicit zero-exception constants:
+  \begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+    \item \emph{(Route 1, direct from the $\alpha^2$-Hardy Theorem~\ref{thm:full-hardy}(i) alone.)}
+    With $c_{\mathrm{pack}} := \frac{\pi}{4(1 + 2\sqrt{2} + \pi/2)} \approx 0.145465$,
+    \begin{equation}
+      \label{eq:lt-route1}
+      C_{\mathrm{LT}}^{(1)}(\alpha)
+      := \frac{1}{4}\max_{K \in (1,2)} \frac{1}{\frac{9}{2} K + \frac{K^2}{4 c_{\mathrm{pack}} C_{\mathrm{H},1}\alpha^2(K - 1)}}
+      \ge 7.986 \times 10^{-4}\,\alpha^2 \qquad \forall \alpha \in [0,1].
+    \end{equation}
+    \item \emph{(Route 2, linear-in-$\alpha$ from Theorem~\ref{thm:wa-exclusion} and simply-connected
+    external gauge removal.)}
+    \begin{equation}
+      \label{eq:lt-route2}
+      C_{\mathrm{LT}}(\alpha)
+      := \frac{1}{4}\max_{K \in (1,2)} \frac{1}{\frac{9}{2} K + \frac{K^2}{c_1(\alpha)(K - 1)}}
+      \ge 0.01806\,\alpha \;\;(\text{exact}), \qquad
+      \ge 0.01739\,\alpha \;\;(\text{elementary}),
+    \end{equation}
+    with $\liminf_{\alpha\downarrow 0} C_{\mathrm{LT}}(\alpha)/\alpha \ge 0.4622$.
+    \item \emph{(Harmonically trapped 2D anyons and sharp global $C^{0,1/2}(\R)$ LDA prefactor.)} For
+    $H^{\mathrm{osc}}_{N,\alpha} := \sum_{j=1}^N (|D_j^\alpha|^2 + \omega^2 |x_j|^2)$ ($\omega > 0$)
+    on $\cQ_{0,\alpha}(\R^{2N})$, the ground-state energy $E^{\mathrm{osc}}_{N,\alpha}$ satisfies
+    \begin{equation}
+      \label{eq:harmonic-trap-lb}
+      E^{\mathrm{osc}}_{N,\alpha}
+      \ge \frac{4}{3\sqrt{\pi}}\,\sqrt{C_{\mathrm{LT}}(\alpha)}\,\omega\, N^{3/2}
+      \ge 0.1011\,\sqrt{\alpha}\,\omega\, N^{3/2}
+      \qquad \forall N \ge 2,\; \forall \alpha \in [0,1].
+    \end{equation}
+    Moreover, the asymptotic local-density Thomas--Fermi prefactor
+    $\alpha \mapsto \mathcal{A}(\alpha) := \frac{4}{3\sqrt{\pi}}\sqrt{c(\alpha)}$ obeys
+    $\mathcal{A}(\alpha) \ge 0.2996\sqrt{\alpha}$ uniformly on $[0,1]$ ($4.16\times$ Lundholm--Seiringer,
+    rising to $14.2\times$ as $\alpha\downarrow 0$), inherits global $C^{0,1/3}(\R)$ regularity
+    directly from chiral intertwining (Theorem~\ref{thm:global-holder}), and attains its
+    \emph{unimprovable global $C^{0,1/2}(\R)$} (and $C^{0,2/3}_{\mathrm{loc}}(\R \setminus 2\Z)$)
+    regularity by Theorem~\ref{thm:global-two-thirds}(iii).
+  \end{enumerate}
+\end{theorem}
+
+\paragraph{Organization.}
+Section~\ref{sec:obstruction} proves Theorem~\ref{thm:obstruction}. Section~\ref{sec:global-holder}
+establishes direct first-difference chiral Jastrow intertwining ($C^{0,1/3}(\R)$,
+Theorem~\ref{thm:global-holder} and Proposition~\ref{prop:pure-sobolev}) together with the sharp
+$\frac{4}{\pi^2}$ annular logarithmic Hardy inequality, exact $\frac{1}{4}$ disk mass-loss bound,
+and bosonic-clump wall (Theorem~\ref{thm:annular-hardy} and Proposition~\ref{prop:weapon1-wall}).
+Section~\ref{sec:full-hardy} proves Theorem~\ref{thm:full-hardy} and the sharp geometric
+obstructions (Propositions~\ref{prop:conformal-breakdown}--\ref{prop:pentagon-sharpness}).
+Section~\ref{sec:two-thirds} proves Theorems~\ref{thm:coulomb-hardy} and~\ref{thm:global-two-thirds}
+(climbing $C^{0,1/2}(\R) \to C^{0,2/3}(\R)$ and sharp $C^{0,1/2}(\R)$ for $\sqrt{c}$) and analyzes
+structural optimality (Proposition~\ref{prop:structural-optimality}). Section~\ref{sec:wa-lt}
+proves Theorems~\ref{thm:wa-exclusion} and~\ref{thm:lt-trap} along with the scale-free zero-log
+layer-cake pair bound (Proposition~\ref{prop:layer-cake}). Section~\ref{sec:verification} compiles
+the verified constant table, symbolic/numerical audit receipts, and our $87$-theorem Lean~4.36.0 /
+Mathlib formalization ($5{,}286$ lines across \texttt{AnyonGlobalHolder1960.lean} and
+\texttt{AnyonGlobalHolderTwoThirds1980.lean}, zero \texttt{sorry}, verified by \texttt{leanchecker}).
+
+% ============================================================================
+\section{Two-Sided Regularization Obstruction and \texorpdfstring{$g = 2$}{g = 2} Pauli Cancellation}
+\label{sec:obstruction}
+
+In~\cite[Remark~6.7]{Helminen2026}, it was observed that hard-core regularization ($a > 0$) cannot
+produce a global modulus of continuity for $\alpha \mapsto c(\alpha)$ better than
+$O(1/\ln(2 + |\alpha-\beta|^{-1}))$ because the hard-core Bose gas jumps upward by
+$e_{a,0}(1) = \frac{2\pi}{\ln(1/a)}(1 + o(1))$~\cite{LiebYngvason2001}. A natural alternative is
+to smooth the singular statistical vector potential $A(x) = x^\perp/|x|^2$ on a small disk of
+radius $R > 0$ into a bounded extended-anyon potential $A_R$, since for $A_R$ the bosonic limit
+$\alpha = 0$ is exact ($e^{\mathrm{ext}}_{R,0}(\rho) \equiv 0$). Theorem~\ref{thm:obstruction}
+shows that this hope fails for \emph{every} ordinary ($g = 0$) bounded vector-potential smearing,
+and identifies the exact supersymmetric mechanism ($g = 2$) that breaks the obstruction.
+
+\begin{proof}[Proof of Theorem~\ref{thm:obstruction}]
+  In polar coordinates $x = (r\cos\theta, r\sin\theta)$ on $B(0,1)$, the ideal two-body even-parity
+  ground state for $\alpha \in [0,1]$ lies in the $m = 0$ angular-momentum sector and solves
+  $-u'' - r^{-1} u' + (\alpha^2/r^2) u = k_0^2 u$ with $u(1) = 0$, giving $E_{0,\alpha} = k_0^2 = j_{\alpha,1}^2$.
+
+  \medskip\noindent\textbf{Part (i): Exact $g = 0$ disk-smearing asymptotics.}
+  For $A_R(x) = x^\perp \min(|x|^{-2}, R^{-2})$, rotational symmetry preserves angular momentum
+  $m \in 2\Z$, and the $m = 0$ radial Dirichlet equation on $(0,1)$ is
+  $-u'' - r^{-1} u' + V_R(r) u = k^2 u$ with $V_R(r) = \alpha^2 r^2 / R^4$ for $r \in (0,R)$ and
+  $\alpha^2/r^2$ for $r \in (R,1)$. Rescaling $r = R s$ gives $-u''(s) - s^{-1} u'(s) + \alpha^2 s^2 u(s) = (k R)^2 u(s)$.
+  At $(kR)^2 = 0$, setting $z = \frac{\alpha}{2} s^2$ yields the modified Bessel equation
+  $z w'' + w' - z w = 0$, whose unique regular solution at $s = 0$ is $u_{\mathrm{in}}(s) = I_0(\frac{\alpha}{2} s^2)$
+  (up to regular $O((kR)^2)$ perturbations), with boundary logarithmic derivative
+  $\eta_{\mathrm{in}}(\alpha) := s u_{\mathrm{in}}'(s)/u_{\mathrm{in}}(s)|_{s=1} = \alpha I_1(\alpha/2)/I_0(\alpha/2) + O((kR)^2) = \frac{\alpha^2}{4} + O(\alpha^4) + O(R^2)$.
+  For $\alpha \in (0,1)$, the exterior solution on $(R,1)$ is
+  $u_{\mathrm{out}}(r) = J_\alpha(k r) + \tau J_{-\alpha}(k r)$. Matching
+  $r u_{\mathrm{out}}'(r)/u_{\mathrm{out}}(r)|_{r=R} = \eta_{\mathrm{in}}(\alpha)$ via
+  $J_{\pm\alpha}(k R) = (kR/2)^{\pm\alpha}\Gamma(1 \pm \alpha)^{-1}(1 + O((kR)^2))$ yields
+  \begin{equation}
+    \label{eq:tau-match}
+    \tau = \frac{\Gamma(1 - \alpha)}{\Gamma(1 + \alpha)} \left(\frac{k R}{2}\right)^{2\alpha}
+           \frac{\alpha - \eta_{\mathrm{in}}(\alpha)}{\alpha + \eta_{\mathrm{in}}(\alpha)}\big(1 + O(R^2)\big).
+  \end{equation}
+  Crucially, because $\eta_{\mathrm{in}}(\alpha) = O(\alpha^2) \ll \alpha$, the ratio
+  $\frac{\alpha - \eta_{\mathrm{in}}}{\alpha + \eta_{\mathrm{in}}} = 1 - \frac{1}{2}\alpha + O(\alpha^2)$
+  remains $O(1)$ as $\alpha \downarrow 0$ (reflecting $\alpha^2 \int_0^R r^{2\alpha-1}\,dr = \frac{1}{2}\alpha R^{2\alpha}$).
+  Substituting $J_{-\alpha}(k) = J_\alpha(k)\cos(\pi\alpha) - Y_\alpha(k)\sin(\pi\alpha)$ into
+  $u_{\mathrm{out}}(1) = 0$ gives $(1 + \tau\cos(\pi\alpha)) J_\alpha(k) = \tau\sin(\pi\alpha) Y_\alpha(k)$.
+  Expanding around $k_0 = j_{\alpha,1}$ where $J_\alpha(k_0) = 0$ and using the exact Wronskian
+  $J_\alpha(k_0) Y_\alpha'(k_0) - J_\alpha'(k_0) Y_\alpha(k_0) = \frac{2}{\pi k_0}$, so that
+  $Y_\alpha(k_0) = -\frac{2}{\pi k_0 J_\alpha'(k_0)}$, we obtain
+  \begin{equation}
+    \label{eq:g0-shift-exact}
+    E_{0,\alpha} - E^{\mathrm{ext}}_{R,\alpha}
+    = k_0^2 - k^2
+    = \frac{4}{\pi (J_\alpha'(k_0))^2}\,\frac{\tau \sin(\pi\alpha)}{1 + \tau \cos(\pi\alpha)}
+      + O\!\left(\frac{1}{(\ln(1/R))^2},\, R^2\right)
+  \end{equation}
+  uniformly for $\alpha \in (0,1]$ (passing smoothly to $\alpha = 1$ via $J_1, Y_1$). For
+  $\alpha \asymp 1/\ln(1/R)$, setting $x := 2\alpha\ln(1/R) \in (0,\infty)$ gives
+  $\tau = e^{-x}(1 + O(\alpha))$, $\sin(\pi\alpha) = \pi\alpha(1 + O(\alpha^2))$,
+  $\cos(\pi\alpha) = 1 + O(\alpha^2)$, and $J_\alpha'(k_0) = -J_1(j_{0,1}) + O(\alpha)$, so
+  \[
+    E_{0,\alpha} - E^{\mathrm{ext}}_{R,\alpha}
+    = \frac{4}{J_1(j_{0,1})^2}\,\frac{\alpha}{e^x + 1}\big(1 + o(1)\big)
+    = \frac{2}{J_1(j_{0,1})^2 \ln(1/R)}\,\frac{x}{e^x + 1}\big(1 + o(1)\big).
+  \]
+  Meanwhile, for $\alpha \gg \frac{\ln\ln(1/R)}{\ln(1/R)}$,~\eqref{eq:tau-match}--\eqref{eq:g0-shift-exact}
+  give $E_{0,\alpha} - E^{\mathrm{ext}}_{R,\alpha} = O(\alpha R^{2\alpha}) = o(1/\ln(1/R))$.
+  Maximizing $f(x) := \frac{x}{e^x + 1}$ over $x > 0$ gives $f'(x) = 0 \iff e^x(x - 1) = 1$,
+  with unique root $x_* \approx 1.2784645$ and maximum $f(x_*) = \frac{x_*}{e^{x_*} + 1} = x_* - 1$.
+  Evaluating with $j_{0,1} \approx 2.4048256$ and $J_1(j_{0,1})^2 \approx 0.2695141$ yields
+  $\frac{2(x_* - 1)}{J_1(j_{0,1})^2} = 2.066419\dots$, proving~\eqref{eq:g0-exact-peak}.
+
+  \medskip\noindent\textbf{Part (ii): Universal no-go theorem for arbitrary bounded $g = 0$ regularizations.}
+  Test the quadratic form of $(-i\nabla + \alpha A_R)^2$ on $B(0,1)$ with the normalized real
+  radial bosonic ground state $\psi_0(x) := c_0 J_0(j_{0,1}|x|)$, where
+  $c_0^2 = \frac{1}{\pi J_1(j_{0,1})^2}$ and $|\psi_0(x)| \le c_0$ everywhere on $B(0,1)$.
+  Because both $\psi_0$ and $A_R$ are real-valued, the cross term
+  $2\operatorname{Re}\bigl(\overline{(-i\nabla\psi_0)}\cdot \alpha A_R \psi_0\bigr) = 2\operatorname{Re}\bigl(i\alpha \psi_0 (\nabla\psi_0)\cdot A_R\bigr) \equiv 0$
+  vanishes identically pointwise---without requiring any rotational symmetry of $A_R$. Hence
+  \begin{align}
+    E^{(A_R)}_\alpha - E_{0,0}
+    &\le \alpha^2 \int_{B(0,1)} |A_R(x)|^2 |\psi_0(x)|^2 \, dx \nonumber\\
+    &\le \alpha^2 c_0^2 \left(\int_{|x| < R} \frac{M^2}{R^2}\, dx + \int_{R \le |x| < 1} \frac{dx}{|x|^2}\right)
+    = \frac{2\ln(1/R) + M^2}{J_1(j_{0,1})^2}\,\alpha^2. \label{eq:universal-ub}
+  \end{align}
+  On the other hand, for the ideal point anyon, the Hellmann--Feynman formula on $B(0,1)$ gives
+  $\frac{d}{d\alpha}(j_{\alpha,1}^2) = 2\alpha\, I_{\mathrm{num}}(\alpha) / I_{\mathrm{den}}(\alpha) > 0$
+  ($\alpha > 0$), where $I_{\mathrm{num}}(\alpha) := \int_0^1 r^{-1} J_\alpha(j_{\alpha,1} r)^2\, dr$
+  and $I_{\mathrm{den}}(\alpha) := \int_0^1 r J_\alpha(j_{\alpha,1} r)^2\, dr$.
+  Since $J_\alpha(j_{\alpha,1} r) = \frac{(j_{\alpha,1} r/2)^\alpha}{\Gamma(1+\alpha)} + O(r^{2+\alpha})$
+  uniformly on $[0,1]$, we have $2\alpha I_{\mathrm{num}}(\alpha) \to 1$ and
+  $I_{\mathrm{den}}(\alpha) \to \frac{1}{2} J_1(j_{0,1})^2$ as $\alpha \downarrow 0$, so
+  $\lim_{\alpha \downarrow 0} \frac{j_{\alpha,1}^2 - j_{0,1}^2}{\alpha} = \frac{2}{J_1(j_{0,1})^2} =: c_1 \approx 7.4208$.
+  By Watson's integral formula for Bessel zeros~\cite[Section~15.6]{Watson1944}, $j_{\alpha,1}^2$
+  is strictly convex in $\alpha > 0$, whence $E_{0,\alpha} - E_{0,0} = j_{\alpha,1}^2 - j_{0,1}^2 \ge c_1 \alpha$
+  for all $\alpha \in [0,1]$. Subtracting~\eqref{eq:universal-ub} at
+  $\alpha_* := \frac{1}{2\ln(1/R) + M^2} \in (0, 1]$ ($R \le e^{-1/2}$) yields
+  $E_{0,\alpha_*} - E^{(A_R)}_{\alpha_*} \ge \frac{2\alpha_* - (2\ln(1/R) + M^2)\alpha_*^2}{J_1(j_{0,1})^2} = \frac{1}{J_1(j_{0,1})^2(2\ln(1/R) + M^2)}$,
+  establishing~\eqref{eq:g0-universal-nogo}.
+
+  \medskip\noindent\textbf{Part (iii): Exact $g = 2$ Pauli cancellation.}
+  With $D_1^{\alpha,R} = -i\partial_1 + \alpha A_{R,1}$ and $D_2^{\alpha,R} = -i\partial_2 + \alpha A_{R,2}$,
+  we have $[D_1^{\alpha,R}, D_2^{\alpha,R}] = -i\alpha\operatorname{curl} A_R = -i\alpha B_R$,
+  where $B_R(x) = \frac{2}{R^2}\1_{|x|<R}$. Integrating by parts gives
+  \[
+    H^{\mathrm{Pauli}}_{R,\alpha}
+    := (D_1^{\alpha,R} + i D_2^{\alpha,R})^*(D_1^{\alpha,R} + i D_2^{\alpha,R})
+    = |D^{\alpha,R}|^2 + i[D_1^{\alpha,R}, D_2^{\alpha,R}]
+    = |D^{\alpha,R}|^2 + \frac{2\alpha}{R^2}\1_{|x|<R}.
+  \]
+  In polar coordinates, $D_1^{\alpha,R} + i D_2^{\alpha,R} = -i e^{i\theta}(\partial_r + \frac{i}{r}\partial_\theta - \alpha r/R^2)$
+  for $r < R$ and $-i e^{i\theta}(\partial_r + \frac{i}{r}\partial_\theta - \alpha/r)$ for $r > R$.
+  In the $m = 0$ sector, both the inner function $u_{\mathrm{in}}(s) = e^{\alpha s^2/2}$ ($s = r/R$,
+  solving $-u'' - s^{-1}u' + (\alpha^2 s^2 + 2\alpha)u \equiv 0$) and the ideal exterior leading
+  profile $r^\alpha$ are zero modes of the \emph{same} chiral operator $D_1^{\alpha,R} + i D_2^{\alpha,R}$.
+  Consequently, $\eta_{\mathrm{in}}(\alpha) = s u_{\mathrm{in}}'(s)/u_{\mathrm{in}}(s)|_{s=1} \equiv \alpha$
+  identically for all $\alpha \in [0,1]$: the factor $\alpha - \eta_{\mathrm{in}}(\alpha)$ in
+  \eqref{eq:tau-match} vanishes identically at leading order, leaving only the $O((kR)^2)$
+  correction to $\eta_{\mathrm{in}}$ and hence $\tau = O(R^{2 + 2\alpha})$ in $m = 0$. In the
+  $m = -2$ sector (where $|m + \alpha| = 2 - \alpha$), the inner potential has
+  $c_0 = -4\alpha + 2\alpha = -2\alpha$, giving an $O(R^{4 - 2\alpha})$ shift (and $O(R^{6+2\alpha})$
+  in $m = +2$). Thus $|E^{\mathrm{Pauli}}_{R,\alpha} - E_{0,\alpha}| = O(R^2)$ uniformly across
+  all $\alpha \in [0,1]$.
+\end{proof}
+
+% ============================================================================
+\section{Direct First-Difference Chiral Jastrow Intertwining (\texorpdfstring{$C^{0,1/3}(\R)$}{C\textasciicircum(0,1/3)(R)}) and Sharp Annular Logarithmic Hardy}
+\label{sec:global-holder}
+
+Theorem~\ref{thm:obstruction}(iii) carries a deeper lesson: the chiral factorization
+$|D_j^\alpha|^2 \leftrightarrow |D_{j,1}^\alpha \pm i D_{j,2}^\alpha|^2$ does not require an
+auxiliary $R$-smeared Hamiltonian at all. Because the ideal Dirichlet core
+$\cC^{\cD}(n,b) = C_c^\infty(Q_b^n \setminus \Delta_n) \cap L^2_{\mathrm{sym}}(Q_b^n)$ vanishes in
+a neighborhood of both $\partial Q_b^n$ and the collision diagonal $\Delta_n$, the vector potential
+$A_j$ is smooth and curl-free on a neighborhood of $\supp(\Psi)$ with zero $\delta$-function
+leakage. We can therefore intertwine $q_\alpha$ and $q_\beta$ \emph{directly} in both directions
+using the \emph{same} bounded positive-power truncated Jastrow multiplier $W_{\delta,R} \in [0,1]$,
+yielding our first global H\"older bound ($C^{0,1/3}(\R)$) without invoking any many-body Hardy
+inequality, and revealing via a sharp annular logarithmic Hardy inequality the exact bosonic-clump
+wall that necessitates statistical exclusion to pass beyond exponent $1/3$.
+
+\subsection{Exact Two-Sided Truncated Chiral Jastrow Intertwining}
+
+\begin{theorem}[Exact two-sided truncated chiral Jastrow intertwining]
+  \label{thm:chiral-intertwining}
+  Let $n \ge 2$, $b > 0$, $0 \le \beta < \alpha \le 1$, $\delta := \alpha - \beta > 0$, and $R > 0$.
+  Define the bounded symmetric multiplier
+  \begin{equation}
+    \label{eq:W-def}
+    W_{\delta,R}(X) := \prod_{1 \le i < k \le n} \min\!\left(\frac{|x_i - x_k|}{R},\; 1\right)^\delta
+    \in [0, 1]
+  \end{equation}
+  and the truncated long-range statistical vector potential
+  \begin{equation}
+    \label{eq:A-tilde-def}
+    \widetilde{A}_{j,R}(X) := \sum_{k \neq j} A(x_j - x_k)\,\1_{|x_j - x_k| \ge R},
+    \qquad
+    A_{j,R}^{<}(X) := A_j(X) - \widetilde{A}_{j,R}(X).
+  \end{equation}
+  Let $L_j^{\gamma,\pm} := D_{j,1}^\gamma \pm i D_{j,2}^\gamma$ ($\gamma \in \R$). Then for every
+  $\Psi \in \cC^{\cD}(n,b)$:
+  \begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+    \item $W_{\delta,R}\Psi \in \cQ^{\cD}_{0,\alpha}(n,b) \cap \cQ^{\cD}_{0,\beta}(n,b)$, and
+    $\sum_{j=1}^n \|L_j^{\gamma,\pm}\Phi\|_2^2 = q_\gamma[\Phi]$ for every
+    $\Phi \in \cQ^{\cD}_{0,\gamma}(n,b)$ and $\gamma \in \{\alpha, \beta\}$.
+    \item \emph{(Exact two-sided intertwining identities, pointwise a.e.\ on $Q_b^n$.)}
+    \begin{align}
+      L_j^{\alpha,+}\big(W_{\delta,R}\Psi\big)
+      &= W_{\delta,R}\Big(L_j^{\beta,+}\Psi + \delta\big(\widetilde{A}_{j,R,1} + i \widetilde{A}_{j,R,2}\big)\Psi\Big),
+      \label{eq:intertwine-fwd}\\
+      L_j^{\beta,-}\big(W_{\delta,R}\Psi\big)
+      &= W_{\delta,R}\Big(L_j^{\alpha,-}\Psi - \delta\big(\widetilde{A}_{j,R,1} - i \widetilde{A}_{j,R,2}\big)\Psi\Big).
+      \label{eq:intertwine-rev}
+    \end{align}
+    \item \emph{(Two-sided finite-box energy transfer.)} For \emph{both} $(\gamma, \gamma') = (\beta, \alpha)$
+    and $(\gamma, \gamma') = (\alpha, \beta)$, and every normalized $\Psi \in \cC^{\cD}(n,b)$,
+    \begin{equation}
+      \label{eq:two-sided-transfer}
+      E^{\cD}_{0,\gamma'}(n,b)
+      \le \exp\!\left(2\delta \sum_{1 \le i < k \le n} \int_{Q_b^n}
+          \left(\ln\frac{R}{|x_i - x_k|}\right)_+ |\Psi(X)|^2 \, dX\right)
+          \left(\sqrt{q_\gamma[\Psi]} + \delta\left(\sum_{j=1}^n \|\widetilde{A}_{j,R}\Psi\|_2^2\right)^{1/2}\right)^2.
+    \end{equation}
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  (i) For any $\Phi \in \cC^{\cD}(n,b)$, $\supp(\Phi)$ is a compact subset of $Q_b^n \setminus \Delta_n$
+  at some positive distance $\eta > 0$ from $\partial Q_b^n \cup \Delta_n$. On the $\eta/2$-neighborhood
+  of $\supp(\Phi)$, each $A_j$ is $C^\infty$ and curl-free ($\partial_{j,1} A_{j,2} - \partial_{j,2} A_{j,1} = 0$,
+  zero $\delta$-function leakage), so $[D_{j,1}^\gamma, D_{j,2}^\gamma] = 0$ on $\supp(\Phi)$.
+  Integrating by parts with zero boundary terms shows that
+  $\langle D_{j,1}^\gamma \Phi, D_{j,2}^\gamma \Phi \rangle - \langle D_{j,2}^\gamma \Phi, D_{j,1}^\gamma \Phi \rangle = \langle \Phi, [D_{j,1}^\gamma, D_{j,2}^\gamma]\Phi \rangle = 0$,
+  so $\operatorname{Im}\int \overline{D_{j,1}^\gamma\Phi}\, D_{j,2}^\gamma\Phi \, dX = 0$ and hence
+  \[
+    \int_{Q_b^n} |L_j^{\gamma,\pm}\Phi|^2 \, dX
+    = \int_{Q_b^n} \Big(|D_{j,1}^\gamma\Phi|^2 + |D_{j,2}^\gamma\Phi|^2 \mp 2\operatorname{Im}\big(\overline{D_{j,1}^\gamma\Phi}\, D_{j,2}^\gamma\Phi\big)\Big)\, dX
+    = \int_{Q_b^n} |D_j^\gamma\Phi|^2 \, dX.
+  \]
+  Summing over $j = 1,\dots,n$ proves $\sum_j \|L_j^{\gamma,\pm}\Phi\|_2^2 = q_\gamma[\Phi]$ on
+  $\cC^{\cD}(n,b)$. Because $\|L_j^{\gamma,\pm}\Phi\|_2 \le \sqrt{2}\|D_j^\gamma\Phi\|_2$, the
+  quadratic form $\Phi \mapsto \sum_j \|L_j^{\gamma,\pm}\Phi\|_2^2$ is continuous in the
+  $\cQ^{\cD}_{0,\gamma}(n,b)$ form norm, extending the identity to all $\Phi \in \cQ^{\cD}_{0,\gamma}(n,b)$.
+
+  Now fix $\Psi \in \cC^{\cD}(n,b)$ and let $K := \{X \in Q_b^n : \dist(X, \supp(\Psi)) \le \eta/2\} \Subset Q_b^n \setminus \Delta_n$.
+  On $K$, every pair separation obeys $|x_i - x_k| \ge \eta/2 > 0$. Since
+  $r \mapsto \min(r/R, 1)^\delta$ is Lipschitz on $[\eta/2, \infty)$ (even for $\delta \in (0,1)$,
+  with derivative bounded by $\delta(\eta/2)^{\delta-1} R^{-\delta}$ on $[\eta/2, R)$ and $0$ on
+  $(R,\infty)$), the product $W_{\delta,R}\Psi$ belongs to $W^{1,\infty}_c(Q_b^n \setminus \Delta_n) \cap L^2_{\mathrm{sym}}(Q_b^n)$.
+  Convolving with a radially symmetric mollifier $\rho_\varepsilon \in C_c^\infty(\R^{2n})$
+  ($\varepsilon < \eta/4$, preserving permutation symmetry and keeping support inside $K$) yields a
+  sequence in $\cC^{\cD}(n,b)$ converging to $W_{\delta,R}\Psi$ in $H^1(K)$---hence in
+  $\cQ^{\cD}_{0,\alpha}(n,b) \cap \cQ^{\cD}_{0,\beta}(n,b)$, as $A_j$ is bounded on $K$.
+
+  (ii) On $K$, write $W_{\delta,R}(X) = \exp(\delta \Phi_R^{\mathrm{tr}}(X))$ with
+  $\Phi_R^{\mathrm{tr}}(X) := -\sum_{1 \le i < k \le n} (\ln(R/|x_i - x_k|))_+$. Away from the
+  measure-zero union of spheres $\{|x_i - x_k| = R\}$,
+  \[
+    \partial_{j,1}\Phi_R^{\mathrm{tr}}(X) = \sum_{k \neq j} \frac{x_{j,1} - x_{k,1}}{|x_j - x_k|^2}\,\1_{|x_j - x_k| < R} = A_{j,R,2}^{<}(X),
+    \qquad
+    \partial_{j,2}\Phi_R^{\mathrm{tr}}(X) = \sum_{k \neq j} \frac{x_{j,2} - x_{k,2}}{|x_j - x_k|^2}\,\1_{|x_j - x_k| < R} = -A_{j,R,1}^{<}(X),
+  \]
+  because $A(x) = (-x_2, x_1)/|x|^2$. Therefore, almost everywhere on $Q_b^n$:
+  \begin{itemize}[leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
+    \item \emph{Forward ($\alpha = \beta + \delta$, operator $L_j^{\alpha,+}$):}
+    $-i\delta(\partial_{j,1} + i\partial_{j,2})\Phi_R^{\mathrm{tr}} = -i\delta(A_{j,R,2}^{<} - i A_{j,R,1}^{<}) = -\delta(A_{j,R,1}^{<} + i A_{j,R,2}^{<})$,
+    which cancels $+\delta(A_{j,R,1}^{<} + i A_{j,R,2}^{<})$ inside $\alpha(A_{j,1} + i A_{j,2})$
+    identically, yielding~\eqref{eq:intertwine-fwd}.
+    \item \emph{Reverse ($\beta = \alpha - \delta$, operator $L_j^{\beta,-}$):}
+    $-i\delta(\partial_{j,1} - i\partial_{j,2})\Phi_R^{\mathrm{tr}} = -i\delta(A_{j,R,2}^{<} + i A_{j,R,1}^{<}) = +\delta(A_{j,R,1}^{<} - i A_{j,R,2}^{<})$,
+    which cancels $-\delta(A_{j,R,1}^{<} - i A_{j,R,2}^{<})$ inside $\beta(A_{j,1} - i A_{j,2})$
+    identically, yielding~\eqref{eq:intertwine-rev}.
+  \end{itemize}
+
+  (iii) Notice that $|\widetilde{A}_{j,R,1} \pm i \widetilde{A}_{j,R,2}| = |\widetilde{A}_{j,R}|$ and
+  $0 \le W_{\delta,R} \le 1$ pointwise everywhere. Applying~(i), (ii), and Minkowski's inequality in
+  $L^2(Q_b^n; \C^n)$ gives, for both $(\gamma, \gamma') = (\beta, \alpha)$ (using $L^+$) and
+  $(\gamma, \gamma') = (\alpha, \beta)$ (using $L^-$),
+  \begin{align*}
+    \sqrt{q_{\gamma'}[W_{\delta,R}\Psi]}
+    &= \left(\sum_{j=1}^n \|L_j^{\gamma',\pm}(W_{\delta,R}\Psi)\|_2^2\right)^{1/2} \\
+    &\le \left(\sum_{j=1}^n \|L_j^{\gamma,\pm}\Psi\|_2^2\right)^{1/2}
+        + \delta\left(\sum_{j=1}^n \|\widetilde{A}_{j,R}\Psi\|_2^2\right)^{1/2}
+    = \sqrt{q_\gamma[\Psi]} + \delta\left(\sum_{j=1}^n \|\widetilde{A}_{j,R}\Psi\|_2^2\right)^{1/2}.
+  \end{align*}
+  Because $W_{\delta,R} > 0$ on $\supp(\Psi) \subset Q_b^n \setminus \Delta_n$ and $\|\Psi\|_2 = 1$,
+  we have $\|W_{\delta,R}\Psi\|_2^2 > 0$. Applying Jensen's inequality to the convex function
+  $t \mapsto e^{-t}$ against the probability measure $|\Psi(X)|^2 \, dX$ gives
+  \begin{align*}
+    \|W_{\delta,R}\Psi\|_2^2
+    &= \int_{Q_b^n} \exp\!\left(-2\delta \sum_{1 \le i < k \le n} \left(\ln\frac{R}{|x_i - x_k|}\right)_+\right) |\Psi(X)|^2 \, dX \\
+    &\ge \exp\!\left(-2\delta \sum_{1 \le i < k \le n} \int_{Q_b^n} \left(\ln\frac{R}{|x_i - x_k|}\right)_+ |\Psi(X)|^2 \, dX\right).
+  \end{align*}
+  Dividing $q_{\gamma'}[W_{\delta,R}\Psi]$ by $\|W_{\delta,R}\Psi\|_2^2$ proves~\eqref{eq:two-sided-transfer}.
+\end{proof}
+
+\subsection{Direct First-Difference Global \texorpdfstring{$C^{0,1/3}(\R)$}{C\textasciicircum(0,1/3)(R)} via Unit-Square Neumann Bracketing}
+
+We first record an elementary, explicit 2D Neumann Ladyzhenskaya inequality on rectangles of side
+lengths at least $1$, and then prove our first-difference global $C^{0,1/3}(\R)$ theorem directly
+from Theorem~\ref{thm:chiral-intertwining}.
+
+\begin{theorem}[Direct chiral global $C^{0,1/3}(\R)$ regularity]
+  \label{thm:global-holder}
+  There exists an explicit universal constant $C_{\mathrm{glob}} > 0$ such that for all
+  $\alpha, \beta \in \R$, with $\bar{\gamma} := \max(\dist(\alpha, 2\Z), \dist(\beta, 2\Z)) \in [0,1]$,
+  \begin{equation}
+    \label{eq:global-holder-main}
+    \big|c(\alpha) - c(\beta)\big|
+    \le C_{\mathrm{glob}}\Big(\bar{\gamma}^{1/2}\,|\alpha - \beta|^{1/3} + |\alpha - \beta|^{2/3}\Big)
+    \le 2 C_{\mathrm{glob}}\,|\alpha - \beta|^{1/3}.
+  \end{equation}
+  In particular, $c \in C^{0,1/3}(\R)$ globally with zero logarithmic factors using only chiral
+  intertwining and unit-square Neumann bracketing (without many-body Hardy inequalities).
+\end{theorem}
+
+\begin{lemma}[Explicit 2D Neumann Ladyzhenskaya inequality on rectangles]
+  \label{lem:neumann-ladyzh}
+  Let $B = (a_1, a_1 + L_1) \times (a_2, a_2 + L_2) \subset \R^2$ be an open rectangle with side
+  lengths $L_1, L_2 \ge 1$ (in particular $L_1, L_2 \in \{1, 2\}$). Then for every $g \in H^1(B)$,
+  \begin{equation}
+    \label{eq:neumann-ladyzh}
+    \|g\|_{L^4(B)}^2 \le \|g\|_{L^2(B)}^2 + 2\|g\|_{L^2(B)}\|\nabla g\|_{L^2(B)}
+    \le 2\Big(\|g\|_{L^2(B)}^2 + \|g\|_{L^2(B)}\|\nabla g\|_{L^2(B)}\Big).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  By translation invariance and density of $C^1(\overline{B})$ in $H^1(B)$, take
+  $B = (0, L_1) \times (0, L_2)$ and $g \in C^1(\overline{B})$. For any $x_1, y_1 \in (0, L_1)$
+  and fixed $x_2 \in (0, L_2)$,
+  $|g(x_1, x_2)|^2 = |g(y_1, x_2)|^2 + \int_{y_1}^{x_1} \partial_1(|g(t, x_2)|^2)\, dt \le |g(y_1, x_2)|^2 + 2\int_0^{L_1} |g(t, x_2)|\,|\partial_1 g(t, x_2)|\, dt$.
+  Averaging over $y_1 \in (0, L_1)$, using $L_1^{-1} \le 1$, and applying Cauchy--Schwarz yields
+  $|g(x_1, x_2)|^2 \le \|g(\cdot, x_2)\|_{L^2(0,L_1)}^2 + 2\|g(\cdot, x_2)\|_{L^2(0,L_1)}\|\partial_1 g(\cdot, x_2)\|_{L^2(0,L_1)} =: F_1(x_2)$.
+  Symmetrically, $|g(x_1, x_2)|^2 \le F_2(x_1)$ with $\int_0^{L_1} F_2(x_1)\, dx_1 \le \|g\|_2^2 + 2\|g\|_2\|\partial_2 g\|_2$,
+  while $\int_0^{L_2} F_1(x_2)\, dx_2 \le \|g\|_2^2 + 2\|g\|_2\|\partial_1 g\|_2$ by Cauchy--Schwarz
+  in $x_2$. Integrating $|g(x_1, x_2)|^4 \le F_1(x_2) F_2(x_1)$ over $B$ gives
+  $\|g\|_{L^4(B)}^4 \le (\|g\|_2^2 + 2\|g\|_2\|\nabla g\|_2)^2$; taking square roots proves~\eqref{eq:neumann-ladyzh}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:global-holder} (Proof 1: Unit-Square Neumann Bracketing)]
+  By evenness and $2$-periodicity of $c$, the $1$-Lipschitz folding map
+  $\varphi(\alpha) := \dist(\alpha, 2\Z) \in [0,1]$ satisfies $c(\alpha) = c(\varphi(\alpha))$,
+  $|\varphi(\alpha) - \varphi(\beta)| \le |\alpha - \beta|$, and
+  $\bar{\gamma} = \max(\varphi(\alpha), \varphi(\beta))$. We may thus assume $\alpha, \beta \in [0,1]$
+  with $\delta := |\alpha - \beta| > 0$, relabeled as $\{\gamma, \gamma'\} = \{\alpha, \beta\}$ so
+  that $c(\gamma') \ge c(\gamma)$ (hence $\gamma \le \bar{\gamma}$). Recall from
+  \cite{LundholmSeiringer2018} (or Theorem~\ref{thm:wa-exclusion} below) and~\eqref{eq:weyl-companion}
+  the uniform universal constants $\kappa_0 > 0$, $C_0 \ge 1$, $C_2 > 0$, and $C_W > 0$ such that
+  \begin{equation}
+    \label{eq:unif-recall}
+    \kappa_0\gamma(m^2 - C_0 m) \le E^{\cN}_{0,\gamma}(m,1) \le E^{\cD}_{0,\gamma}(m,1) \le C_2(m + \gamma m^2),
+    \qquad
+    c(\gamma) \le \frac{E^{\cD}_{0,\gamma}(m,1)}{m^2} \le c(\gamma) + C_W(\gamma^{1/2} m^{-1/2} + m^{-1})
+  \end{equation}
+  for all $\gamma \in [0,1]$ and all integers $m \ge 1$. Let $\delta_0 \in (0, \frac{1}{8}]$ be the
+  universal threshold fixed in Step~4 below. If $\delta \ge \delta_0$, then
+  $0 \le c(\gamma') - c(\gamma) \le c(\gamma') \le C_2 \le C_2 \delta_0^{-2/3}\delta^{2/3}$, which
+  immediately gives~\eqref{eq:global-holder-main}. Assume therefore $0 < \delta < \delta_0 \le \frac{1}{8}$.
+
+  \medskip\noindent\textbf{Case 1: $\gamma < \delta^{2/3}$.}
+  Then $\gamma' \le \gamma + \delta < \delta^{2/3} + \delta \le 2\delta^{2/3}$, so
+  $0 \le c(\gamma') - c(\gamma) \le c(\gamma') \le C_2 \gamma' \le 2 C_2 \delta^{2/3}$.
+
+  \medskip\noindent\textbf{Case 2: $\gamma \ge \delta^{2/3}$.}
+  Choose the integer grid size $M := \lceil \delta^{-1/3} \rceil \ge 2$, particle number $n := M^2$,
+  box side $b := M = \sqrt{n}$, and cutoff radius $R := \frac{1}{M} = n^{-1/2} \in (0, \frac{1}{2}]$.
+  Since $\delta^{-1/3} \ge 2$, we have $\delta^{-1/3} \le M \le 2\delta^{-1/3}$, hence
+  $\delta^{-2/3} \le n \le 4\delta^{-2/3}$ and $\gamma n \ge 1$. By scaling and~\eqref{eq:unif-recall},
+  $E_\gamma := E^{\cD}_{0,\gamma}(n, M)/n = E^{\cD}_{0,\gamma}(n, 1)/n^2 \le c(\gamma) + 2 C_W \gamma^{1/2} n^{-1/2}$
+  and $E_\gamma \le 2 C_2 \gamma$.
+  Fix any $\varepsilon > 0$ (we shall let $\varepsilon \downarrow 0$ at fixed $\gamma, n$ in Step~4)
+  and pick a normalized $\Psi \in \cC^{\cD}(n, M)$ with $q_\gamma[\Psi] \le n E_\gamma + \varepsilon$.
+  Tile $Q_M = (0,M)^2$ up to null sets into $n = M^2$ open unit squares
+  $S_a := (u, u+1) \times (v, v+1)$ for $a = (u,v) \in \{0,\dots,M-1\}^2$, with centers
+  $c_a = (u + \frac{1}{2}, v + \frac{1}{2})$ and occupation counts $n_a(X) := \#\{j : x_j \in S_a\}$.
+
+  \emph{Step 1: Uniform $\gamma$-independent second-moment occupation bound.}
+  By sector-expectation Neumann bracketing on $S_1,\dots,S_n$ and~\eqref{eq:unif-recall},
+  $2 C_2 \gamma n + \varepsilon \ge q_\gamma[\Psi] \ge \E_\Psi[\sum_a E^{\cN}_{0,\gamma}(n_a, 1)] \ge \kappa_0\gamma\,\E_\Psi[\sum_a (n_a^2 - C_0 n_a)]$.
+  Because $\sum_a n_a = n$ and $\gamma > 0$ cancels identically, we obtain
+  \begin{equation}
+    \label{eq:occ-moment}
+    \E_\Psi\!\left[\sum_a n_a^2\right] \le C_{\mathrm{occ}}\, n + \frac{\varepsilon}{\kappa_0\gamma},
+    \qquad
+    C_{\mathrm{occ}} := \frac{2 C_2}{\kappa_0} + C_0.
+  \end{equation}
+  Since $n_a(X) \le n$ pointwise,~\eqref{eq:occ-moment} immediately yields
+  $\E_\Psi[\sum_a n_a^3] \le n\,\E_\Psi[\sum_a n_a^2] \le C_{\mathrm{occ}}\, n^2 + \frac{\varepsilon n}{\kappa_0\gamma}$.
+
+  \emph{Step 2: Truncated long-range vector-potential bound.}
+  For $x_j \in S_a$, split $\widetilde{A}_{j,R}(X) = \widetilde{A}_{j,R}^{\mathrm{near}}(X) + \widetilde{A}_{j,R}^{\mathrm{far}}(X)$
+  into pairs $x_k \in S_b$ with $\|b - a\|_\infty \le 1$ (at most $9$ squares) and $\|b - a\|_\infty \ge 2$,
+  using $|\widetilde{A}_{j,R}|^2 \le 2|\widetilde{A}_{j,R}^{\mathrm{near}}|^2 + 2|\widetilde{A}_{j,R}^{\mathrm{far}}|^2$:
+  \begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=1.5pt]
+    \item \emph{Near term:} Let $N_a := \sum_{\|b-a\|_\infty \le 1} n_b$. Every term in
+    $\widetilde{A}_{j,R}^{\mathrm{near}}$ has $|x_j - x_k| \ge R$, so $|\widetilde{A}_{j,R}^{\mathrm{near}}| \le N_a / R$.
+    By H\"older's inequality ($N_a^3 \le 81\sum_{\|b-a\|_\infty \le 1} n_b^3$), $R^{-2} = n$, and
+    $n_b \le n$, counting each $b$ in at most $9$ neighborhoods yields
+    $\sum_{j=1}^n |\widetilde{A}_{j,R}^{\mathrm{near}}|^2 \le R^{-2}\sum_a N_a^3 \le 729 R^{-2}\sum_b n_b^3 \le 729\, n^2 \sum_b n_b^2$.
+    \item \emph{Far term:} For $x_j \in S_a$, $x_k \in S_b$ with $v := b - a$ obeying $\|v\|_\infty \ge 2$,
+    $|x_j - x_k| \ge |v| - \sqrt{2} \ge |v|(1 - \frac{\sqrt{2}}{2}) > \frac{1}{4}|v|$. By Cauchy--Schwarz,
+    $|\widetilde{A}_{j,R}^{\mathrm{far}}|^2 \le 16(\sum_b n_b^2)\sum_{2 \le \|v\|_\infty \le M-1} |v|^{-2}$.
+    Each $\ell^\infty$-shell $\|v\|_\infty = r$ ($r \ge 2$) has $8r$ lattice points with $|v| \ge r$,
+    so the lattice sum is at most $8\sum_{r=2}^{M-1} r^{-1} \le 8\ln M = 4\ln n < 10\ln(2n) \le 10 n$
+    ($n \ge 4$). Summing over $j = 1,\dots,n$ gives
+    $\sum_{j=1}^n |\widetilde{A}_{j,R}^{\mathrm{far}}|^2 \le 160\, n^2 \sum_b n_b^2$.
+  \end{itemize}
+  Combining via $|u+v|^2 \le 2|u|^2 + 2|v|^2$, taking expectations, and inserting~\eqref{eq:occ-moment} gives
+  \begin{equation}
+    \label{eq:Atilde-bound}
+    \frac{1}{n}\sum_{j=1}^n \|\widetilde{A}_{j,R}\Psi\|_2^2
+    \le C_A\, n^2 + \frac{1778\, n^2\,\varepsilon}{\kappa_0\gamma},
+    \qquad
+    C_A := 2(729 + 160)\, C_{\mathrm{occ}} = 1778\, C_{\mathrm{occ}}.
+  \end{equation}
+
+  \emph{Step 3: Short-range Jastrow denominator exponent.}
+  For each shift $s = (s_1, s_2) \in \{0,1\}^2$, let $\cG^{(s)}$ be the partition of $Q_M = (0,M)^2$
+  induced by the shifted $2\times 2$ grid of open squares $(2k_1 - s_1, 2k_1 + 2 - s_1) \times (2k_2 - s_2, 2k_2 + 2 - s_2)$
+  ($k_1, k_2 \in \Z$) intersected with $Q_M$. Because $M \ge 2$ is an integer, every cell $B_a \in \cG^{(s)}$
+  is an open rectangle with both side lengths in $\{1, 2\}$ (a union of at most $4$ unit squares $S_b$).
+  Moreover, whenever $x_i, x_k \in Q_M$ satisfy $|x_i - x_k| < R \le \frac{1}{2}$, each coordinate
+  interval between $x_{i,\nu}$ and $x_{k,\nu}$ avoids either all even integers ($s_\nu = 0$) or all
+  odd integers ($s_\nu = 1$), so the pair $(x_i, x_k)$ lies inside a single cell $B_a$ of at least
+  one of the four grids $\cG^{(s)}$.
+
+  Fix one grid $\cG^{(s)}$ and decompose $Q_M^n$ up to null sets into disjoint occupation sectors
+  $U_I = \prod_{j=1}^n B_{I(j)}$, with probabilities $p_I := \int_{U_I} |\Psi|^2 \, dX$, cell counts
+  $m_a(I) := \#\{j : I(j) = a\}$, and local diamagnetic kinetic energies
+  $E_{I,a} := \sum_{j: I(j) = a} \int_{U_I} |\nabla_{x_j}|\Psi||^2 \, dX$. For any sector $I$, cell
+  $B_a$ with $m_a(I) \ge 2$, and distinct $j, k$ with $I(j) = I(k) = a$, hold $X_{\neq j}$ fixed and
+  apply Cauchy--Schwarz in $x_j \in B_a$ followed by Lemma~\ref{lem:neumann-ladyzh} to
+  $g(x_j) := |\Psi(x_j, X_{\neq j})|$:
+  \[
+    \int_{B_a} \left(\ln\frac{R}{|x_j - x_k|}\right)_+ |\Psi(x_j, X_{\neq j})|^2 \, dx_j
+    \le \sqrt{\frac{\pi}{2}}\, R \Big(\|g\|_{L^2(B_a)}^2 + 2\|g\|_{L^2(B_a)}\|\nabla_{x_j} g\|_{L^2(B_a)}\Big),
+  \]
+  using $\int_{|y| < R} (\ln(R/|y|))^2\, dy = 2\pi R^2 \int_0^\infty u^2 e^{-2u}\, du = \frac{\pi}{2} R^2$.
+  Integrating over $X_{\neq j}$ via Cauchy--Schwarz, summing over unordered pairs $\{j,k\}$ in $B_a$
+  (half the sum over ordered pairs), applying Cauchy--Schwarz over $j$ with $I(j) = a$
+  ($\sum_{j: I(j)=a} (\int_{U_I}|\nabla_{x_j}|\Psi||^2)^{1/2} \le \sqrt{m_a}\sqrt{E_{I,a}}$), and
+  finally applying Cauchy--Schwarz over all $(I, a)$ yields
+  \begin{align*}
+    \sum_I \sum_a \sum_{\substack{j < k \\ I(j)=I(k)=a}} \int_{U_I} \left(\ln\frac{R}{|x_j - x_k|}\right)_+ |\Psi|^2 \, dX
+    &\le \frac{1}{2}\sqrt{\frac{\pi}{2}}\, R \left(
+      \E_\Psi\!\left[\sum_a m_a^2\right]
+      + 2\left(\E_\Psi\!\left[\sum_a m_a^3\right]\right)^{1/2}\!\left(\sum_{I,a} E_{I,a}\right)^{1/2}
+    \right).
+  \end{align*}
+  Since each cell $B_a$ is a union of at most $4$ unit squares, $m_a^2 \le 4\sum_{S_b \subset B_a} n_b^2$,
+  so $\E_\Psi[\sum_a m_a^2] \le 4\E_\Psi[\sum_b n_b^2]$ and
+  $\E_\Psi[\sum_a m_a^3] \le n\E_\Psi[\sum_a m_a^2] \le 4 n\E_\Psi[\sum_b n_b^2]$. By the
+  diamagnetic inequality, $\sum_{I,a} E_{I,a} = \sum_{j=1}^n \int_{Q_M^n} |\nabla_{x_j}|\Psi||^2 \, dX \le q_\gamma[\Psi] \le 2 C_2\gamma n + \varepsilon$.
+  Summing over all $4$ grids $\cG^{(s)}$ and substituting $R = n^{-1/2}$ and~\eqref{eq:occ-moment} gives
+  \begin{equation}
+    \label{eq:jastrow-exp-bound}
+    \sum_{1 \le i < k \le n} \int_{Q_M^n} \left(\ln\frac{R}{|x_i - x_k|}\right)_+ |\Psi|^2 \, dX
+    \le C_J\big(n^{1/2} + \gamma^{1/2} n\big) + o_{\varepsilon\downarrow 0}(1),
+  \end{equation}
+  where $C_J := 2\sqrt{2\pi}\,\max(2 C_{\mathrm{occ}},\, \sqrt{8 C_2 C_{\mathrm{occ}}})$.
+
+  \emph{Step 4: Final assembly.}
+  Insert~\eqref{eq:Atilde-bound} and~\eqref{eq:jastrow-exp-bound} into Theorem~\ref{thm:chiral-intertwining}(iii),
+  divide by $n$, use $c(\gamma') \le E^{\cD}_{0,\gamma'}(n, M)/n$~\cite[Corollary~4.1]{AFS2026}, and
+  let $\varepsilon \downarrow 0$:
+  $c(\gamma') \le e^X(\sqrt{E_\gamma} + \delta\sqrt{C_A}\, n)^2$ with
+  $X := 2 C_J \delta(n^{1/2} + \gamma^{1/2} n) \le 8 C_J(\gamma^{1/2}\delta^{1/3} + \delta^{2/3}) \le 16 C_J \delta^{1/3} \le 1$
+  for all $\delta \le \delta_0 := \min(\frac{1}{8},\, (16 C_J)^{-3})$ (using $n \le 4\delta^{-2/3}$).
+  On $[0,1]$, $e^X \le 1 + 2X$. Expanding with $E_\gamma \le c(\gamma) + 2 C_W\gamma^{1/2}\delta^{1/3}$,
+  $\sqrt{E_\gamma} \le \sqrt{2 C_2}\,\gamma^{1/2}$, and $\delta n \le 4\delta^{1/3}$ gives
+  \[
+    \big(\sqrt{E_\gamma} + \delta\sqrt{C_A}\, n\big)^2
+    \le c(\gamma) + \big(2 C_W + 8\sqrt{2 C_2 C_A}\big)\gamma^{1/2}\delta^{1/3} + 16 C_A \delta^{2/3},
+  \]
+  and since $(\sqrt{E_\gamma} + \delta\sqrt{C_A}\, n)^2 \le 4 C_2\gamma + 32 C_A \delta^{2/3}$ while
+  $\gamma, \delta \in (0,1]$, the $+2X(\dots)$ term is likewise bounded by a universal multiple of
+  $\gamma^{1/2}\delta^{1/3} + \delta^{2/3}$. Since $\gamma \le \bar{\gamma}$, this proves~\eqref{eq:global-holder-main}.
+\end{proof}
+
+\subsection{Proof 2: Pure 2D Gagliardo--Nirenberg Proof Without Neumann Bracketing}
+
+Remarkably, Theorem~\ref{thm:chiral-intertwining} yields global H\"older continuity on all of $\R$
+even \emph{without} invoking unit-square Neumann bracketing or the local exclusion principle, via
+elementary 2D $L^{2p}$ Gagliardo--Nirenberg interpolation.
+
+\begin{proposition}[Pure Sobolev global H\"older continuity]
+  \label{prop:pure-sobolev}
+  For every integer $p \ge 2$, there exists an explicit constant $C_p > 0$ such that
+  \begin{equation}
+    \label{eq:pure-sobolev-holder}
+    \big|c(\alpha) - c(\beta)\big|
+    \le C_p\,|\alpha - \beta|^{\frac{2p-1}{6p-1}}
+    \qquad \forall \alpha,\beta \in \R
+  \end{equation}
+  (giving $C^{0,3/11}(\R)$ at $p = 2$, $C^{0,5/17}(\R)$ at $p = 3$, and $\frac{2p-1}{6p-1} \uparrow \frac{1}{3}$
+  as $p \to \infty$). Optimizing over $p \in \Z_{\ge 2}$ as a function of $d = |\alpha - \beta|$ yields
+  $|c(\alpha) - c(\beta)| \le C\, d^{1/3}(\ln(2 + d^{-1}))^{2/3}$ globally on $\R$ using zero
+  Neumann bracketing.
+\end{proposition}
+
+\begin{proof}
+  For any $h \in C_c^\infty(\R^2)$, $|h(x_1, x_2)| \le \frac{1}{2}\int_\R |\partial_1 h(t, x_2)|\,dt$
+  and $|h(x_1, x_2)| \le \frac{1}{2}\int_\R |\partial_2 h(x_1, s)|\,ds$; multiplying, integrating
+  over $\R^2$, and using Minkowski's integral inequality gives
+  $\|h\|_{L^2(\R^2)}^2 \le \frac{1}{4}\|\partial_1 h\|_1\|\partial_2 h\|_1 \le \frac{1}{8}\|\nabla h\|_{L^1(\R^2)}^2$.
+  Applying this to $h = |g|^k$ ($g \in H^1(\R^2)$, integer $k \ge 2$) via Cauchy--Schwarz gives
+  $\|g\|_{L^{2k}(\R^2)}^{2k} \le \frac{k^2}{8}\|g\|_{L^{2(k-1)}(\R^2)}^{2(k-1)}\|\nabla g\|_{L^2(\R^2)}^2$.
+  Iterating $k = 2,\dots,p$ and using the AM--GM bound $(p!)^{1/p} \le \frac{p+1}{2}$ yields
+  \begin{equation}
+    \label{eq:gn-2p}
+    \|g\|_{L^{2p}(\R^2)}^2
+    \le \frac{(p!)^{2/p}}{8^{(p-1)/p}}\,\|g\|_{L^2(\R^2)}^{2/p}\,\|\nabla g\|_{L^2(\R^2)}^{2 - 2/p}
+    \le \frac{p^2}{4}\,\|g\|_{L^2(\R^2)}^{2/p}\,\|\nabla g\|_{L^2(\R^2)}^{2 - 2/p}
+    \qquad (\forall p \ge 2).
+  \end{equation}
+
+  Fix $\gamma, \gamma' \in [0,1]$ with $\delta := |\gamma' - \gamma| > 0$, any integer $n \ge 2$,
+  box side $b := \sqrt{n}$, cutoff $R > 0$, and a normalized $\varepsilon$-minimizer
+  $\Psi \in \cC^{\cD}(n, \sqrt{n})$ of $E^{\cD}_{0,\gamma}(n, \sqrt{n})$ extended by zero to
+  $\R^{2n}$. By permutation symmetry and the diamagnetic inequality,
+  $\mathcal{K}_1 := \int_{\R^{2n}} |\nabla_{x_1}|\Psi||^2\, dX \le q_\gamma[\Psi]/n \le 2 C_2 + \varepsilon/n$.
+  Let $q := \frac{p}{p-1} \in (1, 2]$. Holding $X_{\neq j}$ fixed, applying H\"older $(q,p)$ in
+  $x_j \in \R^2$ together with~\eqref{eq:gn-2p}, and then integrating over $X_{\neq j}$ via
+  H\"older $(p,q)$ gives:
+  \begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+    \item \emph{Short-range Jastrow exponent:} Since
+    $(\int_{|y|<R} (\ln(R/|y|))^q\, dy)^{1/q} = (2\pi R^2 \Gamma(q+1)/2^{q+1})^{1/q} \le \pi R^{2-2/p}$
+    (as $q \in (1,2] \implies \Gamma(q+1) \le 2$), summing over all $\binom{n}{2} \le \frac{1}{2} n^2$
+    pairs yields
+    $X = 2\delta \sum_{i < k} \int_{\R^{2n}} (\ln(R/|x_i - x_k|))_+ |\Psi|^2 \, dX \le \frac{\pi p^2}{4}\mathcal{K}_1^{1 - 1/p}\delta n^2 R^{2 - 2/p}$.
+    \item \emph{Long-range vector potential:} Cauchy--Schwarz gives
+    $|\widetilde{A}_{j,R}|^2 \le (n-1)\sum_{k\neq j} |x_j - x_k|^{-2}\1_{|x_j - x_k| \ge R}$.
+    Since $(\int_{|y|\ge R} |y|^{-2q}\, dy)^{1/q} = (\pi(p-1))^{1-1/p} R^{-2/p} \le \pi p R^{-2/p}$,
+    summing over all $n(n-1)$ ordered pairs $(j,k)$ yields
+    $\frac{1}{n}\sum_{j=1}^n \|\widetilde{A}_{j,R}\Psi\|_2^2 \le \frac{\pi p^3}{4}\mathcal{K}_1^{1-1/p} n^2 R^{-2/p}$.
+  \end{enumerate}
+  Choosing $R := n^{-\frac{p}{2p-1}}$ balances $n^2 R^{2-2/p} = n R^{-1/p} = n^{\frac{2p}{2p-1}}$
+  identically. Inserting into Theorem~\ref{thm:chiral-intertwining}(iii), sending $\varepsilon \downarrow 0$,
+  and combining with~\eqref{eq:weyl-companion} ($E_\gamma \le c(\gamma) + 2 C_W n^{-1/2}$) gives
+  $c(\gamma') - c(\gamma) \le C\bigl(n^{-1/2} + p^2 \delta n^{\frac{2p}{2p-1}}\bigr)$ whenever
+  $p^2 \delta n^{\frac{2p}{2p-1}} \le 1$. Choosing $n := \lceil (p^2\delta)^{-\frac{2(2p-1)}{6p-1}} \rceil$
+  (for $p^2\delta$ below a universal threshold) balances both terms at
+  $(p^2\delta)^{\frac{2p-1}{6p-1}}$, proving~\eqref{eq:pure-sobolev-holder}. Finally, choosing
+  $p := \lceil \frac{1}{6}\ln(2/\delta) \rceil \ge 2$ for small $\delta$ makes
+  $\delta^{\frac{2p-1}{6p-1}} = O(\delta^{1/3})$ and $p^{2(2p-1)/(6p-1)} \le p^{2/3} = O((\ln(2 + \delta^{-1}))^{2/3})$.
+\end{proof}
+
+\subsection{Sharp Annular Logarithmic Hardy, Disk Mass-Loss, and the Bosonic-Clump Wall}
+
+To test whether a sharper short-range/long-range Hardy estimate on $|\nabla|\Psi||$ alone can push
+chiral intertwining~\eqref{eq:two-sided-transfer} beyond exponent $1/3$, we establish two sharp
+two-dimensional inequalities on squares and then prove the exact bosonic-clump obstruction that
+caps all diamagnetic-only bounds at $1/3$.
+
+\begin{theorem}[Sharp annular logarithmic Hardy and disk mass-loss inequalities on $Q_b$]
+  \label{thm:annular-hardy}
+  Let $Q_b = (0,b)^2 \subset \R^2$, $y \in Q_b$, $L := \sqrt{2}\,b = \operatorname{diam}(Q_b)$,
+  and $R \in (0, L)$. Then for every $u \in H^1_0(Q_b)$:
+  \begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+    \item \emph{(Unimprovable annular logarithmic Hardy inequality.)}
+    \begin{equation}
+      \label{eq:annular-hardy}
+      \int_{Q_b,\, |x - y| \ge R} \frac{|u(x)|^2}{|x - y|^2}\, dx
+      \le \frac{4}{\pi^2}\left(\ln\frac{\sqrt{2}\,b}{R}\right)^2
+          \int_{Q_b,\, |x - y| \ge R} |\nabla u(x)|^2\, dx.
+    \end{equation}
+    This sharpens the elementary divergence-theorem constant $4$ by the exact factor
+    $\pi^2 \approx 9.8696\times$, and is saturated on $B(y, L)$ by the $C^1$ profile
+    $u(x) = \sin\bigl(\frac{\pi\ln(L/|x - y|)}{2\ln(L/R)}\bigr)$ for $R \le |x - y| \le L$
+    extended constantly by $1$ on $B(y, R)$.
+    \item \emph{(Exact disk mass-loss inequality.)}
+    \begin{equation}
+      \label{eq:disk-mass-loss}
+      \int_{Q_b,\, |x - y| < R} \left(\ln\frac{R}{|x - y|}\right)_+ |u(x)|^2\, dx
+      \le \frac{R^2}{4}\left(\ln\frac{\sqrt{2}\,b}{R} + 1\right)
+          \int_{Q_b} |\nabla u(x)|^2\, dx,
+    \end{equation}
+    where the leading coefficient $\frac{1}{4}$ is asymptotically sharp as $L/R \to \infty$
+    (saturated to leading order on $B(y, L)$ by the truncated harmonic profile
+    $u(x) = \min(\ln(L/|x - y|)/\ln(L/R),\, 1)$).
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  By density, take $u \in C_c^\infty(Q_b)$ and extend $u$ by zero outside $Q_b$, so that
+  $u(y + r e^{i\theta}) = 0$ for all $r \ge L = \operatorname{diam}(Q_b)$.
+
+  (i) Set $T := \ln(L/R) > 0$. For each fixed $\theta \in [0, 2\pi)$, make the conformal log-polar
+  change of variable $r = L e^{-t}$ ($t \in [0, T]$) and put $v_\theta(t) := u(y + L e^{-t} e^{i\theta})$.
+  Then $v_\theta(0) = 0$ and $v_\theta'(t) = -r\partial_r u(y + r e^{i\theta})$. By the sharp 1D
+  mixed Dirichlet--Neumann Wirtinger inequality on $[0, T]$ (lowest eigenvalue $\frac{\pi^2}{4 T^2}$
+  of $-\frac{d^2}{dt^2}$ with $v(0) = 0$, $v'(T) = 0$),
+  \[
+    \int_R^L \frac{|u(y + r e^{i\theta})|^2}{r^2}\, r\, dr
+    = \int_0^T |v_\theta(t)|^2\, dt
+    \le \frac{4 T^2}{\pi^2} \int_0^T |v_\theta'(t)|^2\, dt
+    = \frac{4 T^2}{\pi^2} \int_R^L |\partial_r u|^2 r\, dr
+    \le \frac{4 T^2}{\pi^2} \int_R^L |\nabla u|^2 r\, dr.
+  \]
+  Integrating over $\theta \in [0, 2\pi)$ proves~\eqref{eq:annular-hardy}. (For comparison,
+  applying the divergence theorem to $G(x) = \frac{x - y}{|x - y|^2}\ln\frac{|x - y|}{R}$, which
+  satisfies $\operatorname{div} G = |x - y|^{-2}$, yields the coarser constant $4 T^2$.) The stated
+  profile satisfies $v_\theta(t) = \sin(\frac{\pi t}{2T})$ on $[0, T]$, achieving exact equality
+  in~\eqref{eq:annular-hardy} on $B(y, L)$ with $v_\theta'(T) = 0$.
+
+  (ii) For every $r \in (0, R)$ and $\theta \in [0, 2\pi)$, the fundamental theorem of calculus
+  $u(y + r e^{i\theta}) = -\int_r^L \partial_s u(y + s e^{i\theta})\, ds$ and Cauchy--Schwarz with
+  weights $s^{-1/2}, s^{1/2}$ give
+  \[
+    |u(y + r e^{i\theta})|^2
+    \le \left(\int_r^L \frac{ds}{s}\right)\left(\int_r^L |\partial_s u(y + s e^{i\theta})|^2 s\, ds\right)
+    \le \ln\!\left(\frac{L}{r}\right) \int_0^L |\nabla u(y + s e^{i\theta})|^2 s\, ds.
+  \]
+  Multiplying by $r\ln(R/r)$ and integrating over $r \in (0, R)$ and $\theta \in [0, 2\pi)$ yields
+  \eqref{eq:disk-mass-loss}, since substituting $r = R e^{-s}$ evaluates the radial weight exactly:
+  \[
+    \int_0^R r\ln\!\left(\frac{R}{r}\right)\ln\!\left(\frac{L}{r}\right) dr
+    = R^2 \int_0^\infty s\bigl(\ln(L/R) + s\bigr) e^{-2s}\, ds
+    = R^2\left(\frac{\ln(L/R)}{4} + \frac{1}{4}\right)
+    = \frac{R^2}{4}\left(\ln\frac{L}{R} + 1\right).
+  \]
+  Finally, on $B(y, L)$, the truncated harmonic profile $u(r) = \min(\ln(L/r)/\ln(L/R), 1)$ has
+  $\int_{B(y,L)} |\nabla u|^2\, dx = 2\pi / \ln(L/R)$ and
+  $\int_{|x - y| < R} \ln(R/|x - y|)|u|^2\, dx = \frac{\pi}{2} R^2$, attaining the exact ratio
+  $\frac{R^2}{4}\ln(L/R)$ as $L/R \to \infty$.
+\end{proof}
+
+\begin{proposition}[Annular log-Hardy bound in~\eqref{eq:two-sided-transfer} and the bosonic-clump $\Omega(n^2)$ wall]
+  \label{prop:weapon1-wall}
+  \mbox{}
+  \begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+    \item \emph{(Zero-bracketing chiral bound.)} Inserting Theorem~\ref{thm:annular-hardy} and the
+    diamagnetic inequality $|\nabla_{x_j}|\Psi|| \le |D_j^\gamma\Psi|$ into
+    Theorem~\ref{thm:chiral-intertwining}(iii) with $b = \sqrt{n}$ and $R = n^{-1}$ yields an
+    explicit universal constant $C > 0$ such that for all $\alpha, \beta \in \R$ with
+    $d := |\alpha - \beta|$,
+    \begin{equation}
+      \label{eq:weapon1-holder}
+      \big|c(\alpha) - c(\beta)\big|
+      \le C\Big(\bar{\gamma}^{2/3}\, d^{1/3}\bigl(\ln(2 + d^{-1})\bigr)^{1/3} + d\Big)
+    \end{equation}
+    (sharpening the near-boson exponent of $\bar{\gamma}$ in~\eqref{eq:global-holder-main} from
+    $1/2$ to $2/3$ with zero Neumann bracketing and zero many-body Hardy inequalities).
+    \item \emph{(Exact bosonic-clump obstruction.)} No estimate bounding
+    $\sum_{j=1}^n \|A_j\Psi\|_2^2$ solely in terms of the diamagnetic gradient energy
+    $\sum_{j=1}^n \|\nabla_{x_j}|\Psi|\|_2^2$ can improve the factor $n^2$ in~\eqref{eq:Atilde-bound}
+    or break exponent $1/3$. Specifically, for the $n$-boson Gaussian clump
+    $\Psi(X) := \prod_{j=1}^n (\pi r_0^2)^{-1/2} e^{-|x_j|^2/(2 r_0^2)}$ on $\R^{2n}$ ($r_0 > 0$,
+    $q_0[\Psi] = n/r_0^2$),
+    \begin{equation}
+      \label{eq:boson-clump-wall}
+      \sum_{j=1}^n \|A_j\Psi\|_2^2
+      \ge \ln\!\left(\frac{4}{3}\right)(n - 1)(n - 2)\, q_0[\Psi]
+      \approx 0.28768\,(n - 1)(n - 2)\, q_0[\Psi]
+      = \Omega(n^2)\, q_0[\Psi],
+    \end{equation}
+    and the truncated sum $\sum_{j=1}^n \|\widetilde{A}_{j,R}\Psi\|_2^2$ satisfies the same lower
+    bound with coefficient $\ln(4/3) - o_{R/r_0\downarrow 0}(1)$ (and holds equally for compactly
+    supported cutoffs inside $Q_b$ with $b \gg r_0$).
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  (i) Fold to $\gamma, \gamma' \in [0,1]$ with $c(\gamma') \ge c(\gamma)$ and
+  $\delta := |\gamma' - \gamma| \in (0, 1]$. For $\delta > \delta_0$ (a small universal constant),
+  $c(\gamma') - c(\gamma) \le C_2 \le C_2\delta_0^{-1}\delta$. For $\delta \le \delta_0$ and
+  $\gamma \le \delta\ln(2 + \delta^{-1})$, we have
+  $\gamma = \gamma^{2/3}\gamma^{1/3} \le \gamma^{2/3}\delta^{1/3}(\ln(2 + \delta^{-1}))^{1/3}$, so
+  $c(\gamma') \le C_2(\gamma + \delta)$ already obeys~\eqref{eq:weapon1-holder}. Assume now
+  $\gamma > \delta\ln(2 + \delta^{-1})$ and fix $n \ge 2$ with $\gamma n \ge 1$, $b = \sqrt{n}$,
+  and $R = n^{-1}$ (so $L/R = \sqrt{2}\, n^{3/2}$). For a normalized $\varepsilon$-minimizer
+  $\Psi \in \cC^{\cD}(n, \sqrt{n})$ of $E^{\cD}_{0,\gamma}(n, \sqrt{n})$, apply
+  Theorem~\ref{thm:annular-hardy}(i)--(ii) to $u(x_j) := |\Psi(x_j, X_{\neq j})|$ for each fixed
+  $k \neq j$, integrate over $X_{\neq j}$, and sum over all $n(n - 1)$ ordered pairs $(j, k)$ using
+  $|\widetilde{A}_{j,R}|^2 \le (n - 1)\sum_{k \neq j} |x_j - x_k|^{-2}\1_{|x_j - x_k| \ge R}$ and
+  $\sum_j \|\nabla_{x_j}|\Psi|\|_2^2 \le q_\gamma[\Psi]$:
+  \[
+    \sum_{j=1}^n \|\widetilde{A}_{j,R}\Psi\|_2^2
+    \le \frac{4}{\pi^2}(n - 1)^2\Big(\ln(\sqrt{2}\, n^{3/2})\Big)^2 q_\gamma[\Psi],
+    \qquad
+    X \le \frac{1}{4}\delta(n - 1) n^{-2}\Big(\ln(\sqrt{2}\, n^{3/2}) + 1\Big) q_\gamma[\Psi].
+  \]
+  Inserting into Theorem~\ref{thm:chiral-intertwining}(iii), letting $\varepsilon \downarrow 0$,
+  and using $E_\gamma \le 2 C_2 \gamma$ gives $X = O(\gamma\delta\ln n) \le 1$ and
+  $c(\gamma') - c(\gamma) \le C'\bigl(\gamma^{1/2} n^{-1/2} + \gamma\delta n\ln n + \gamma\delta^2 n^2(\ln n)^2\bigr)$.
+  Choosing $n := \lceil \gamma^{-1/3}\delta^{-2/3}(\ln(2 + \delta^{-1}))^{-2/3}\rceil$ (which obeys
+  $\gamma n \ge (\gamma/(\delta\ln(2+\delta^{-1})))^{2/3} > 1$) balances the first two terms at
+  $O(\gamma^{2/3}\delta^{1/3}(\ln(2+\delta^{-1}))^{1/3})$, while the third term is at most the same
+  order because $\gamma > \delta\ln(2 + \delta^{-1})$, proving~\eqref{eq:weapon1-holder}.
+
+  (ii) Because $x_1,\dots,x_n$ are i.i.d.\ with density $\rho(x) = (\pi r_0^2)^{-1} e^{-|x|^2/r_0^2}$,
+  expanding $|A_j(X)|^2$ and dropping the nonnegative diagonal terms gives
+  $\sum_{j=1}^n \|A_j\Psi\|_2^2 \ge n(n - 1)(n - 2)\,\E[A(x_1 - x_2)\cdot A(x_1 - x_3)]$.
+  Conditioning on $x_1$ and using independence of $x_2, x_3$ yields
+  $\E[A(x_1 - x_2)\cdot A(x_1 - x_3)] = \int_{\R^2} |\bar{A}_0(x)|^2 \rho(x)\, dx$, where
+  $\bar{A}_0(x) := \int_{\R^2} A(x - y)\rho(y)\, dy$. By the 2D Newton shell theorem
+  ($\frac{1}{2\pi}\int_0^{2\pi} \frac{r - s\cos\theta}{r^2 + s^2 - 2rs\cos\theta}\, d\theta = \frac{1}{r}\1_{s < r}$),
+  $\bar{A}_0(x) = \frac{x^\perp}{|x|^2}(1 - e^{-|x|^2/r_0^2})$. Substituting $t = |x|^2/r_0^2$ and
+  evaluating Frullani's integral gives
+  \[
+    \int_{\R^2} |\bar{A}_0(x)|^2 \rho(x)\, dx
+    = \frac{1}{r_0^2}\int_0^\infty \frac{(1 - e^{-t})^2 e^{-t}}{t}\, dt
+    = \frac{1}{r_0^2}\int_0^\infty \frac{(e^{-t} - e^{-2t}) - (e^{-2t} - e^{-3t})}{t}\, dt
+    = \frac{1}{r_0^2}\ln\!\left(\frac{4}{3}\right).
+  \]
+  Since $q_0[\Psi] = n\int_{\R^2} |\nabla\sqrt{\rho}|^2\, dx = n/r_0^2$, this proves
+  \eqref{eq:boson-clump-wall}; dominated convergence gives the same limit for $\widetilde{A}_{j,R}$
+  as $R/r_0 \downarrow 0$.
+\end{proof}
+
+% ============================================================================
+\section{Zero-Exception Full Nearest-Neighbor and Second-Nearest-Neighbor Magnetic Hardy Inequalities}
+\label{sec:full-hardy}
+
+In~\cite[Lemma~6.2]{Helminen2026}, the Gabriel-shrunk pair regions $\cV_{ij}(\gamma)$ at
+$\gamma = 2/\sqrt{3}$ yielded a zero-exception \emph{closest-pair} magnetic Hardy inequality
+controlling $\rho(X)^{-2} = \max_j \rho_j(X)^{-2}$ with constant $2\alpha^2/5$. As we prove in
+Proposition~\ref{prop:conformal-breakdown} below, $\gamma = 2/\sqrt{3}$ sits precisely on a
+geometric phase transition where full nearest-neighbor control $\sum_{j=1}^N \rho_j(X)^{-2}$ breaks
+down. Dilating $\gamma$ strictly into $(2/\sqrt{3}, 2)$ creates a strict geometric tree contraction
+while preserving the exact even-phase gauge removal on every pair disk.
+
+\subsection{Dilated Gabriel-Shrunk Pair Regions and Nearest-Neighbor Tree Contraction}
+
+For $N \ge 2$, $1 \le i < j \le N$, and $\gamma \in (0, 2)$, define the open \emph{dilated
+Gabriel-shrunk pair region}
+\begin{equation}
+  \label{eq:V-gamma-def}
+  \cV_{ij}(\gamma) := \left\{ X \in (\R^2)^N : 0 < |x_i - x_j| < \gamma\, d_{ij}(X) \right\},
+  \qquad
+  d_{ij}(X) := \min_{k \neq i,j} \left|x_k - \frac{x_i + x_j}{2}\right|
+\end{equation}
+(with $d_{ij} := +\infty$ when $N = 2$). We write $e = \{i,j\} \in \cV(\gamma)$ as shorthand for
+$X \in \cV_{ij}(\gamma)$, and $\deg_{\cV(\gamma)}(i; X) := \#\{j \neq i : X \in \cV_{ij}(\gamma)\}$.
+
+\begin{lemma}[Degree bound, even-phase Hardy, and strict nearest-neighbor contraction]
+  \label{lem:dilated-gabriel}
+  Let $\gamma \in (2/\sqrt{3}, 2)$ and set
+  \begin{equation}
+    \label{eq:theta-D-lambda}
+    \theta_\gamma := \arccos\!\left(\frac{5}{4} - \frac{1}{\gamma^2}\right) \in \left(0, \frac{\pi}{3}\right),
+    \qquad
+    D(\gamma) := \left\lceil \frac{2\pi}{\theta_\gamma} \right\rceil - 1,
+    \qquad
+    \lambda_\gamma := \sqrt{\frac{2}{\gamma^2} - \frac{1}{2}} \in (0, 1).
+  \end{equation}
+  Then for every $N \ge 2$ and every $X \in (\R^2)^N \setminus \Delta_N$:
+  \begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+    \item \emph{(Universal degree bound.)}
+    $\deg_{\cV(\gamma)}(i; X) \le \min(N - 1, D(\gamma))$ for all $i \in \{1,\dots,N\}$.
+    \item \emph{(Even-phase $\alpha^2$ and radial-Neumann pair inequalities.)} For every
+    $\alpha \in [0,1]$ and $\Psi \in \cQ_{0,\alpha}(\R^{2N})$,
+    \begin{equation}
+      \label{eq:pair-alpha2}
+      \sum_{1 \le i < j \le N} \int_{\cV_{ij}(\gamma)} \frac{|\Psi(X)|^2}{|x_i - x_j|^2}\, dX
+      \le \frac{\min(N - 1, D(\gamma))}{2\alpha^2}\, T_\alpha[\Psi],
+    \end{equation}
+    and for $N \ge 3$,
+    \begin{equation}
+      \label{eq:pair-linear}
+      \sum_{1 \le i < j \le N} \int_{\cV_{ij}(\gamma)} \frac{|\Psi(X)|^2}{d_{ij}(X)^2}\, dX
+      \le \frac{\gamma^2 \min(N - 1, D(\gamma))}{2\,\mu_{\mathrm{Neu}}(\alpha)}\, T_\alpha[\Psi].
+    \end{equation}
+    \item \emph{(Strict nearest-neighbor tree contraction.)} Off the measure-zero set of pairwise
+    distance ties, letting $p(j)$ denote the unique nearest neighbor of $j$, whenever
+    $\{j, p(j)\} \notin \cV(\gamma)$ we have $\rho_{p(j)}(X) \le \lambda_\gamma\, \rho_j(X)$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  (i) Suppose $j_1 \neq j_2$ satisfy $X \in \cV_{i,j_1}(\gamma) \cap \cV_{i,j_2}(\gamma)$, set
+  $u := x_{j_1} - x_i$, $v := x_{j_2} - x_i$ with $0 < |u| \le |v|$, $t := |u|/|v| \in (0,1]$,
+  and $\theta := \angle(u, v) \in [0,\pi]$. Taking $k = j_1$ in $X \in \cV_{i,j_2}(\gamma)$ gives
+  $|v| < \gamma|u - \frac{1}{2}v|$, i.e., $\frac{1}{\gamma^2} < t^2 - t\cos\theta + \frac{1}{4}$.
+  Putting $a_\gamma := \frac{1}{\gamma^2} - \frac{1}{4} > 0$ (as $\gamma < 2$), we rearrange to
+  \[
+    \cos\theta < t - \frac{a_\gamma}{t}
+    = (1 - a_\gamma) - \frac{(1 - t)(t + a_\gamma)}{t}
+    \le 1 - a_\gamma
+    = \frac{5}{4} - \frac{1}{\gamma^2}
+    = \cos\theta_\gamma.
+  \]
+  Thus every pair of neighbors of $i$ in $\cV(\gamma)$ forms an angle strictly exceeding $\theta_\gamma$,
+  permitting at most $\lceil 2\pi/\theta_\gamma \rceil - 1 = D(\gamma)$ vectors on $S^1$.
+
+  (ii) Assume first $\Psi \in \cC^{\cD}(\R^{2N})$. Fix $1 \le i < j \le N$ and change variables
+  $(x_i, x_j) \mapsto (z, y)$ with $z = \frac{x_i + x_j}{2}$, $y = x_i - x_j$ (unit Jacobian),
+  holding $X' = (x_k)_{k \neq i,j}$ fixed. Writing $w_k := x_k - z$ and $d := d_{ij}(z, X') = \min_{k\neq i,j}|w_k|$,
+  the parallelogram law gives
+  $|D_i^\alpha\Psi|^2 + |D_j^\alpha\Psi|^2 \ge 2|(-i\nabla_y + \alpha\frac{A_i - A_j}{2})\Psi|^2$
+  with $\frac{A_i - A_j}{2} = A(y) + \frac{1}{2}\sum_{k\neq i,j}(A(\frac{1}{2}y - w_k) - A(-\frac{1}{2}y - w_k))$.
+  On the disk $B(0, \gamma d)$ ($\gamma < 2$), both $u_\pm := \pm\frac{1}{2}y - w_k$ obey the strict
+  right-half-plane bound $\operatorname{Re}(u_\pm / (-w_k)) > 1 - \frac{\gamma}{2} > 0$. Defining
+  the smooth single-valued argument $\arg_k(u) := \operatorname{Arg}(u/(-w_k)) \in (-\frac{\pi}{2}, \frac{\pi}{2})$
+  and the even phase $\Phi(y) := \sum_{k\neq i,j}(\arg_k(\frac{1}{2}y - w_k) + \arg_k(-\frac{1}{2}y - w_k))$,
+  we have $\Phi(-y) = \Phi(y)$ and $\nabla_y\Phi(y) = \frac{1}{2}\sum_{k\neq i,j}(A(\frac{1}{2}y - w_k) - A(-\frac{1}{2}y - w_k))$.
+  Hence $\widetilde{\psi}(y) := e^{i\alpha\Phi(y)}\Psi(z + \frac{1}{2}y, z - \frac{1}{2}y, X')$
+  is even ($\widetilde{\psi}(-y) = \widetilde{\psi}(y)$) and satisfies
+  $(-i\nabla_y + \alpha A(y))\widetilde{\psi} = e^{i\alpha\Phi}(-i\nabla_y + \alpha\frac{A_i - A_j}{2})\Psi$.
+  Expanding $\widetilde{\psi}(r e^{i\theta}) = \sum_{m \in 2\Z} u_m(r) e^{im\theta}/\sqrt{2\pi}$ on
+  $B(0, \gamma d)$ and noting $|m + \alpha| \ge \alpha$ for all $m \in 2\Z$ and $\alpha \in [0,1]$:
+  \begin{itemize}[leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
+    \item Keeping only the angular part yields
+    $\int_{B(0,\gamma d)} (|D_i^\alpha\Psi|^2 + |D_j^\alpha\Psi|^2)\, dy \ge 2\alpha^2 \int_{B(0,\gamma d)} |\Psi|^2/|y|^2\, dy$.
+    \item Keeping both radial and angular parts for $N \ge 3$ and applying the radial Neumann
+    variational principle on $(0, \gamma d)$ (rescaling $r = \gamma d \cdot s$ gives
+    $\int_0^{\gamma d} (|u_m'|^2 + \frac{\alpha^2}{r^2}|u_m|^2) r\,dr \ge \frac{\mu_{\mathrm{Neu}}(\alpha)}{\gamma^2 d^2}\int_0^{\gamma d} |u_m|^2 r\,dr$)
+    yields
+    $\int_{B(0,\gamma d)} (|D_i^\alpha\Psi|^2 + |D_j^\alpha\Psi|^2)\, dy \ge \frac{2\mu_{\mathrm{Neu}}(\alpha)}{\gamma^2 d^2}\int_{B(0,\gamma d)} |\Psi|^2\, dy$.
+  \end{itemize}
+  Integrating over $(z, X')$, summing over $1 \le i < j \le N$, applying Part~(i), and passing to
+  the form-norm closure via Fatou's lemma yields~\eqref{eq:pair-alpha2}--\eqref{eq:pair-linear}.
+
+  (iii) If $\{j, p(j)\} \notin \cV(\gamma)$, there exists $k \notin \{j, p(j)\}$ with
+  $|x_k - z| \le \frac{1}{\gamma}\rho_j$, where $z := \frac{x_j + x_{p(j)}}{2}$. Because $p(j)$ is
+  the nearest neighbor of $j$, $|x_k - x_j| \ge \rho_j$. By the exact parallelogram identity,
+  \[
+    \rho_{p(j)}^2 \le |x_k - x_{p(j)}|^2
+    = 2|x_k - z|^2 + \frac{1}{2}\rho_j^2 - |x_k - x_j|^2
+    \le \left(\frac{2}{\gamma^2} - \frac{1}{2}\right)\rho_j^2
+    = \lambda_\gamma^2 \rho_j^2. \qedhere
+  \]
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.74]
+  % ===== Panel (a): Dilated Gabriel Contraction & Disjoint-Disk Integral =====
+  \begin{scope}[xshift=0cm,yshift=0cm]
+    \node[font=\small\bfseries] at (0.65, 3.25) {(a) Dilated Gabriel contraction ($\gamma > 2/\sqrt{3}$)};
+
+    % Stopping edge e = {u, v} centered at z_e = (0, 0), length r_e = 1.2
+    \coordinate (ze) at (0,0);
+    \coordinate (u) at (-0.6, 0);
+    \coordinate (v) at (0.6, 0);
+
+    % Excluded disk B(z_e, r_e/gamma)
+    \fill[TileBlue,opacity=0.45] (ze) circle (0.78);
+    \draw[NavyLink,dashed,thick] (ze) circle (0.78);
+    \draw[NavyLink,very thick] (u) -- (v);
+    \fill[NavyLink] (u) circle (2.2pt) node[below left,font=\scriptsize,yshift=-1pt] {$x_u$};
+    \fill[NavyLink] (v) circle (2.2pt) node[below right,font=\scriptsize,yshift=-1pt] {$x_v$};
+    \fill[FrameGray] (ze) circle (1.8pt) node[below,font=\scriptsize,yshift=-2pt] {$z_e$};
+    \node[NavyLink,font=\scriptsize] at (0.05, 0.36) {$e \in \cV(\gamma)$};
+    \node[NavyLink,font=\scriptsize] at (-0.30, -1.04) {$B(z_e, r_e/\gamma)$};
+
+    % Tree of ancestors j -> p(j) -> u/v with pairwise disjoint disks B_j = B(x_j, rho_j/2)
+    \coordinate (j1) at (2.05, 0.65);
+    \coordinate (j0) at (3.72, 1.82);
+    \coordinate (j2) at (-2.15, 1.35);
+
+    \fill[TileGreen,opacity=0.52] (j1) circle (0.75);
+    \draw[green!45!black,thick] (j1) circle (0.75);
+    \fill[TileOrange,opacity=0.52] (j0) circle (1.01);
+    \draw[orange!75!black,thick] (j0) circle (1.01);
+    \fill[TilePurple,opacity=0.52] (j2) circle (0.94);
+    \draw[purple!60!black,thick] (j2) circle (0.94);
+
+    % Directed nearest-neighbor arrows
+    \draw[-{Latex[length=5pt]},thick,orange!75!black] (j0) -- (j1)
+      node[midway,above left,font=\scriptsize,xshift=2pt,yshift=-1pt] {$\rho_j$};
+    \draw[-{Latex[length=5pt]},thick,green!45!black] (j1) -- (v);
+    \node[font=\scriptsize,green!45!black] at (2.25, -0.44) {$\rho_{p(j)} \le \lambda_\gamma \rho_j$};
+    \draw[-{Latex[length=5pt]},thick,purple!60!black] (j2) -- (u);
+
+    \fill[black] (j1) circle (2.2pt);
+    \node[font=\scriptsize,black] at (1.76, 1.00) {$x_{p(j)}$};
+    \fill[black] (j0) circle (2.2pt) node[above right,font=\scriptsize] {$x_j$};
+    \fill[black] (j2) circle (2.2pt) node[above left,font=\scriptsize] {$x_{j'}$};
+
+    \node[font=\scriptsize,orange!75!black] at (3.92, 1.25) {$B_j$};
+    \node[font=\scriptsize,green!45!black] at (2.30, 0.25) {$B_{p(j)}$};
+    \node[font=\scriptsize,purple!60!black] at (-2.38, 0.78) {$B_{j'}$};
+
+    % Annotation box at bottom
+    \node[draw=FrameGray,rounded corners=2pt,fill=white,font=\scriptsize,align=left] at (1.05, -2.18) {%
+      Disjoint disks $B_j = B(x_j, \frac{1}{2}\rho_j)$ obey\\
+      $\max(|x - z_e|, c_e) \le \widetilde{B}_\gamma \rho_j$ on $B_j$,\\
+      integrating $\max(|x - z_e|, c_e)^{-4}$ to $\frac{2\pi}{c_e^2}$.};
+  \end{scope}
+
+  % ===== Panel (b): Perturbed Centered Regular Pentagon Sharpness Witness =====
+  \begin{scope}[xshift=10.3cm,yshift=0.50cm]
+    \node[font=\small\bfseries] at (0, 2.75) {(b) Centered regular pentagon ($\deg = 5$)};
+
+    \def\Rpent{1.72}
+    \coordinate (O) at (0,0);
+    \foreach \k in {1,...,5} {
+      \pgfmathsetmacro{\ang}{90 + 72*(\k-1)}
+      \coordinate (P\k) at (\ang:\Rpent);
+    }
+
+    \draw[FrameGray,dotted,thick] (O) circle (\Rpent);
+    \draw[FrameGray,dashed,thick] (P1) -- (P2) -- (P3) -- (P4) -- (P5) -- cycle;
+
+    \foreach \k in {2,...,5} {
+      \draw[NavyLink,very thick] (O) -- (P\k);
+    }
+    \draw[CrimsonAccent,ultra thick] (O) -- (P1);
+
+    % Angle 72 deg arc
+    \draw[thick,green!45!black] (90:0.52) arc (90:162:0.52);
+    \node[green!45!black,font=\scriptsize,fill=white,inner sep=0.6pt] at (128:0.80) {$72^\circ$};
+
+    % Midpoint of spoke 1 and nearest neighbor distance to P2
+    \coordinate (M1) at (90:0.5*\Rpent);
+    \draw[orange!80!black,thick,densely dotted] (M1) -- (P2)
+      node[midway,above left,font=\scriptsize,xshift=2pt,yshift=0pt] {$d$};
+    \fill[orange!80!black] (M1) circle (1.6pt);
+
+    % Vertices
+    \fill[black] (O) circle (2.4pt) node[below right,font=\scriptsize,yshift=-1pt] {$x_0$};
+    \fill[CrimsonAccent] (P1) circle (2.4pt) node[above,font=\scriptsize,yshift=2pt] {$x_1$};
+    \fill[NavyLink] (P2) circle (2.4pt) node[left,font=\scriptsize] {$x_2$};
+    \fill[NavyLink] (P3) circle (2.4pt) node[below left,font=\scriptsize] {$x_3$};
+    \fill[NavyLink] (P4) circle (2.4pt) node[below right,font=\scriptsize] {$x_4$};
+    \fill[NavyLink] (P5) circle (2.4pt) node[right,font=\scriptsize] {$x_5$};
+
+    % Labels cleanly outside / in open wedges
+    \node[FrameGray,font=\scriptsize,rotate=-36] at (52:2.02) {$2\sin 36^\circ \approx 1.176$};
+    \node[CrimsonAccent,font=\scriptsize,right,fill=white,inner sep=0.6pt] at (0.06, 0.72) {$r = 1 - \varepsilon$};
+
+    % Annotation box well below x_3, x_4
+    \node[draw=FrameGray,rounded corners=2pt,fill=white,font=\scriptsize,align=left] at (0, -2.55) {%
+      All $5$ spokes have $r/d = 1.0309 < \frac{2}{\sqrt{3}}$\\
+      $\implies \deg_{\cV(2/\sqrt{3})}(x_0) = 5$, forcing $D_n \ge 5$.};
+  \end{scope}
+\end{tikzpicture}
+\caption{Geometry of Section~\ref{sec:full-hardy}. \textbf{(a)} Nearest-neighbor tree contraction
+toward stopping edges $e \in \cV(\gamma)$ ($\gamma > 2/\sqrt{3}$) and the pairwise-disjoint disks
+$B_j = B(x_j, \frac{1}{2}\rho_j)$ driving Theorem~\ref{thm:full-hardy}. \textbf{(b)} Perturbed
+centered regular pentagon witnessing global sharpness of $\deg = 5$ and the closest-pair constant
+$2\alpha^2/5$ in Proposition~\ref{prop:pentagon-sharpness}.}
+\label{fig:gabriel-pentagon}
+\end{figure}
+
+\subsection{Proof of Theorem~\ref{thm:full-hardy}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:full-hardy}]
+  Fix $\gamma \in (2/\sqrt{3}, 2)$ and set $\widetilde{B}_\gamma := \frac{1}{1 - \lambda_\gamma} + \frac{1}{2}$.
+  Work off the measure-zero set of pairwise distance ties in $(\R^2)^N \setminus \Delta_N$. Starting
+  from any particle $j = j_0 \in \{1,\dots,N\}$, follow the directed nearest-neighbor walk
+  $j_{s+1} := p(j_s)$ until the first index $m(j) \ge 0$ such that the edge
+  $e(j) := \{j_{m(j)}, p(j_{m(j)})\}$ lies in $\cV(\gamma)$ (Figure~\ref{fig:gabriel-pentagon}(a)).
+  By Lemma~\ref{lem:dilated-gabriel}(iii), $\rho_{j_{s+1}} \le \lambda_\gamma \rho_{j_s} < \rho_{j_s}$
+  strictly before stopping, so the path cannot cycle and must terminate (at latest at the
+  component's mutual nearest-neighbor pair, which lies in $\cV(2/\sqrt{3}) \subset \cV(\gamma)$).
+  For each stopping edge $e = \{u, v\} \in \cV(\gamma)$, set $r_e := |x_u - x_v|$,
+  $z_e := \frac{x_u + x_v}{2}$, and $d_e := d_{uv}(X)$. Note that for every $j$ with $e(j) = e$,
+  we have $\rho_{j_m} = r_e$.
+
+  The open disks $B_j := B(x_j, \frac{1}{2}\rho_j)$ ($j = 1,\dots,N$) are \emph{pairwise disjoint}:
+  for any $j \neq j'$, $|x_j - x_{j'}| \ge \max(\rho_j, \rho_{j'}) \ge \frac{1}{2}(\rho_j + \rho_{j'})$.
+  Moreover, for any $j$ with $e(j) = e$ and $m = m(j) \ge 1$, iterating Lemma~\ref{lem:dilated-gabriel}(iii)
+  gives $\rho_{j_s} \le \lambda_\gamma^s \rho_j$ ($0 \le s \le m$) and $\rho_j \ge \lambda_\gamma^{-m} r_e \ge \lambda_\gamma^{-1} r_e$.
+  By the triangle inequality, every $x \in B_j$ obeys
+  \begin{equation}
+    \label{eq:disk-to-ze}
+    |x - z_e|
+    \le \frac{1}{2}\rho_j + \sum_{s=0}^{m-1} \rho_{j_s} + \frac{1}{2} r_e
+    \le \rho_j\!\left(\frac{1}{2} + \sum_{s=0}^{m-1} \lambda_\gamma^s + \frac{1}{2}\lambda_\gamma^m\right)
+    < \left(\frac{1}{1 - \lambda_\gamma} + \frac{1}{2}\right)\rho_j
+    = \widetilde{B}_\gamma \rho_j.
+  \end{equation}
+
+  \medskip\noindent\textbf{Part (i): Full nearest-neighbor $\alpha^2$-Hardy inequality.}
+  Fix $e = \{u, v\} \in \cV(\gamma)$.
+  \begin{itemize}[leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
+    \item If $m(j) = 0$ and $e(j) = e$, then $j \in \{u, v\}$ and $\rho_j = r_e$, contributing at
+    most $2/r_e^2$ to $\sum_{j: e(j)=e} \rho_j^{-2}$.
+    \item For all $j$ with $e(j) = e$ and $m(j) \ge 1$, set $c_e := \widetilde{B}_\gamma \lambda_\gamma^{-1} r_e$.
+    Since $\rho_j \ge \lambda_\gamma^{-1} r_e$ and~\eqref{eq:disk-to-ze} holds on $B_j$, we have
+    $\max(|x - z_e|, c_e) \le \widetilde{B}_\gamma \rho_j$ everywhere on $B_j$. Integrating
+    $\max(|x - z_e|, c_e)^{-4}$ over the disjoint union $\bigsqcup_{j: e(j)=e,\, m(j)\ge 1} B_j \subset \R^2$
+    yields
+    \[
+      \frac{\pi}{4 \widetilde{B}_\gamma^4} \sum_{\substack{j:\, e(j)=e \\ m(j) \ge 1}} \frac{1}{\rho_j^2}
+      \le \sum_{\substack{j:\, e(j)=e \\ m(j) \ge 1}} \int_{B_j} \max(|x - z_e|, c_e)^{-4}\, dx
+      \le \int_{\R^2} \max(|x|, c_e)^{-4}\, dx
+      = \frac{2\pi}{c_e^2}
+      = \frac{2\pi \lambda_\gamma^2}{\widetilde{B}_\gamma^2 r_e^2}.
+    \]
+  \end{itemize}
+  Multiplying by $\frac{4 \widetilde{B}_\gamma^4}{\pi}$ and adding the $m(j) = 0$ contribution gives
+  $\sum_{j: e(j)=e} \rho_j^{-2} \le C_{\mathrm{geom},1}(\gamma) r_e^{-2}$, where
+  $C_{\mathrm{geom},1}(\gamma) := 2 + 8\lambda_\gamma^2 \widetilde{B}_\gamma^2$. Summing over all
+  $e \in \cV(\gamma)$ and applying Lemma~\ref{lem:dilated-gabriel}(ii) (\eqref{eq:pair-alpha2})
+  proves~\eqref{eq:full-nn-hardy} with $C_{\mathrm{H},1} \ge \frac{2}{D(\gamma) C_{\mathrm{geom},1}(\gamma)}$.
+  Evaluating at $\gamma = 1.8929$ ($D = 25$, $\lambda_\gamma = 0.2413$, $C_{\mathrm{geom},1} = 3.539$)
+  gives $C_{\mathrm{H},1} = 0.022606$ (and at $\gamma = 1.85$, $D = 21$, $\lambda_\gamma = 0.2905$,
+  $C_{\mathrm{geom},1} = 4.461$ gives $C_{\mathrm{H},1} = 0.021351 > 0.021350$).
+
+  \medskip\noindent\textbf{Part (ii): Full second-nearest-neighbor linear-in-$\alpha$ Hardy inequality.}
+  Let $N \ge 3$ and fix $e = \{u, v\} \in \cV(\gamma)$.
+  \begin{itemize}[leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
+    \item For every $j$ with $e(j) = e$ and $m(j) \ge 1$, the predecessor $j_{m-1} \notin \{u, v\}$
+    satisfies $p(j_{m-1}) = j_m \in \{u, v\}$, so $|x_{j_{m-1}} - z_e| \ge d_e$ and
+    $\rho_j \ge \rho_{j_{m-1}} = |x_{j_{m-1}} - x_{j_m}| \ge |x_{j_{m-1}} - z_e| - \frac{1}{2} r_e \ge (1 - \frac{\gamma}{2}) d_e$.
+    Repeating the disjoint-disk integral above with $c_e' := \widetilde{B}_\gamma (1 - \frac{\gamma}{2}) d_e$
+    and using $r_j^{(2)} \ge \rho_j$ gives
+    \[
+      \sum_{\substack{j:\, e(j)=e \\ m(j) \ge 1}} \frac{1}{\big(r_j^{(2)}\big)^2}
+      \le \sum_{\substack{j:\, e(j)=e \\ m(j) \ge 1}} \frac{1}{\rho_j^2}
+      \le \frac{8 \widetilde{B}_\gamma^4}{(c_e')^2}
+      = \frac{8 \widetilde{B}_\gamma^2}{(1 - \gamma/2)^2}\, \frac{1}{d_e^2}.
+    \]
+    \item For the two $m(j) = 0$ endpoints $u, v$, every third particle $k \notin \{u, v\}$ satisfies
+    $|x_k - x_u| \ge |x_k - z_e| - \frac{1}{2} r_e \ge (1 - \frac{\gamma}{2}) d_e$. Since at most one
+    particle (namely $v$) lies outside $\{k : k \neq u, v\}$, the second-nearest neighbor of $u$
+    obeys $r_u^{(2)} \ge (1 - \frac{\gamma}{2}) d_e$, and identically for $v$, contributing at most
+    $\frac{2}{(1 - \gamma/2)^2} d_e^{-2}$.
+  \end{itemize}
+  Summing over $e \in \cV(\gamma)$ and applying~\eqref{eq:pair-linear} gives~\eqref{eq:full-2nn-hardy}
+  with $C_{\mathrm{H},2} = \sup_{\gamma \in (2/\sqrt{3}, 2)} \frac{2(1 - \gamma/2)^2}{\gamma^2 D(\gamma)(2 + 8\widetilde{B}_\gamma^2)}$.
+  At $\gamma = 1.4371$ ($D = 8$, $\lambda_\gamma = 0.6844$, $\widetilde{B}_\gamma = 3.669$), we obtain
+  $C_{\mathrm{H},2} = 8.7436 \times 10^{-5} \ge 8.74 \times 10^{-5}$ (and
+  $2 C_{\mathrm{H},2} = 1.7487 \times 10^{-4}$). Note also that the open disks
+  $B(x_j, \frac{1}{2} r_j^{(2)})$ have pointwise overlap multiplicity $\le 2$ everywhere: if
+  $w \in \bigcap_{a=1}^m B(x_{j_a}, \frac{1}{2} r_{j_a}^{(2)})$ with $r_{j_1}^{(2)}$ maximal, then
+  all $x_{j_2},\dots,x_{j_m}$ lie in $B(x_{j_1}, r_{j_1}^{(2)})$, which contains at most one
+  particle distinct from $x_{j_1}$, forcing $m \le 2$.
+\end{proof}
+
+\begin{theorem}[Exact $4$-Ary NN Tree Contraction and Universal $N\to\infty$ Asymptotic Hardy Window]
+  \label{thm:four-ary-tree}
+  Let $\gamma \in (2/\sqrt{3}, 2)$ and retain the notation of Lemma~\ref{lem:dilated-gabriel}.
+  \begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+    \item \emph{(Exact $4$-ary branching factor.)} For every non-stopping child $c$ of a node $w$
+    (with parent $p(w)$ and $\rho_w \le \lambda_\gamma \rho_c$), the law of cosines gives
+    $\angle(x_c - x_w, x_{p(w)} - x_w) \ge \arccos(\lambda_\gamma / 2) > 60^\circ$, while any two
+    distinct children $c_1, c_2$ of $w$ satisfy $\angle(x_{c_1} - x_w, x_{c_2} - x_w) > 60^\circ$.
+    The complementary open arc around $w$ therefore has angular measure strictly less than
+    $360^\circ - 120^\circ = 240^\circ = 4 \cdot 60^\circ$, bounding the branching factor at every
+    node (including both endpoints $u, v$ of every stopping edge $e \in \cV(\gamma)$) by at most $4$.
+    \item \emph{(Hybrid $4$-ary + disjoint-disk upgrades.)} Separating exact $4$-ary counting on
+    depths $1 \le m \le M$ from the disjoint-disk integral on depths $m \ge M + 1$ (where the cutoff
+    radius scales up by $\lambda_\gamma^{-M}$) strictly improves both constants of
+    Theorem~\ref{thm:full-hardy}:
+    \begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=2pt]
+      \item \emph{Full NN $\alpha^2$-Hardy ($M = 1$, $\gamma = 1.81314$, $D = 18$):}
+      $C_{\mathrm{geom},1}^{(1)}(\gamma) = 2 + 8\lambda_\gamma^2 + 8\widetilde{B}_\gamma^2 \lambda_\gamma^4 = 3.23929$,
+      upgrading $C_{\mathrm{H},1}: 0.022606 \to \mathbf{0.034301}$ ($+51.7\%$, $1.52\times$) and
+      lifting Route-1 Lieb--Thirring to $C_{\mathrm{LT}}^{(1)}(\alpha) \ge \mathbf{1.209 \times 10^{-3}}\,\alpha^2$.
+      \item \emph{Full $2$-NN linear-in-$\alpha$ Hardy ($M = 2$, $\gamma = 1.43746$, $D = 8$):}
+      $C_{\mathrm{geom},2}^{(2)}(\gamma) = 2 + 8 + 32\lambda_\gamma^2 + 8\widetilde{B}_\gamma^2 \lambda_\gamma^4 = 48.5011$,
+      upgrading $C_{\mathrm{H},2}: 8.7436\times 10^{-5} \to \mathbf{1.9735 \times 10^{-4}}$ ($2.26\times$,
+      $2C_{\mathrm{H},2} = 3.947\times 10^{-4}$), cutting Theorem~\ref{thm:global-two-thirds}'s
+      global $C^{0,2/3}$ prefactor by $2.26\times$.
+    \end{itemize}
+    \item \emph{(Universal $N\to\infty$ asymptotic window.)} Letting $C_{\mathrm{H},1}^*(N,\alpha)$
+    denote the sharp $N$-particle constant in~\eqref{eq:full-nn-hardy}, placing $\lfloor N/2 \rfloor$
+    widely separated, logarithmically stretched $m=0$ two-anyon relative radial wavefunctions
+    $\psi(r) \propto \sin(\pi \ln(r/\varepsilon)/\ln(R/\varepsilon))$ on annuli $[\varepsilon, R]$
+    ($R/\varepsilon \to \infty$) yields the exact two-sided window
+    \begin{equation}
+      \label{eq:asymptotic-hardy-window}
+      0.034301 \;\le\; \inf_{N \ge 2,\, \alpha \in (0,1]} C_{\mathrm{H},1}^*(N,\alpha)
+      \;\le\; \limsup_{N \to \infty} C_{\mathrm{H},1}^*(N,\alpha) \;\le\; 1.
+    \end{equation}
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  (i) Because $w = p(c)$ is closer to $x_c$ than $p(w)$ is, $|x_c - x_{p(w)}| \ge \rho_c$. By the law
+  of cosines on $\triangle(x_c, x_w, x_{p(w)})$,
+  $\cos\angle(x_c - x_w, x_{p(w)} - x_w) \le \rho_w/(2\rho_c) \le \lambda_\gamma / 2 < \frac{1}{2}$,
+  so $\angle(x_c - x_w, x_{p(w)} - x_w) \ge \arccos(\lambda_\gamma/2) > 60^\circ$. Likewise, for two
+  distinct children $c_1, c_2$ with $\rho_{c_1} \ge \rho_{c_2}$, $|x_{c_1} - x_{c_2}| > \rho_{c_1}$
+  forces $\angle(x_{c_1} - x_w, x_{c_2} - x_w) > 60^\circ$. Five children inside an open arc of width
+  $< 240^\circ$ would require four gaps strictly exceeding $60^\circ$ (total $> 240^\circ$), a
+  contradiction.
+  (ii) For each stopping edge $e = \{u, v\} \in \cV(\gamma)$, Part~(i) bounds the number of depth-$m$
+  descendants by $2 \cdot 4^m$. In Part~(i) of Theorem~\ref{thm:full-hardy}, depth $m = 1$ gives at
+  most $8$ particles with $\rho_j \ge \lambda_\gamma^{-1} r_e$, contributing $\le 8\lambda_\gamma^2 r_e^{-2}$,
+  while all $m \ge 2$ particles satisfy $\rho_j \ge \lambda_\gamma^{-2} r_e$, allowing cutoff
+  $c_e^{(1)} = \widetilde{B}_\gamma \lambda_\gamma^{-2} r_e$ in the disjoint-disk integral and
+  yielding $8\widetilde{B}_\gamma^2 \lambda_\gamma^4 r_e^{-2}$. In Part~(ii), depth $m = 1$ ($\le 8$
+  nodes) has $\rho_j \ge (1 - \gamma/2) d_e$, depth $m = 2$ ($\le 32$ nodes) has
+  $\rho_j \ge \lambda_\gamma^{-1}(1-\gamma/2) d_e$, and depth $m \ge 3$ has
+  $\rho_j \ge \lambda_\gamma^{-2}(1-\gamma/2) d_e$, giving
+  $C_{\mathrm{geom},2}^{(2)} = 2 + 8 + 32\lambda_\gamma^2 + 8\widetilde{B}_\gamma^2 \lambda_\gamma^4$.
+  Evaluating at $\gamma = 1.81314$ ($D=18$) and $\gamma = 1.43746$ ($D=8$) gives the stated bounds
+  (independently audited in \texttt{verify\_moonshot\_f.py}).
+  (iii) For $K = \lfloor N/2 \rfloor$ pairs separated by distance $L \gg R$, each pair contributes
+  $2(\alpha^2 + \pi^2/\ln^2(R/\varepsilon)) \int |\psi|^2 r^{-2} dx$ to $T_\alpha$ and
+  $2\alpha^2 \int |\psi|^2 r^{-2} dx$ to $\alpha^2 \sum_j \rho_j^{-2}$; sending $L \to \infty$
+  and then $R/\varepsilon \to \infty$ gives ratio $\to 1$.
+\end{proof}
+
+\subsection{Critical Breakdown at \texorpdfstring{$\gamma = 2/\sqrt{3}$}{gamma = 2/sqrt(3)} and Global Sharpness of \texorpdfstring{$2\alpha^2/5$}{2 alpha\textasciicircum 2 / 5}}
+
+We now prove two sharp geometric obstructions showing that our dilation $\gamma > 2/\sqrt{3}$ in
+Theorem~\ref{thm:full-hardy} is strictly necessary and that the closest-pair Hardy constant
+$2\alpha^2/5$ of~\cite[Lemma~6.2]{Helminen2026} cannot be improved by any circle-averaged
+two-body gauge-removal scheme.
+
+\begin{proposition}[Conformal triangular lattice breakdown at $\gamma = 2/\sqrt{3}$]
+  \label{prop:conformal-breakdown}
+  Consider the conformal exponential image of a finite triangular lattice of radius $L \ge 4$,
+  $X_{L,\delta} := \{ w_{u,v} := e^{\delta(u + v e^{i\pi/3})} \in \C \cong \R^2 : (u,v) \in \Z^2,\; |u + v e^{i\pi/3}| \le L \}$
+  with $\delta := \frac{1}{10 L}$.
+  Then $n = |X_{L,\delta}| \asymp L^2$, every interior lattice edge is strictly expelled from
+  $\cV(2/\sqrt{3})$, only $O(L) = O(\sqrt{n})$ boundary edges survive in $\cV(2/\sqrt{3})$, and
+  \begin{equation}
+    \label{eq:conformal-div}
+    \frac{\sum_{j=1}^n \rho_j(X_{L,\delta})^{-2}}{\sum_{\{i,j\} \in \cV(2/\sqrt{3})} |x_i - x_j|^{-2}}
+    \ge c_0 \sqrt{n} \longrightarrow +\infty \qquad (L \to \infty),
+  \end{equation}
+  whereas for every fixed $\gamma > 2/\sqrt{3}$ the ratio remains bounded by $C_{\mathrm{geom},1}(\gamma)$.
+\end{proposition}
+
+\begin{proof}
+  Because $z \mapsto e^{\delta z}$ is multiplication-equivariant, it suffices to inspect an
+  equilateral lattice triangle with vertices $w_1 = 1$, $w_2 = e^{\delta e^{i\phi}}$, and
+  $w_3 = e^{\delta e^{i(\phi + \pi/3)}}$ (and its reflected neighbor $w_3^- = e^{\delta e^{i(\phi - \pi/3)}}$),
+  where $\phi \in \{0, \pm\frac{\pi}{3}, \pm\frac{2\pi}{3}, \pi\}$ indexes the six lattice edge
+  directions. Set $m := \frac{1}{2}(w_1 + w_2)$. Direct Taylor expansion in $\delta \downarrow 0$
+  gives the exact series
+  \[
+    3|w_2 - w_1|^2 - 4|w_3 - m|^2
+    = 2\sqrt{3}\,\delta^3 \sin\phi + 4\delta^4 \sin\phi \cos\!\left(\phi + \tfrac{\pi}{6}\right) + O(\delta^5).
+  \]
+  \begin{itemize}[leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
+    \item For every non-horizontal interior edge ($\sin\phi = \pm\frac{\sqrt{3}}{2}$), choosing the
+    equilateral neighbor ($w_3$ or $w_3^-$) on the contracted side yields
+    $3|w_2 - w_1|^2 - 4|w_3^\pm - m|^2 = 3\delta^3 + O(\delta^4) > 0$.
+    \item For every horizontal interior edge ($\phi = 0$, or symmetrically $\phi = \pi$), both
+    equilateral neighbors satisfy the sixth-order expansion
+    $3|w_2 - w_1|^2 - 4|w_3^\pm - m|^2 = \frac{1}{60}\delta^6 + \frac{1}{60}\delta^7 + O(\delta^8) > 0$.
+  \end{itemize}
+  Hence for sufficiently large $L$ (small $\delta = 1/(10L)$), \emph{every} interior nearest-neighbor
+  edge satisfies $|w_2 - w_1| > \frac{2}{\sqrt{3}}|w_3^\pm - m|$ and is strictly expelled from
+  $\cV(2/\sqrt{3})$. Every non-nearest-neighbor pair $\{w_a, w_b\}$ has lattice separation $\ge \sqrt{3}$,
+  hence a lattice point within distance $\le \frac{\sqrt{3}}{2}\delta(1 + O(L^{-1}))$ of its
+  midpoint, likewise failing $|w_a - w_b| < \frac{2}{\sqrt{3}} d_{ab}$. Thus at most $O(L)$ boundary
+  edges lie in $\cV(2/\sqrt{3})$. Since $\delta L = \frac{1}{10}$ keeps all edge lengths uniformly
+  $\asymp \delta$ across the cloud, $\sum_{j=1}^n \rho_j^{-2} \asymp L^2/\delta^2$ while
+  $\sum_{e \in \cV(2/\sqrt{3})} r_e^{-2} \asymp L/\delta^2$, proving~\eqref{eq:conformal-div}.
+\end{proof}
+
+\begin{proposition}[Global sharpness of $2\alpha^2/5$ for circle-averaged closest-pair Hardy schemes]
+  \label{prop:pentagon-sharpness}
+  Consider any circle-averaged two-body gauge-removal scheme producing a zero-exception closest-pair
+  Hardy inequality via continuous, permutation-symmetric, rotation-invariant weights
+  $w_{ij}(z_{ij}, |x_i - x_j|, X') \in [0,1]$ supported on the even-phase gauge domain
+  $\cV_{ij}(2)$ and equal to $1$ whenever $\{i,j\}$ is the unique closest pair. Then:
+  \begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=1.5pt,topsep=2pt]
+    \item \emph{(Circle invariance is mandatory.)} Restricting $\theta = \arg(x_i - x_j)$ to any
+    proper arc $(\theta_1, \theta_2) \subsetneq S^1$ makes $\alpha\, d\theta$ exact ($e^{-i\alpha\theta}$
+    is single-valued), collapsing the angular spectral gap from $\alpha^2$ to $0$.
+    \item \emph{($\gamma \ge 2/\sqrt{3}$ is mandatory.)} On an $\varepsilon$-perturbed equilateral
+    triangle, the unique closest pair satisfies $|x_i - x_j|/d_{ij} = \frac{2}{\sqrt{3}} - O(\varepsilon)$,
+    forcing $\supp(w_{ij}) \supseteq \cV_{ij}(2/\sqrt{3})$.
+    \item \emph{($\deg \ge 5$ and constant $\le 2\alpha^2/5$ are mandatory.)} On the centered
+    regular pentagon $X^{(5)} = \{x_0 = 0;\; x_m = e^{2\pi i (m-1)/5},\, 1 \le m \le 5\}$
+    (Figure~\ref{fig:gabriel-pentagon}(b)), the perimeter side length is
+    $2\sin(\pi/5) \approx 1.17557 > 1$ while every spoke $(0,m)$ has length $1$ and midpoint ratio
+    $1/d_{0m} = (\frac{5}{4} - \cos\frac{2\pi}{5})^{-1/2} \approx 1.03088 < \frac{2}{\sqrt{3}}$.
+    Shrinking spoke $(0,1)$ to length $1 - \varepsilon$ makes it the unique closest pair while
+    keeping all five spokes congruent up to $O(\varepsilon)$; by continuity and $5$-fold symmetry,
+    $\sum_{m=1}^5 w_{0,m}(X^{(5)}) = 5$. Thus $\sup_{X,i}\sum_{j\neq i} w_{ij} \ge \min(N-1, 5)$
+    and the closest-pair constant $2\alpha^2/5$ is unimprovable within this class.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  Items~(i) and~(ii) follow directly from exactness of $\alpha\,d\theta$ on proper arcs and the
+  equilateral midpoint distance $\frac{\sqrt{3}}{2} r$. For~(iii), on $X^{(5)}_\varepsilon$ with
+  $x_1 = (1-\varepsilon, 0)$, the unique closest pair is $\{0,1\}$, so $w_{0,1}(X^{(5)}_\varepsilon) = 1$.
+  Letting $\varepsilon \downarrow 0$ by continuity gives $w_{0,1}(X^{(5)}) = 1$; by rotation and
+  permutation symmetry, $w_{0,m}(X^{(5)}) = 1$ for all $m = 1,\dots,5$, hence
+  $\sum_{m=1}^5 w_{0,m}(X^{(5)}) = 5$. Because each pair contributes at most $2\alpha^2$ from
+  $|D_i^\alpha|^2 + |D_j^\alpha|^2$, the resulting universal constant cannot exceed $2\alpha^2/5$.
+\end{proof}
+
+% ============================================================================
+\section{Universal 2D Coulomb--Hardy Inequalities, Second-Difference Cancellation, Global \texorpdfstring{$C^{0,2/3}(\R)$}{C\textasciicircum(0,2/3)(R)} Regularity, and Structural Optimality}
+\label{sec:two-thirds}
+
+Proposition~\ref{prop:weapon1-wall}(ii) showed why any diamagnetic-only bound stalls at exponent
+$1/3$: without statistical exclusion, an $n$-boson clump forces
+$\sum_j \|A_j\Psi\|_2^2 = \Omega(n^2) q_0[\Psi]$. We now break \emph{both} walls in succession:
+first, combining the subharmonic mean-value inequality for $|z|^{-1}$ with Lieb's sharp 2D
+Hardy--Littlewood--Sobolev inequality~\cite{Lieb1983} and our zero-exception Hardy bounds
+(Theorem~\ref{thm:full-hardy}) cuts $n^2$ down to $n$ with zero cutoffs and zero logarithms
+(Theorem~\ref{thm:coulomb-hardy}), giving log-free global $C^{0,1/2}(\R)$ in five lines
+(Corollary~\ref{cor:rung3-half}); second, exact pointwise parallelogram second-difference
+cancellation annihilates the first-order cross term identically, pushing the global modulus via
+zero-log one-sided Zygmund dyadic telescoping to \textbf{log-free global $C^{0,2/3}(\R)$} for
+$c(\alpha)$ and \textbf{optimal global $C^{0,1/2}(\R)$} for $\sqrt{c(\alpha)}$
+(Theorem~\ref{thm:global-two-thirds}).
+
+\subsection{Proof of Theorem~\ref{thm:coulomb-hardy} and Five-Line Global \texorpdfstring{$C^{0,1/2}(\R)$}{C\textasciicircum(0,1/2)(R)}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:coulomb-hardy}]
+  In $\R^2 \setminus \{0\}$, the Coulomb kernel $h(z) := |z|^{-1}$ satisfies
+  $\Delta h(z) = +|z|^{-3} > 0$, so $h$ is strictly subharmonic and obeys the area mean-value
+  inequality $h(z_0) \le (\pi r_0^2)^{-1} \int_{B(z_0, r_0)} h(z)\, dz$ whenever
+  $0 \notin \overline{B(z_0, r_0)}$. We also invoke Lieb's sharp 2D Hardy--Littlewood--Sobolev
+  inequality~\cite[Theorem~3.1]{Lieb1983} for $(I_1 f)(y) := \int_{\R^2} |x - y|^{-1} f(x)\, dx$:
+  for $d = 2, \lambda = 1$ ($p = 4/3$), the sharp quadratic form constant is
+  $C_{\mathrm{Lieb}}(2,1) = \pi^{1/2}\frac{\Gamma(1/2)}{\Gamma(3/2)}(\frac{\Gamma(1)}{\Gamma(2)})^{-1/2} = 2\sqrt{\pi}$,
+  meaning $\langle f, I_1 f \rangle \le 2\sqrt{\pi}\|f\|_{4/3}^2$ for all $f \in L^{4/3}(\R^2)$.
+  Because $\widehat{|x|^{-1}}(\xi) = 2\pi|\xi|^{-1} > 0$, the symmetric operator $I_1$ is positive
+  semidefinite; Cauchy--Schwarz for the bilinear form $(f, g) \mapsto \langle g, I_1 f \rangle$
+  therefore gives $|\langle g, I_1 f \rangle| \le \langle g, I_1 g \rangle^{1/2}\langle f, I_1 f \rangle^{1/2} \le 2\sqrt{\pi}\|g\|_{4/3}\|f\|_{4/3}$
+  and hence the exact operator norm
+  \begin{equation}
+    \label{eq:lieb-2d-hls}
+    \|I_1 f\|_{L^4(\R^2)} \le 2\sqrt{\pi}\,\|f\|_{L^{4/3}(\R^2)}
+    \qquad \forall f \in L^{4/3}(\R^2).
+  \end{equation}
+
+  \medskip\noindent\textbf{Part (i): Nearest-neighbor form~\eqref{eq:coulomb-nn}.}
+  The open disks $B_k := B(x_k, \frac{1}{2}\rho_k)$ ($k = 1,\dots,n$) are pairwise disjoint, since
+  $|x_k - x_\ell| \ge \max(\rho_k, \rho_\ell) \ge \frac{1}{2}(\rho_k + \rho_\ell)$ for $k \neq \ell$.
+  Define $f(x) := \sum_{k=1}^n \rho_k^{-2} \1_{B_k}(x) \ge 0$. By disjointness,
+  $\|f\|_{L^1(\R^2)} = \sum_{k=1}^n \frac{\pi}{4}\rho_k^2 \cdot \rho_k^{-2} = \frac{\pi}{4} n$ and
+  $\|f\|_{L^2(\R^2)}^2 = \sum_{k=1}^n \frac{\pi}{4}\rho_k^2 \cdot \rho_k^{-4} = \frac{\pi}{4}\sum_{k=1}^n \rho_k^{-2}$.
+  Fix $j \neq k$: since $|x_j - x_k| \ge \rho_j$, we have $x_k \notin \overline{B_j}$; moreover,
+  every $y \in B_j$ obeys $|y - x_k| \ge |x_j - x_k| - |y - x_j| > \frac{1}{2}(\rho_j + \rho_k) - \frac{1}{2}\rho_j = \frac{1}{2}\rho_k$,
+  so $y \notin \overline{B_k}$. Applying the subharmonic mean-value inequality first in $y \in B_j$
+  and then in $x \in B_k$ yields
+  \[
+    \frac{1}{|x_j - x_k|}
+    \le \frac{1}{|B_j|} \int_{B_j} \frac{dy}{|y - x_k|}
+    \le \frac{1}{|B_j|} \int_{B_j} \left(\frac{4}{\pi} \int_{B_k} \frac{1}{|x - y|}\,\frac{dx}{\rho_k^2}\right) dy.
+  \]
+  Summing over $k \neq j$, adding the nonnegative $k = j$ term into $(I_1 f)(y)$, applying
+  Jensen's inequality for $t \mapsto t^2$ to the normalized integral over $B_j$, and summing over
+  $j = 1,\dots,n$ gives
+  \[
+    \sum_{j=1}^n \left(\sum_{k \neq j} \frac{1}{|x_j - x_k|}\right)^2
+    \le \sum_{j=1}^n \frac{1}{\frac{\pi}{4}\rho_j^2} \int_{B_j} \frac{16}{\pi^2}\big((I_1 f)(y)\big)^2\, dy
+    = \frac{64}{\pi^3} \int_{\R^2} f(y)\big((I_1 f)(y)\big)^2\, dy.
+  \]
+  By Cauchy--Schwarz,~\eqref{eq:lieb-2d-hls}, and H\"older interpolation
+  $\|f\|_{4/3}^2 \le \|f\|_1 \|f\|_2$ (since $\int f^{4/3} = \int f^{2/3} f^{2/3} \le \|f\|_1^{2/3}\|f\|_2^{2/3}$),
+  \[
+    \int_{\R^2} f(y)\big((I_1 f)(y)\big)^2\, dy
+    \le \|f\|_2 \|I_1 f\|_4^2
+    \le 4\pi\, \|f\|_2 \|f\|_{4/3}^2
+    \le 4\pi\, \|f\|_1 \|f\|_2^2.
+  \]
+  Substituting $\|f\|_1 = \frac{\pi}{4} n$ and $\|f\|_2^2 = \frac{\pi}{4}\sum_k \rho_k^{-2}$
+  cancels every factor of $\pi$ identically:
+  $\frac{64}{\pi^3}\cdot 4\pi \cdot \frac{\pi}{4} n \cdot \frac{\pi}{4}\sum_k \rho_k^{-2} = 16\, n \sum_k \rho_k^{-2}$,
+  proving~\eqref{eq:coulomb-nn}.
+
+  \medskip\noindent\textbf{Part (ii): Decoupled second-nearest-neighbor form~\eqref{eq:coulomb-2nn}.}
+  Let $n \ge 3$ and break nearest-neighbor ties deterministically by smallest index:
+  $p(j) := \min\arg\min_{k \neq j} |x_j - x_k|$. Set $S_{\mathrm{in}}(j) := \{k \neq j : p(k) = j\}$
+  and $S_{\mathrm{near}}(j) := \{p(j)\} \cup S_{\mathrm{in}}(j)$. For any distinct
+  $k_1, k_2 \in S_{\mathrm{in}}(j)$, the minimality of $p(k_1) = p(k_2) = j$ implies
+  $|x_{k_1} - x_{k_2}| \ge \max(|x_{k_1} - x_j|, |x_{k_2} - x_j|)$, so the side opposite
+  $\angle(x_{k_1} - x_j, x_{k_2} - x_j)$ is the longest side of triangle $(x_j, x_{k_1}, x_{k_2})$,
+  forcing $\angle(x_{k_1} - x_j, x_{k_2} - x_j) \ge \frac{\pi}{3}$ (with equality only for an
+  equilateral triangle). Thus $|S_{\mathrm{in}}(j)| \le 6$. Moreover, if $|S_{\mathrm{in}}(j)| = 6$,
+  all six consecutive angles must equal $\frac{\pi}{3}$ and all six points $x_k$ ($k \in S_{\mathrm{in}}(j)$)
+  must lie at the exact same radius $r > 0$ on the vertices of a regular hexagon centered at $x_j$.
+  No seventh point $x_q$ ($q \notin S_{\mathrm{in}}(j)$) can then have $r' := |x_q - x_j| \le r$:
+  some vertex $x_k$ ($k \in S_{\mathrm{in}}(j)$) would form an angle $\phi \in [0, \frac{\pi}{6}]$
+  with $x_q - x_j$, giving
+  $|x_q - x_k|^2 = r'^2 + r^2 - 2 r' r\cos\phi \le r'^2 + r^2 - \sqrt{3} r' r = r^2 - r'(\sqrt{3} r - r') < r^2$,
+  contradicting $p(k) = j$. Hence $p(j) \in S_{\mathrm{in}}(j)$ whenever $|S_{\mathrm{in}}(j)| = 6$,
+  and therefore $|S_{\mathrm{near}}(j)| \le 6$ \emph{everywhere} on $(\R^2)^n \setminus \Delta_n$.
+
+  Split $\sum_{k \neq j} |x_j - x_k|^{-1}$ into $k \in S_{\mathrm{near}}(j)$ and $k \notin S_{\mathrm{near}}(j)$:
+  \begin{itemize}[leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
+    \item \emph{Near sum ($k \in S_{\mathrm{near}}(j)$):} Since $|S_{\mathrm{near}}(j)| \le 6$,
+    $|x_j - x_{p(j)}| = \rho_j$, and $|x_j - x_k| = \rho_k$ for $k \in S_{\mathrm{in}}(j)$,
+    Cauchy--Schwarz gives
+    $(\sum_{k \in S_{\mathrm{near}}(j)} |x_j - x_k|^{-1})^2 \le 6(\rho_j^{-2} + \sum_{k \in S_{\mathrm{in}}(j)} \rho_k^{-2})$.
+    Summing over $j = 1,\dots,n$ (as the sets $S_{\mathrm{in}}(j)$ partition $\{1,\dots,n\}$)
+    yields at most $12\sum_{k=1}^n \rho_k^{-2}$.
+    \item \emph{Far sum ($k \notin S_{\mathrm{near}}(j)$):} Every such pair obeys $k \neq p(j)$
+    and $j \neq p(k)$, so $|x_j - x_k| \ge \max(r_j^{(2)}, r_k^{(2)}) \ge \frac{1}{2}(r_j^{(2)} + r_k^{(2)})$.
+    Set $B_k^{(2)} := B(x_k, \frac{1}{2} r_k^{(2)})$ and
+    $f_2(x) := \sum_{k=1}^n (r_k^{(2)})^{-2}\1_{B_k^{(2)}}(x)$. For $k \notin S_{\mathrm{near}}(j)$,
+    we again have $x_k \notin \overline{B_j^{(2)}}$ and $y \notin \overline{B_k^{(2)}}$ for every
+    $y \in B_j^{(2)}$, so the identical two-step subharmonic mean-value + Jensen argument and
+    linearity of integration yield
+    $\sum_{j=1}^n (\sum_{k \notin S_{\mathrm{near}}(j)} |x_j - x_k|^{-1})^2 \le \frac{64}{\pi^3}\int_{\R^2} f_2(y)((I_1 f_2)(y))^2\, dy \le \frac{256}{\pi^2}\|f_2\|_1\|f_2\|_2^2$.
+    Linearity gives $\|f_2\|_1 = \frac{\pi}{4} n$. As proved at the end of Theorem~\ref{thm:full-hardy},
+    the disks $\{B_k^{(2)}\}_{k=1}^n$ have pointwise overlap multiplicity at most $2$ everywhere
+    (even with distance ties: if $w \in \bigcap_{a=1}^m B_{k_a}^{(2)}$ with $r_{k_1}^{(2)}$ maximal,
+    every $x_{k_a}$ ($a \ge 2$) lies strictly inside $B(x_{k_1}, r_{k_1}^{(2)})$, which holds at
+    most one particle distinct from $x_{k_1}$). Pointwise Cauchy--Schwarz therefore gives
+    $f_2(x)^2 \le 2\sum_{k=1}^n (r_k^{(2)})^{-4}\1_{B_k^{(2)}}(x)$, hence
+    $\|f_2\|_2^2 \le \frac{\pi}{2}\sum_{k=1}^n (r_k^{(2)})^{-2}$, and the far sum is at most
+    $\frac{256}{\pi^2}\cdot\frac{\pi}{4} n\cdot\frac{\pi}{2}\sum_k (r_k^{(2)})^{-2} = 32\, n\sum_k (r_k^{(2)})^{-2}$.
+  \end{itemize}
+  Combining near and far via $(u + v)^2 \le 2 u^2 + 2 v^2$ proves~\eqref{eq:coulomb-2nn}.
+
+  \medskip\noindent\textbf{Part (iii): Pair-sum bathtub bound~\eqref{eq:coulomb-pairsum}.}
+  Fix $j \in \{1,\dots,n\}$ and set $S_{\ge}(j) := \{k \neq j : \rho_k \ge \rho_j\}$. The
+  equal-radius disks $\widetilde{B}_k := B(x_k, \frac{1}{2}\rho_j) \subset B_k$ ($k \in S_{\ge}(j)$)
+  are pairwise disjoint, disjoint from $B_j$, and hence have union
+  $U_j := \bigsqcup_{k \in S_{\ge}(j)} \widetilde{B}_k \subset \{x : |x - x_j| \ge \frac{1}{2}\rho_j\}$
+  of total area $|S_{\ge}(j)|\frac{\pi}{4}\rho_j^2 \le (n - 1)\frac{\pi}{4}\rho_j^2$. On
+  $\widetilde{B}_k$, $|x - x_j| \le |x_k - x_j| + \frac{1}{2}\rho_j \le \frac{3}{2}|x_k - x_j|$, so
+  $|x_k - x_j|^{-2} \le \frac{9}{\pi\rho_j^2}\int_{\widetilde{B}_k} |x - x_j|^{-2}\, dx$.
+  Summing over $k \in S_{\ge}(j)$ and applying radial rearrangement (the bathtub principle for the
+  radially decreasing function $|x - x_j|^{-2}$ on an annulus of inner radius $\frac{1}{2}\rho_j$
+  and area $(n - 1)\frac{\pi}{4}\rho_j^2$, whose outer radius is $\frac{\sqrt{n}}{2}\rho_j$) yields
+  \[
+    \sum_{k \in S_{\ge}(j)} \frac{1}{|x_j - x_k|^2}
+    \le \frac{9}{\pi\rho_j^2} \int_{\frac{1}{2}\rho_j \le |x - x_j| \le \frac{\sqrt{n}}{2}\rho_j}
+        \frac{dx}{|x - x_j|^2}
+    = \frac{18}{\rho_j^2}\ln(\sqrt{n})
+    = \frac{9\ln n}{\rho_j^2}.
+  \]
+  Summing over $j = 1,\dots,n$ counts every unordered pair $\{j, k\}$ at least once, proving
+  \eqref{eq:coulomb-pairsum}.
+
+  \medskip\noindent\textbf{Part (iv): Zero-exception quantum operator forms~\eqref{eq:coulomb-qm-nn}--\eqref{eq:coulomb-qm-2nn}.}
+  Integrating~\eqref{eq:coulomb-nn} and~\eqref{eq:coulomb-2nn} against $|\Psi(X)|^2\, dX$ and
+  substituting Theorem~\ref{thm:full-hardy}(i)--(ii) (together with $\mu_{\mathrm{Neu}}(\beta) \ge 2\beta$
+  from Lemma~\ref{lem:bessel-neu} so $C_{\mathrm{H},2}\mu_{\mathrm{Neu}}(\beta) \ge 2 C_{\mathrm{H},2}\beta$,
+  reducing $64/2$ to $32$) yields~\eqref{eq:coulomb-qm-nn}--\eqref{eq:coulomb-qm-2nn} immediately.
+\end{proof}
+
+\begin{corollary}[Rung 3: Five-line log-free global $C^{0,1/2}(\R)$ without chiral Jastrow]
+  \label{cor:rung3-half}
+  There exists an explicit universal constant $C_{1/2} > 0$ such that for all $\alpha, \beta \in \R$,
+  \begin{equation}
+    \label{eq:rung3-half}
+    \big|c(\alpha) - c(\beta)\big|
+    \le C_{1/2}\Big(\bar{\gamma}^{1/2}\,|\alpha - \beta|^{1/2} + \min(|\alpha - \beta|,\, 1)\Big).
+  \end{equation}
+\end{corollary}
+
+\begin{proof}
+  Fold to $\gamma, \gamma' \in [0,1]$ with $c(\gamma') \ge c(\gamma)$ and
+  $\delta := |\gamma' - \gamma| \in (0, 1]$. If $\delta > \frac{1}{4}$ or $\gamma \le \delta$,
+  then $c(\gamma') - c(\gamma) \le C_2\gamma' \le 4 C_2\delta$. Otherwise $0 < \delta \le \frac{1}{4}$
+  and $\gamma > \delta$; choose $n := \lceil \delta^{-1} \rceil \ge 4$ (so
+  $\delta^{-1} \le n \le 2\delta^{-1}$ and $\gamma n > 1$), let $\Psi \in \cC^{\cD}(n, \sqrt{n})$
+  be a normalized $\varepsilon$-minimizer of $E^{\cD}_{0,\gamma}(n, \sqrt{n})$ extended by zero to
+  $\R^{2n}$, and apply Minkowski's inequality directly to $D_j^{\gamma'}\Psi = D_j^\gamma\Psi \pm \delta A_j\Psi$:
+  $\sqrt{E^{\cD}_{0,\gamma'}(n,\sqrt{n})} \le \sqrt{q_\gamma[\Psi]} + \delta(\sum_{j=1}^n \|A_j\Psi\|_2^2)^{1/2}$.
+  Dividing by $\sqrt{n}$, applying~\eqref{eq:coulomb-qm-2nn} with $\gamma^{-1} < n \le 2\delta^{-1}$,
+  sending $\varepsilon \downarrow 0$, and squaring with $E_\gamma \le \min(c(\gamma) + 2 C_W\gamma^{1/2}\delta^{1/2},\, 2 C_2\gamma)$
+  yields~\eqref{eq:rung3-half} directly.
+\end{proof}
+
+\subsection{Exact Second-Difference Cancellation, Zygmund Telescoping, and Proof of Theorem~\ref{thm:global-two-thirds}}
+
+Corollary~\ref{cor:rung3-half} stops at exponent $1/2$ solely because the first-order cross term
+$2\delta\operatorname{Re}\langle D_j^\beta\Psi, A_j\Psi\rangle \sim \delta\sqrt{n}$ balances the
+Weyl excess $n^{-1/2}$ at $n = \delta^{-1}$ (box side $L = \ell_B = \delta^{-1/2}$). Evaluating
+$\beta + \delta$ and $\beta - \delta$ simultaneously on the same trial state annihilates this
+linear cross term identically, leaving only the quadratic diamagnetic term $\delta^2 n$, which
+balances $n^{-1/2}$ at $n = \delta^{-4/3}$ ($L = \delta^{-2/3} \gg \ell_B$) and upgrades one-sided
+semi-concavity to global $C^{0,2/3}(\R)$ via the following zero-logarithm dyadic telescoping lemma.
+
+\begin{lemma}[Zero-logarithm one-sided Zygmund dyadic telescoping]
+  \label{lem:zygmund-telescoping}
+  Let $f : \R \to [0, \infty)$ be even and $2$-periodic with $f(u) \le C_2\,\dist(u, 2\Z)$ for all
+  $u \in \R$. Suppose there exist $K_1, K_2 \ge 0$ such that
+  \begin{equation}
+    \label{eq:zyg-hyp}
+    f(\beta + \delta) + f(\beta - \delta) - 2 f(\beta)
+    \le K_1\,\tilde{\beta}^{1/3}\,|\delta|^{2/3} + K_2\,\frac{\delta^2}{\tilde{\beta}}
+  \end{equation}
+  whenever $0 < |\delta| \le \frac{1}{4}$ and $\tilde{\beta} := \dist(\beta, 2\Z) > |\delta|$.
+  Then for all $\alpha, \beta \in \R$, with $\bar{\gamma} := \max(\dist(\alpha, 2\Z), \dist(\beta, 2\Z))$,
+  \begin{equation}
+    \label{eq:zyg-conc}
+    \big|f(\alpha) - f(\beta)\big|
+    \le A_{2/3}\,\bar{\gamma}^{1/3}\,|\alpha - \beta|^{2/3} + A_1\,\min(|\alpha - \beta|,\, 1),
+  \end{equation}
+  where $A_{2/3} := \frac{(5/4)^{1/3}}{2(1 - 2^{-1/3})}\,K_1 \approx 2.6108\,K_1$ and
+  $A_1 := 6 C_2 + \frac{1}{3} K_2$. Likewise, if instead
+  $f(\beta + \delta) + f(\beta - \delta) - 2 f(\beta) \le K_{\mathrm{NN}}|\delta|^{2/3}$ for all
+  $\beta, \delta \in \R$, then
+  $|f(\alpha) - f(\beta)| \le (2 C_2 + \frac{K_{\mathrm{NN}}}{2(1 - 2^{-1/3})})|\alpha - \beta|^{2/3}$
+  for all $\alpha, \beta \in \R$.
+\end{lemma}
+
+\begin{proof}
+  Let $\varphi(\alpha) := \dist(\alpha, 2\Z) \in [0, 1]$ ($1$-Lipschitz, $f(\alpha) = f(\varphi(\alpha))$),
+  and set $x := \min(\varphi(\alpha), \varphi(\beta))$, $y := \max(\varphi(\alpha), \varphi(\beta)) = \bar{\gamma}$,
+  and $h := y - x \in [0, \min(1, |\alpha - \beta|)]$. The case $h = 0$ is trivial. If $x \le 4h$,
+  then $y \le 5h$, so $|f(y) - f(x)| \le \max(f(x), f(y)) \le C_2 y \le 5 C_2 h \le A_1 h$.
+
+  Assume now $x > 4h$, so $0 < h < \frac{x}{4} \le \frac{1}{4}$. Let $m \ge 1$ be the unique
+  integer such that $T := 2^m h \in (\frac{x}{4}, \frac{x}{2}]$. For each $j \in \{0,\dots,m-1\}$,
+  put $\delta_j := 2^j h \le \frac{T}{2} \le \frac{x}{4} \le \frac{1}{4}$,
+  $\beta_j^+ := x + \delta_j \in [x, \frac{5}{4} x]$, and
+  $\beta_j^- := y - \delta_j \in [\frac{3}{4} x, 1]$ (since $y > x$ and $y \le 1$). For every
+  $u \in [\frac{3}{4} x, \frac{5}{4} x]$ with $x \in (0, 1]$, we verify directly that
+  $\dist(u, 2\Z) \in [\frac{3}{4} x, \frac{5}{4} x]$: this is immediate if $u \le 1$, while if
+  $u \in (1, \frac{5}{4} x]$ then $\dist(u, 2\Z) = 2 - u < 1 < \frac{5}{4} x$ and
+  $2 - u \ge 2x - \frac{5}{4} x = \frac{3}{4} x$ (as $x \le 1$). Thus
+  $\tilde{\beta}_j^\pm \in [\frac{3}{4} x, \frac{5}{4} x]$ and $\delta_j \le \frac{x}{4} < \tilde{\beta}_j^\pm$,
+  so~\eqref{eq:zyg-hyp} applies at every dyadic scale $j = 0,\dots,m-1$:
+  \[
+    f(\beta_j^\pm + \delta_j) + f(\beta_j^\pm - \delta_j) - 2 f(\beta_j^\pm)
+    \le K_1\left(\frac{5}{4} x\right)^{1/3} (2^j h)^{2/3} + K_2\,\frac{(2^j h)^2}{\frac{3}{4} x}.
+  \]
+  Dividing by $2^{j+1} h$ and summing over $j = 0,\dots,m-1$ yields two exact telescoping bounds:
+  \begin{itemize}[leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
+    \item \emph{Forward telescoping (lower bound on $f(y) - f(x)$):}
+    \begin{align*}
+      \frac{f(x + T) - f(x)}{T} - \frac{f(x + h) - f(x)}{h}
+      &= \sum_{j=0}^{m-1} \frac{f(x + 2^{j+1} h) - 2 f(x + 2^j h) + f(x)}{2^{j+1} h} \\
+      &\le \frac{K_1(5/4)^{1/3}}{2}\, x^{1/3} h^{-1/3} \sum_{j=0}^{m-1} 2^{-j/3}
+           + \frac{2 K_2}{3 x}\sum_{j=0}^{m-1} 2^j h
+      < A_{2/3}\, x^{1/3} h^{-1/3} + \frac{K_2}{3},
+    \end{align*}
+    where the geometric sum $\sum_{j=0}^{m-1} 2^j h < 2^m h = T \le \frac{x}{2}$ cancels $x^{-1}$
+    with \emph{zero logarithms}. Since $f(x + T) \ge 0$, $f(x) \le C_2 x$, and $T > \frac{x}{4}$,
+    we have $\frac{f(x+T) - f(x)}{T} \ge -\frac{C_2 x}{x/4} = -4 C_2$, giving
+    $f(y) - f(x) \ge -A_{2/3}\, x^{1/3} h^{2/3} - (4 C_2 + \frac{1}{3} K_2) h$.
+    \item \emph{Backward telescoping (upper bound on $f(y) - f(x)$):} Symmetrically,
+    \[
+      \frac{f(y) - f(y - h)}{h} - \frac{f(y) - f(y - T)}{T}
+      = \sum_{j=0}^{m-1} \frac{f(y) - 2 f(y - 2^j h) + f(y - 2^{j+1} h)}{2^{j+1} h}
+      \le A_{2/3}\, x^{1/3} h^{-1/3} + \frac{K_2}{3}.
+    \]
+    Since $f(y - T) \ge 0$, $f(y) \le C_2 y < \frac{5}{4} C_2 x$, and $T > \frac{x}{4}$, we have
+    $\frac{f(y) - f(y - T)}{T} < 5 C_2 < 6 C_2$, giving
+    $f(y) - f(x) \le A_{2/3}\, x^{1/3} h^{2/3} + (6 C_2 + \frac{1}{3} K_2) h$.
+  \end{itemize}
+  Using $x \le y = \bar{\gamma}$ and $h \le \min(|\alpha - \beta|, 1)$ proves~\eqref{eq:zyg-conc}.
+  For the NN-only version, if $h > \frac{1}{2}$ then $|f(y) - f(x)| \le C_2 \le 2^{2/3} C_2 h^{2/3}$;
+  if $0 < h \le \frac{1}{2}$, pick $m \ge 1$ with $T = 2^m h \in (\frac{1}{2}, 1]$ and telescope
+  identically using $0 \le f \le C_2$ (so $|\frac{f(x+T)-f(x)}{T}|, |\frac{f(y)-f(y-T)}{T}| \le 2 C_2$)
+  and $h \le h^{2/3}$ ($h \le 1$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:global-two-thirds}]
+  \textbf{Part (i): One-sided Zygmund semi-concavity.}
+  By evenness and $2$-periodicity of $c$, reduce to $\beta \in [0, 1]$ and $\delta > 0$. Fix any
+  integer $n \ge 3$ with $\beta n \ge 1$ and $\varepsilon > 0$, and pick a normalized
+  $\Psi \in \cC^{\cD}(n, \sqrt{n})$ with $q_\beta[\Psi] \le E^{\cD}_{0,\beta}(n, \sqrt{n}) + \varepsilon$.
+  Because $\cC^{\cD}(n, \sqrt{n}) = C_c^\infty(Q_{\sqrt{n}}^n \setminus \Delta_n) \cap L^2_{\mathrm{sym}}(Q_{\sqrt{n}}^n)$
+  is a form core for \emph{every} real parameter $\gamma \in \R$, $\Psi$ is simultaneously
+  admissible for $q_{\beta+\delta}$ and $q_{\beta-\delta}$ (including when $\beta - \delta < 0$
+  or $\beta + \delta > 1$). Applying the exact pointwise parallelogram identity
+  $|D_j^\beta\Psi + \delta A_j\Psi|^2 + |D_j^\beta\Psi - \delta A_j\Psi|^2 = 2|D_j^\beta\Psi|^2 + 2\delta^2|A_j\Psi|^2$
+  and summing over $j = 1,\dots,n$ cancels the linear cross term identically:
+  \begin{equation}
+    \label{eq:parallelogram-energy}
+    E^{\cD}_{0,\beta+\delta}(n, \sqrt{n}) + E^{\cD}_{0,\beta-\delta}(n, \sqrt{n})
+    \le q_{\beta+\delta}[\Psi] + q_{\beta-\delta}[\Psi]
+    = 2 q_\beta[\Psi] + 2\delta^2 \sum_{j=1}^n \|A_j\Psi\|_2^2.
+  \end{equation}
+  Extend $\Psi$ by zero to $\R^{2n}$, insert Theorem~\ref{thm:coulomb-hardy}(iv), divide by $n$,
+  apply $c(\gamma) \le E^{\cD}_{0,\gamma}(n, \sqrt{n})/n$ (valid for all $\gamma \in \R$ by
+  evenness, $2$-periodicity, and~\cite[Corollary~4.1]{AFS2026}), let $\varepsilon \downarrow 0$,
+  and substitute $E_\beta \le c(\beta) + 2 C_W \beta^{1/2} n^{-1/2}$ and $E_\beta \le 2 C_2 \beta$
+  (from~\eqref{eq:unif-recall}, as $\beta n \ge 1$):
+  \begin{itemize}[leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
+    \item \emph{NN-only bound~\eqref{eq:zygmund-nn}:} Equation~\eqref{eq:coulomb-qm-nn} gives
+    $c(\beta + \delta) + c(\beta - \delta) - 2 c(\beta) \le 4 C_W\beta^{1/2} n^{-1/2} + \frac{64 C_2}{C_{\mathrm{H},1}}\frac{\delta^2 n}{\beta}$.
+    When $\delta \in (0, \frac{1}{4}]$ and $\beta \in (\delta^{2/3}, 1]$, setting
+    $n := \lceil \beta\delta^{-4/3} \rceil \ge 3$ satisfies $n \le 2\beta\delta^{-4/3}$ and
+    $\beta n \ge \beta^2\delta^{-4/3} > 1$; $\beta$ cancels identically, yielding
+    $(4 C_W + \frac{128 C_2}{C_{\mathrm{H},1}})\delta^{2/3} = K_{\mathrm{NN}}\delta^{2/3}$.
+    When $\delta \in (0, \frac{1}{4}]$ and $\beta \le \delta^{2/3}$, using
+    $c(u) \le C_2\dist(u, 2\Z) \le C_2|u|$ gives
+    $c(\beta+\delta) + c(\beta-\delta) - 2 c(\beta) \le C_2(\beta + \delta + |\beta - \delta|) = 2 C_2\max(\beta, \delta) \le 2 C_2\delta^{2/3} < K_{\mathrm{NN}}\delta^{2/3}$.
+    When $\delta > \frac{1}{4}$, $c(\beta+\delta) + c(\beta-\delta) - 2 c(\beta) \le 2 C_2 \le 2 C_2\cdot 4^{2/3}\delta^{2/3} < K_{\mathrm{NN}}\delta^{2/3}$
+    (since $\frac{128}{C_{\mathrm{H},1}} \approx 5662.2 \gg 2\cdot 4^{2/3} \approx 5.04$).
+    \item \emph{Sharpened 2-NN bound~\eqref{eq:zygmund-2nn}:} Equation~\eqref{eq:coulomb-qm-2nn}
+    gives
+    $c(\beta+\delta) + c(\beta-\delta) - 2 c(\beta) \le 4 C_W\beta^{1/2} n^{-1/2} + \frac{96 C_2}{C_{\mathrm{H},1}}\frac{\delta^2}{\beta} + \frac{128 C_2}{C_{\mathrm{H},2}}\delta^2 n$.
+    When $\delta \in (0, \frac{1}{4}]$ and $\beta \in (\delta, 1]$, setting
+    $n := \lceil \beta^{1/3}\delta^{-4/3} \rceil \ge 5$ obeys $n \le 2\beta^{1/3}\delta^{-4/3}$ and
+    $\beta n \ge (\beta/\delta)^{4/3} > 1$, yielding
+    $K_1\beta^{1/3}\delta^{2/3} + K_2\frac{\delta^2}{\beta}$ (where $\frac{256}{C_{\mathrm{H},2}} \approx 2.929 \times 10^6$
+    and $\frac{96}{C_{\mathrm{H},1}} \approx 4246.7$). When $\delta \in (0, \frac{1}{4}]$ and
+    $\beta \le \delta$, $c(\beta+\delta) + c(\beta-\delta) - 2 c(\beta) \le 2 C_2\delta < K_2\delta$.
+    When $\delta > \frac{1}{4}$, $\min(\delta, \delta^2/\beta) \ge \min(\delta, \delta^2) > \frac{1}{16}$,
+    so $K_2\min(\delta, \delta^2/\beta) > 265 C_2 > 2 C_2 \ge c(\beta+\delta) + c(\beta-\delta) - 2 c(\beta)$.
+    Thus~\eqref{eq:zygmund-2nn} holds for all $\beta, \delta \in \R$.
+  \end{itemize}
+
+  \medskip\noindent\textbf{Part (ii): Log-free global $C^{0,2/3}(\R)$ regularity.}
+  Applying Lemma~\ref{lem:zygmund-telescoping} to $f = c$ (using $0 \le c(u) \le C_2\dist(u, 2\Z)$
+  and Part~(i)) directly gives~\eqref{eq:global-two-thirds-main} (and its NN-only counterpart),
+  noting $\min(|\alpha - \beta|, 1) \le |\alpha - \beta|^{2/3}$ for all $\alpha, \beta \in \R$.
+
+  \medskip\noindent\textbf{Part (iii): Optimal global $C^{0,1/2}(\R)$ regularity of $\sqrt{c(\alpha)}$.}
+  Set $h := |\varphi(\alpha) - \varphi(\beta)| \le \min(|\alpha - \beta|, 1)$. If
+  $\bar{\gamma} \le 2h$, then
+  $|\sqrt{c(\alpha)} - \sqrt{c(\beta)}| \le \sqrt{c(\bar{\gamma})} \le \sqrt{C_2\bar{\gamma}} \le \sqrt{2 C_2}\, h^{1/2} \le \sqrt{2 C_2}\,|\alpha - \beta|^{1/2}$.
+  If $\bar{\gamma} > 2h$, then $\sqrt{c(\alpha)} + \sqrt{c(\beta)} \ge \sqrt{\kappa_0\bar{\gamma}}$
+  by~\eqref{eq:kappa0-ex} (or~\cite{LundholmSeiringer2018}), so~\eqref{eq:global-two-thirds-main}
+  gives
+  \[
+    \big|\sqrt{c(\alpha)} - \sqrt{c(\beta)}\big|
+    = \frac{|c(\alpha) - c(\beta)|}{\sqrt{c(\alpha)} + \sqrt{c(\beta)}}
+    \le \frac{A_{2/3}\,\bar{\gamma}^{1/3} h^{2/3} + A_1 h}{\sqrt{\kappa_0}\,\bar{\gamma}^{1/2}}
+    \le \frac{2^{-1/6} A_{2/3} + 2^{-1/2} A_1}{\sqrt{\kappa_0}}\, h^{1/2},
+  \]
+  proving~\eqref{eq:sqrt-sharp-half} for all $\alpha, \beta \in \R$. Away from $2\Z$,
+  $\sqrt{c(\alpha)}$ is locally bounded away from $0$, so $c \in C^{0,2/3}(\R)$ immediately yields
+  $\sqrt{c} \in C^{0,2/3}_{\mathrm{loc}}(\R \setminus 2\Z)$. Finally, at $\beta = 0$,
+  $\sqrt{c(\alpha)} - \sqrt{c(0)} = \sqrt{c(\alpha)} \ge \sqrt{\kappa_0}\,|\alpha|^{1/2}$, so no
+  global H\"older exponent strictly exceeding $1/2$ can hold on $\R$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Complete quantitative regularity ladder for the ideal 2D Abelian anyon energy density
+$c(\alpha) = e_{0,\alpha}(1)$ and the harmonic-trap LDA prefactor $\mathcal{A}(\alpha) \propto \sqrt{c(\alpha)}$
+on $\R$, detailing the mechanism and structural barrier at each rung.}
+\label{tab:holder-compare}
+\scriptsize
+\renewcommand{\arraystretch}{0.92}
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Rung / Source & Core Mechanism & Global $c(\alpha)$ & Near-Boson ($\bar{\gamma}, d$) & Global $\sqrt{c(\alpha)}$ & Structural Wall \\
+\midrule
+AFS 2026~\cite{AFS2026} & Compactness / Dini & $C^0(\R)$ & None & $C^0(\R)$ & Qualitative only \\
+Companion~\cite{Helminen2026} & Hard-core + collar & $O(1/\ln(2{+}d^{-1}))$ & $O(1/\ln(2{+}d^{-1}))$ & $O(1/\sqrt{\ln})$ & Bose $+2\pi/\ln(1/a)$ \\
+Rung 1 (Thm.~\ref{thm:global-holder}) & Chiral Jastrow + unit sq. & $C^{0,1/3}(\R)$ & $\bar{\gamma}^{1/2} d^{1/3} + d^{2/3}$ & $C^{0,1/3}(\R)$ & $\sum n_a^3 \le n\sum n_a^2$ \\
+Rung 2 (Prop.~\ref{prop:weapon1-wall}) & Chiral + $\frac{4}{\pi^2}$ annular Hardy & $C^{0,1/3-}(\R)$ & $\bar{\gamma}^{2/3} d^{1/3}(\ln)^{1/3} + d$ & $C^{0,1/3-}(\R)$ & Boson clump $\ln\frac{4}{3}\,n^2$ \\
+Rung 3 (Cor.~\ref{cor:rung3-half}) & Minkowski + 2D Coulomb--Hardy & $C^{0,1/2}(\R)$ & $\bar{\gamma}^{1/2} d^{1/2} + d$ & $\mathbf{C^{0,1/2}(\R)}$ & 1st-order $\delta L$ ($L{=}\ell_B$) \\
+\textbf{Rung 4 (Thm.~\ref{thm:global-two-thirds})} & \textbf{Parallelogram + Zygmund} & $\mathbf{C^{0,2/3}(\R)}$ & $\mathbf{\bar{\gamma}^{1/3} d^{2/3} + d}$ & $\mathbf{C^{0,1/2}(\R)}$ \textbf{(sharp)} & Weyl $L^{-1}$ vs $\frac{\pi}{2}\delta^2 L^2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Sharpness Audit and Structural Optimality of \texorpdfstring{$C^{0,2/3}(\R)$}{C\textasciicircum(0,2/3)(R)}}
+
+Table~\ref{tab:holder-compare} summarizes the complete regularity ladder climbed in this paper
+(note that at $\alpha_0 = 0, \frac{1}{3}, \frac{1}{2}, \frac{2}{3}, 1$, the exponents of~\cite{Helminen2026}
+were $0, \frac{1}{9}, \frac{1}{7}, \frac{1}{6}, \frac{1}{5}$---at most $0.2428$ via supremum
+optimization---compared with our uniform global $\frac{2}{3} = 0.6667$ on all of $\R$, a
+$2\times$ gain over Theorem~\ref{thm:global-holder} and $3.33\times$--$6\times$ over~\cite{Helminen2026}).
+We now establish exact sharpness at every link of the proof of Theorem~\ref{thm:global-two-thirds},
+showing that $2/3$ is the structural optimum of all finite-box unscreened trial-state transfers.
+
+\begin{proposition}[Exact link-by-link sharpness and Stokes gauge-shift obstruction]
+  \label{prop:structural-optimality}
+  Every scaling law entering Theorem~\ref{thm:global-two-thirds} is quantitatively sharp:
+  \begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+    \item \emph{(Large-$n$ sharpness of $\frac{1}{n}\sum_j |A_j|^2 \asymp n$ and constant $16$.)}
+    On a uniform density-$1$ hexagonal disk $X_n \subset B(0, \sqrt{n/\pi})$ of area $n$, the
+    continuum mean-field vector potential is $\bar{A}(x) = \pi x^\perp$, yielding
+    $\frac{1}{n}\int_{B(0,\sqrt{n/\pi})} |\bar{A}(x)|^2\, dx = \frac{\pi}{2}\, n \approx 1.5708\, n$
+    (numerically $\frac{1}{n^2}\sum_j |A_j(X_n)|^2 = 1.4628 \to 1.5639$ for $n = 19 \to 475$, while
+    the scalar Coulomb sum $\sum_j (\sum_{k\neq j}|x_j - x_k|^{-1})^2 / (16 n \sum_k \rho_k^{-2})$
+    reaches $58.7\%$ of the constant $16$ at $n = 475$, with continuum limit $\approx 68\%$, within
+    $1.47\times$ of the literal geometric supremum).
+    \item \emph{(Small-$\beta$ sharpness of $\frac{1}{n}\sum_j \|A_j\Psi\|_2^2 \asymp \beta^{-1}$.)}
+    For the two-body ideal anyon ground state on $B(0, 1)$,
+    $\beta\langle |A|^2 \rangle_\beta = \frac{1}{2}\frac{d}{d\beta}(j_{\beta,1}^2) \to \frac{c_1}{2} = \frac{1}{J_1(j_{0,1})^2} \approx 3.7104$
+    as $\beta \downarrow 0$ (matching the $\beta^{-1}$ term in~\eqref{eq:coulomb-qm-2nn} at
+    $E_\beta \asymp \beta$).
+    \item \emph{(Stokes no-go theorem for single-valued gauge shifts.)} Let $Q_L = (-L/2, L/2)^2$
+    and $\bar{A}(x) := \pi x^\perp$ ($\operatorname{curl}\bar{A} = 2\pi$). For \emph{every}
+    single-valued phase $\varphi \in C^1(Q_L; \R)$,
+    \begin{equation}
+      \label{eq:stokes-nogo}
+      \frac{1}{L^2} \int_{Q_L} \big|\bar{A}(x) + \nabla\varphi(x)\big|^2\, dx
+      \ge \frac{\pi^3}{32}\, L^2
+      = \Omega(n)
+      \qquad (n = L^2).
+    \end{equation}
+    Hence no single-valued gauge transformation on $Q_L$ can screen the $\Omega(n)$ diamagnetic
+    growth of $\frac{1}{n}\sum_j \|A_j\Psi\|_2^2$.
+    \item \emph{(Exact sharpness of the Dirichlet Weyl rate $O(n^{-1/2})$.)} For free spinless
+    2D fermions ($\alpha = 1$) on $Q_{\sqrt{n}}$, the Dirichlet ground-state energy obeys the
+    exact Weyl expansion
+    \begin{equation}
+      \label{eq:fermion-weyl-sharp}
+      \frac{E^{\cD}_{0,1}(n, \sqrt{n})}{n}
+      = 2\pi + \frac{16\sqrt{\pi}}{3}\, n^{-1/2} + O(n^{-2/3})
+      \qquad \left(\frac{16\sqrt{\pi}}{3} \approx 9.4531\right).
+    \end{equation}
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  (i) Integrating $|\bar{A}(x)|^2 = \pi^2 r^2$ over $B(0, R)$ with $R = \sqrt{n/\pi}$ gives
+  $\frac{\pi^2}{n}\int_0^R 2\pi r^3\, dr = \frac{\pi^3 R^4}{2n} = \frac{\pi}{2} n$.
+  (ii) This follows directly from the Hellmann--Feynman computation in the proof of
+  Theorem~\ref{thm:obstruction}(ii), where $2\beta\langle |A|^2 \rangle_\beta = \frac{d}{d\beta}(j_{\beta,1}^2) \to c_1 = 2/J_1(j_{0,1})^2$.
+  (iii) Since $B(0, L/2) \subset Q_L$ and $\operatorname{curl}(\bar{A} + \nabla\varphi) \equiv 2\pi$,
+  Stokes' theorem on every disk $B(0, r)$ ($0 < r < L/2$) gives
+  $\oint_{|x|=r} (\bar{A} + \nabla\varphi)\cdot ds = 2\pi^2 r^2$. By Cauchy--Schwarz on
+  $\{|x| = r\}$, $\int_0^{2\pi} |\bar{A} + \nabla\varphi|^2 r\, d\theta \ge \frac{(2\pi^2 r^2)^2}{2\pi r} = 2\pi^3 r^3$.
+  Integrating over $r \in (0, L/2)$ and dividing by $L^2$ yields
+  $\frac{2\pi^3}{L^2}\cdot\frac{(L/2)^4}{4} = \frac{\pi^3}{32} L^2$, proving~\eqref{eq:stokes-nogo}.
+  (iv) The Dirichlet eigenvalues of $-\Delta$ on $Q_{\sqrt{n}}$ are $\frac{\pi^2}{n}(k_1^2 + k_2^2)$
+  ($k_1, k_2 \in \Z_{\ge 1}$), whose counting function satisfies
+  $N(R) := \#\{k \in \Z_{\ge 1}^2 : |k| \le R\} = \frac{\pi}{4} R^2 - R + O(R^{2/3})$. Setting
+  $N(R) = n$ yields $R = R_0 + \frac{2}{\pi} + O(n^{-1/6})$ with $R_0 := 2\sqrt{n/\pi}$, whence
+  $\sum_{|k|\le R} |k|^2 = \int_0^R r^2(\frac{\pi}{2} r - 1)\, dr + O(R^{8/3}) = \frac{\pi}{8} R_0^4 + \frac{2}{3} R_0^3 + O(R_0^{8/3})$.
+  Multiplying by $\frac{\pi^2}{n^2}$ gives~\eqref{eq:fermion-weyl-sharp}.
+\end{proof}
+
+\begin{remark}[IMS corridor wall, torus Dirac quantization, and routes beyond $C^{0,2/3}(\R)$]
+  \label{rem:beyond-two-thirds}
+  Two natural attempts to replace the Dirichlet $O(L^{-1})$ boundary cost by $O(L^{-2})$ also
+  encounter structural barriers:
+  \begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=1.5pt,topsep=2pt]
+    \item \emph{(Symmetric many-body IMS corridor wall.)} Partitioning $\R^2$ by overlapping boxes
+    $B_a$ with a permutation-symmetric IMS root
+    $\widetilde{\Phi}_{\mathbf{n}}(X) = (\sum_{\mathbf{a} \in \mathrm{type}(\mathbf{n})} \prod_j \chi_{a_j}(x_j)^2)^{1/2}$
+    preserves $L^2_{\mathrm{sym}}$ with localization cost $O(L^{-2})$, but particles in
+    overlapping adjacent boxes $B_a \cap B_b \neq \varnothing$ can still collide inside the overlap,
+    obstructing single-valued statistical gauge decoupling between boxes. Cutting $\Psi$ to zero
+    on a corridor of width $\ell$ restores disjointness, but reintroduces the corridor trade-off
+    $\frac{1}{\ell L} + \frac{\ell}{L} \ge \frac{2}{L} = \Omega(L^{-1})$.
+    \item \emph{(Torus Dirac quantization wall.)} On a flat torus $\mathbb{T}_L^2$, the total
+    Aharonov--Bohm flux seen by one particle from the remaining $n - 1$ particles satisfies
+    Dirac's quantization condition $\alpha(n - 1) \in \Z$, which fails for every irrational
+    $\alpha$ and forces multi-component magnetic-translation sections at rational $\alpha = p/q$.
+  \end{enumerate}
+  Breaking past global $C^{0,2/3}(\R)$ therefore requires a genuinely new mechanism: either a
+  non-perturbative many-body trial-state construction adapting $\Psi$ to a uniform background
+  magnetic field $B_{\mathrm{ext}} = \pm 2\pi\delta$ at scales $L \gg \ell_B$, or proving
+  existence and regularity of the Weyl perimeter coefficient $w(\alpha)$ so that the $O(n^{-1/2})$
+  terms cancel in the second difference $E^{\cD}_{0,\beta+\delta} + E^{\cD}_{0,\beta-\delta} - 2 E^{\cD}_{0,\beta}$
+  down to $O(n^{-1})$ (which would immediately yield global Lipschitz regularity $C^{0,1}(\R)$).
+\end{remark}
+
+% ============================================================================
+\section{Weinstein--Aronszajn Local Exclusion, Explicit Lieb--Thirring Constants, Layer-Cake Pair Bounds, and Harmonically Trapped Anyons}
+\label{sec:wa-lt}
+
+We now close the factor-of-$684$ gap in Lundholm--Seiringer's uniform lower bound
+$\kappa_0 = 0.0091875$ by a factor of $17.3\times$ uniformly across $\alpha \in (0,1]$ (and
+$201.2\times$ as $\alpha \downarrow 0$), derive explicit zero-exception Lieb--Thirring constants
+via an elementary multiplicity-$4$ Besicovitch covering and an exact $\frac{9}{8}$ 2D
+Poincar\'e--$L^1$ Sobolev inequality, and deduce sharp bounds and global regularity for harmonically
+trapped 2D anyons.
+
+\subsection{Elementary Bessel Neumann Eigenvalue Lower Bound}
+
+\begin{lemma}[Four-line Bessel Neumann lower bound and $s = \alpha^2$ concavity]
+  \label{lem:bessel-neu}
+  For every $\alpha \ge 0$, the lowest radial Neumann eigenvalue $\mu_{\mathrm{Neu}}(\alpha) = (j'_{\alpha,1})^2$
+  of $-\partial_r^2 - r^{-1}\partial_r + \alpha^2/r^2$ on the unit disk $B(0,1)$ satisfies
+  \begin{equation}
+    \label{eq:bessel-neu-lb}
+    \mu_{\mathrm{Neu}}(\alpha) \ge \frac{4\alpha(\alpha + 1)}{\alpha + 2}
+    = 2\alpha + \frac{2\alpha^2}{\alpha + 2}
+    \ge 2\alpha,
+  \end{equation}
+  with $\lim_{\alpha\downarrow 0} \mu_{\mathrm{Neu}}(\alpha)/\alpha = 2$. Moreover,
+  $s \mapsto \mu_{\mathrm{Neu}}(\sqrt{s})$ is concave on $[0,\infty)$ with $\mu_{\mathrm{Neu}}(0) = 0$,
+  so $\mu_{\mathrm{Neu}}(\alpha) \ge \alpha^2 \mu_{\mathrm{Neu}}(1)$ for all $\alpha \in [0,1]$
+  (where $\mu_{\mathrm{Neu}}(1) = (j'_{1,1})^2 \approx 3.38996$).
+\end{lemma}
+
+\begin{proof}
+  The case $\alpha = 0$ is trivial ($\mu_{\mathrm{Neu}}(0) = 0$). Fix $\alpha > 0$, set
+  $k := j'_{\alpha,1} > 0$, and define $v(r) := r^{-\alpha} J_\alpha(k r)$ on $[0,1]$. Then
+  $v \in C^\infty([0,1])$ with $v(0) = \frac{(k/2)^\alpha}{\Gamma(\alpha+1)} > 0$, $v'(0) = 0$,
+  and $v > 0$ on $[0,1]$ (by Rolle's theorem on $J_\alpha$, $j'_{\alpha,1} < j_{\alpha,1}$).
+  Rewriting the Bessel equation $(r u')' + (k^2 r - \alpha^2/r)u = 0$ for $u(r) = r^\alpha v(r)$
+  gives $(r^{2\alpha+1} v'(r))' = -k^2 r^{2\alpha+1} v(r) < 0$ on $(0,1]$. Hence $v$ is strictly
+  decreasing on $[0,1]$, so for every $r \in (0,1]$,
+  $0 < -r^{2\alpha+1} v'(r) = k^2 \int_0^r t^{2\alpha+1} v(t)\, dt \le \frac{k^2 v(0)}{2\alpha + 2}\, r^{2\alpha+2}$,
+  so $-v'(r) \le \frac{k^2 v(0)}{2\alpha + 2}\, r$.
+  Integrating over $[0,1]$ yields $v(1) \ge v(0)\bigl(1 - \frac{k^2}{4(\alpha+1)}\bigr)$. Meanwhile,
+  the Neumann condition $J_\alpha'(k) = 0$ is equivalent to $-v'(1) = \alpha v(1)$. Combining both
+  inequalities at $r = 1$ gives
+  \[
+    \alpha\left(1 - \frac{k^2}{4(\alpha + 1)}\right)
+    \le \frac{\alpha v(1)}{v(0)}
+    = \frac{-v'(1)}{v(0)}
+    \le \frac{k^2}{2(\alpha + 1)}
+    \implies
+    k^2 \ge \frac{4\alpha(\alpha + 1)}{\alpha + 2},
+  \]
+  proving~\eqref{eq:bessel-neu-lb}. Expanding $J_\alpha(x) = \frac{(x/2)^\alpha}{\Gamma(1+\alpha)}(1 - \frac{x^2}{4(\alpha+1)} + O(x^4))$
+  shows $(j'_{\alpha,1})^2 = 2\alpha + O(\alpha^2)$, so $\mu_{\mathrm{Neu}}(\alpha)/\alpha \to 2$.
+  Finally, because $H(s) := -\partial_r^2 - r^{-1}\partial_r + s/r^2$ is affine in $s = \alpha^2$,
+  its lowest eigenvalue $s \mapsto \mu_{\mathrm{Neu}}(\sqrt{s}) = \inf_{\|u\|_2=1}\langle u, H(s) u \rangle$
+  is concave on $[0,\infty)$ with value $0$ at $s = 0$, giving
+  $\mu_{\mathrm{Neu}}(\alpha) \ge \alpha^2 \mu_{\mathrm{Neu}}(1)$ for all $\alpha \in [0,1]$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:wa-exclusion}: Weinstein--Aronszajn Exclusion and \texorpdfstring{$2\times 2$}{2 x 2} Induction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:wa-exclusion}]
+  At $\alpha = 0$ all claims are trivial ($E^{\cN}_{0,0}(n,1) = c(0) = 0$). Fix $\alpha \in (0,1]$.
+
+  \medskip\noindent\textbf{Step 1: Exact rank-1 Weinstein--Aronszajn lower bound for $n = 2, 3, 4$.}
+  Fix $n \in \{2,3,4\}$ and a normalized $\Psi \in \cC^{\cN}(n,1)$ (a core for $\cQ^{\cN}_{0,\alpha}(n,1)$),
+  setting $\lambda := q_\alpha[\Psi]$ and $f := |\Psi| \ge 0$ ($\|f\|_2 = 1$). For each pair
+  $1 \le i < j \le n$, define the \emph{interior full Gabriel region} ($\gamma = 2$) inside $Q_1^n$:
+  \[
+    \cV_{ij}^{Q_1}(2) := \big\{ X \in Q_1^n : 0 < |x_i - x_j| < R_{ij}(z_{ij}, X') \big\},
+    \qquad
+    R_{ij}(z, X') := \min\!\Big(2\min_{k \neq i,j} |x_k - z|,\; 2 R(z)\Big),
+  \]
+  where $z_{ij} := \frac{x_i + x_j}{2}$ and $R(z) := \dist(z, \partial Q_1) \in (0, \frac{1}{2}]$.
+  On $B(0, (1-\varepsilon) R_{ij})$ ($\varepsilon \in (0,1)$), both $x_i, x_j = z \pm \frac{1}{2}y$
+  stay inside $B(z, R(z)) \subset Q_1$ and maintain strict right-half-plane margin $\ge \varepsilon > 0$
+  from every $x_k$ ($k \neq i,j$). Repeating the even-phase gauge removal and radial Neumann Bessel
+  bound of Lemma~\ref{lem:dilated-gabriel}(ii) on $B(0, (1-\varepsilon) R_{ij})$ and letting
+  $\varepsilon \downarrow 0$ via monotone convergence gives
+  \[
+    \int_{\cV_{ij}^{Q_1}(2)} \big(|D_i^\alpha\Psi|^2 + |D_j^\alpha\Psi|^2\big)\, dX
+    \ge 2\mu(\alpha) \int_{\cV_{ij}^{Q_1}(2)} \frac{|\Psi|^2}{R_{ij}^2}\, dX
+    \ge 2\mu(\alpha) \int_{\cV_{ij}^{Q_1}(2)} \frac{|\Psi|^2}{4 R(z_{ij})^2}\, dX.
+  \]
+  Using the trivial degree bound $\deg_{\cV^{Q_1}(2)}(i; X) \le n - 1$ and summing over all
+  $m := \binom{n}{2}$ pairs yields $\lambda \ge \int_{Q_1^n} V(X) f(X)^2\, dX$, where
+  $V(X) := \sum_{i < j} v_{ij}(X)$ and
+  $v_{ij}(X) := \frac{\mu(\alpha)}{2(n-1) R(z_{ij})^2}\,\1_{\cV_{ij}^{Q_1}(2)}(X)$.
+
+  Simultaneously, by the diamagnetic inequality and the exact lowest nonzero Neumann eigenvalue
+  $\lambda_1^{\cN}(Q_1^n) = \pi^2$ of $-\Delta$ on $(0,1)^{2n}$, we have
+  $\lambda \ge \|\nabla f\|_{L^2(Q_1^n)}^2 \ge \pi^2\bigl(1 - (\int_{Q_1^n} f)^2\bigr)$. Taking
+  $\theta \in (0,1)$ times the Poincar\'e bound plus $(1-\theta)$ times the Gabriel--Bessel bound
+  and setting $W(X) := (1-\theta) V(X) = \sum_{i<j} w_{ij}(X)$ gives, for any $\lambda_0 \in (0, \theta\pi^2)$
+  with $A := \theta\pi^2 - \lambda_0 > 0$,
+  $\lambda - \lambda_0 \ge \int_{Q_1^n} (A + W(X)) f(X)^2\, dX - \theta\pi^2 (\int_{Q_1^n} f(X)\, dX)^2$.
+  By Cauchy--Schwarz, $(\int f)^2 \le (\int \frac{dX}{A + W})(\int (A + W) f^2)$, so $\lambda \ge \lambda_0$
+  whenever $\theta\pi^2 \int_{Q_1^n} \frac{dX}{A + W(X)} \le 1$. Writing
+  $\frac{1}{A+W} = \frac{1}{A}(1 - \phi_A(W))$ with $\phi_A(w) := \frac{w}{A + w}$, this condition
+  is equivalent to $\int_{Q_1^n} \phi_A(W(X))\, dX \ge \frac{\lambda_0}{\theta\pi^2}$. Since
+  $\phi_A$ is strictly concave on $[0,\infty)$, Jensen's inequality on $W = \frac{1}{m}\sum_{i<j} (m w_{ij})$
+  and permutation symmetry across the $m = \binom{n}{2}$ pairs (noting
+  $m w_{12}(X) = \frac{(1-\theta) n \mu(\alpha)}{4 R(z_{12})^2}\,\1_{\cV_{12}^{Q_1}(2)}(X)$) imply
+  $\int_{Q_1^n} \phi_A(W(X))\, dX \ge \int_{Q_1^n} \phi_A(m w_{12}(X))\, dX$.
+  To evaluate the right-hand side explicitly, change variables $(x_1, x_2) \mapsto (z, y)$ with
+  $z = \frac{x_1 + x_2}{2}$, $y = x_1 - x_2$ (unit Jacobian). For fixed $z \in Q_1$ with
+  $R = R(z) \in (0, \frac{1}{2}]$ and $|y| = r < 2R$, the disk $B(z, r/2) \subset Q_1$ has area
+  $\frac{\pi}{4} r^2$, so $(x_3,\dots,x_n)$ range independently over $Q_1 \setminus \overline{B}(z, r/2)$
+  of area $1 - \frac{\pi}{4} r^2$; integrating over $r \in (0, 2R)$ yields the exact fiber measure
+  $\int_0^{2R} (1 - \frac{\pi}{4} r^2)^{n-2} 2\pi r\, dr = \frac{4}{n - 1}(1 - (1 - \pi R^2)^{n-1})$.
+  Finally, the area of $\{z \in Q_1 : R(z) > R\}$ is $(1 - 2R)^2$ on $(0, \frac{1}{2})$, whose
+  negative derivative is $4(1 - 2R)$. Hence $\int_{Q_1^n} \phi_A(m w_{12}(X))\, dX$ equals precisely
+  the right-hand side of~\eqref{eq:wa-int-eq}. Moreover, the equivalent function
+  $G_{\mathrm{up}}(\lambda_0) := \theta\pi^2 \int_{Q_1^n} \frac{dX}{\theta\pi^2 - \lambda_0 + m w_{12}(X)}$
+  is visibly strictly increasing on $[0, \theta\pi^2)$, with $G_{\mathrm{up}}(0) < 1$ (since
+  $m w_{12} > 0$ on a positive-measure set) and $G_{\mathrm{up}}(\lambda_0) \to +\infty$ as
+  $\lambda_0 \uparrow \theta\pi^2$ (since $|Q_1^n \setminus \cV_{12}^{Q_1}(2)| \ge 1 - \frac{\pi}{6} > 0$).
+  Thus~\eqref{eq:wa-int-eq} has a unique root $\lambda_n(\alpha,\theta) \in (0, \theta\pi^2)$, and
+  $E^{\cN}_{0,\alpha}(n,1) \ge \lambda_n(\alpha,\theta)$ for all $\theta \in (0,1)$, proving
+  $E^{\cN}_{0,\alpha}(n,1) \ge E_n^{\mathrm{WA}}(\alpha)$ for $n = 2, 3, 4$.
+
+  \medskip\noindent\textbf{Step 2: Eight-line $2\times 2$ self-consistent induction for all $n \ge 5$.}
+  The bound $E^{\cN}_{0,\alpha}(m,1) \ge c_1(\alpha)(m-1)_+$ holds trivially for $m = 0,1$ and by
+  definition of $c_1(\alpha)$ for $m = 2,3,4$. Fix $n \ge 5$ and assume it holds for all $0 \le m < n$.
+  Partition $Q_1$ into $2 \times 2 = 4$ congruent open sub-squares $Q_1^{(1)},\dots,Q_1^{(4)}$ of
+  side $\frac{1}{2}$, and let $(\Psi_k)$ be normalized $\varepsilon_k$-minimizers ($\varepsilon_k \downarrow 0$)
+  of $E_n := E^{\cN}_{0,\alpha}(n,1)$, with all-in-one-box probability
+  $p_{\mathrm{all}}^{(k)} := \sum_{q=1}^4 \int_{(Q_1^{(q)})^n} |\Psi_k|^2 \, dX \to \bar{p} \in [0,1]$
+  along a subsequence. By sector-expectation Neumann bracketing and scaling
+  $E^{\cN}_{0,\alpha}(m, \frac{1}{2}) = 4 E^{\cN}_{0,\alpha}(m,1)$, every non-all-in-one sector
+  has all $n_q \le n - 1$ and contributes
+  $\ge 4 c_1(\alpha)\sum_{q=1}^4 (n_q - 1)_+ \ge 4 c_1(\alpha)(n - 4)$; passing to $k \to \infty$ gives
+  \begin{equation}
+    \label{eq:2x2-ind}
+    E_n \ge 4\bar{p}\, E_n + 4(1 - \bar{p})\, c_1(\alpha)(n - 4).
+  \end{equation}
+  First, $E_n > 0$: if $E_n = 0$, the diamagnetic + Neumann Poincar\'e inequality on $Q_1^n$ forces
+  $|\Psi_k| \to 1$ in $L^2(Q_1^n)$, hence $|\Psi_k|^2 \to 1$ in $L^1(Q_1^n)$ and
+  $\bar{p} = 4^{-(n-1)} < \frac{1}{4}$, making~\eqref{eq:2x2-ind} read
+  $0 \ge 4(1 - 4^{-(n-1)}) c_1(\alpha)(n - 4) > 0$, contradiction. Since $E_n > 0$, $c_1(\alpha) > 0$,
+  and $n \ge 5$,~\eqref{eq:2x2-ind} rules out $4\bar{p} \ge 1$ (even at $4\bar{p} = 1$, where
+  $1 - \bar{p} = \frac{3}{4} > 0$). Dividing by $1 - 4\bar{p} > 0$ gives
+  $E_n \ge \frac{1 - \bar{p}}{1 - 4\bar{p}}\, 4 c_1(\alpha)(n - 4) \ge 4 c_1(\alpha)(n - 4) \ge c_1(\alpha)(n - 1)$
+  for all $n \ge 5$.
+  Finally, partitioning $Q_1$ into $K \times K$ congruent open sub-squares of side $1/K$ with
+  $K := \lfloor \sqrt{m/2} \rfloor \ge 1$ ($m \ge 2$) and applying Neumann bracketing gives
+  $E^{\cN}_{0,\alpha}(m,1) \ge c_1(\alpha) K^2(m - K^2)$. Because
+  $K > \sqrt{m/2} - 1 \ge 0$, we have $0 \le \frac{m}{2} - K^2 < \sqrt{2m} - 1 < \sqrt{2m}$, so
+  \begin{equation}
+    \label{eq:quad-neumann-8}
+    E^{\cN}_{0,\alpha}(m, 1)
+    \ge c_1(\alpha)\left(\frac{m^2}{4} - \left(\frac{m}{2} - K^2\right)^2\right)
+    \ge \frac{c_1(\alpha)}{4}\,(m^2 - 8 m)
+    \ge \kappa_0\alpha\,(m^2 - 15 m)
+    \qquad \forall m \ge 0
+  \end{equation}
+  (trivial for $m \le 8$). Dividing~\eqref{eq:quad-neumann-8} by $m^2$ and letting $m \to \infty$
+  immediately yields $c(\alpha) \ge \frac{1}{4} c_1(\alpha)$, proving Theorem~\ref{thm:wa-exclusion}'s
+  exclusion and homogeneous bounds.
+
+  \medskip\noindent\textbf{Step 3: Rigorous uniform bounds over all $\alpha \in (0,1]$ and $\alpha \downarrow 0$ limit.}
+  To prove~\eqref{eq:kappa0-ex} analytically for \emph{every} real
+  $\alpha \in (0,1]$ (without relying on a finite grid), fix $n \in \{2,3,4\}$ and let
+  $\theta_n \in (\frac{1}{2}, 1)$ be the optimal parameter in~\eqref{eq:wa-int-eq} at $\alpha = 1$
+  (for exact Bessel: $\theta_2 = 0.6181$, $\theta_3 = 0.6732$, $\theta_4 = 0.7090$; for elementary
+  $\mu_{\mathrm{elem}}$: $\theta_2 = 0.5885$, $\theta_3 = 0.6462$, $\theta_4 = 0.6840$). Evaluate
+  \eqref{eq:wa-int-eq} at $\theta(\alpha) := \alpha\theta_n \in (0,1)$ and test
+  $\lambda_0 := \alpha \lambda_n(1, \theta_n)$: the left-hand side
+  $\frac{\lambda_0}{\theta(\alpha)\pi^2} = \frac{\lambda_n(1,\theta_n)}{\theta_n\pi^2}$ is
+  independent of $\alpha$, while inside the integrand $(1 - \theta_n)\mu(1)$ is replaced by
+  $g_n(\alpha) := (1 - \alpha\theta_n)\frac{\mu(\alpha)}{\alpha}$.
+  \begin{itemize}[leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
+    \item For $\mu = \mu_{\mathrm{elem}}$, the derivative
+    $\frac{d}{d\alpha}\bigl((1 - \alpha\theta_n)\frac{4(\alpha+1)}{\alpha+2}\bigr) = 4\frac{-\theta_n\alpha^2 - 4\theta_n\alpha + 1 - 2\theta_n}{(\alpha+2)^2}$
+    is strictly negative on $[0,1]$ whenever $\theta_n \ge \frac{1}{2}$, so $g_n(\alpha) \ge g_n(1)$
+    for all $\alpha \in (0,1]$, yielding $E_n^{\mathrm{WA,elem}}(\alpha) \ge \alpha E_n^{\mathrm{WA,elem}}(1)$
+    everywhere on $(0,1]$.
+    \item For exact Bessel $\mu = \mu_{\mathrm{Neu}}$, Lemma~\ref{lem:bessel-neu} gives
+    $\frac{\mu_{\mathrm{Neu}}(\alpha)}{\alpha} \ge \max\bigl(\frac{4(\alpha+1)}{\alpha+2},\; \alpha\mu_{\mathrm{Neu}}(1)\bigr)$,
+    with unique crossover $\alpha_c \approx 0.75104 \in (0,1)$. On $(0, \alpha_c]$,
+    $(1 - \alpha\theta_n)\frac{4(\alpha+1)}{\alpha+2}$ is decreasing; on $[\alpha_c, 1]$,
+    $(1 - \alpha\theta_n)\alpha\mu_{\mathrm{Neu}}(1)$ is concave in $\alpha$, so its minimum is
+    attained at an endpoint. Direct evaluation at $\alpha_c$ gives
+    $(1 - \alpha_c\theta_n)\alpha_c\mu_{\mathrm{Neu}}(1) > (1 - \theta_n)\mu_{\mathrm{Neu}}(1)$ for
+    all three $n \in \{2,3,4\}$ (margins $+0.069$, $+0.151$, $+0.204$). Hence
+    $g_n(\alpha) \ge g_n(1)$ for every $\alpha \in (0,1]$, proving
+    $E_n^{\mathrm{WA}}(\alpha) \ge \alpha E_n^{\mathrm{WA}}(1)$ uniformly on $(0,1]$.
+  \end{itemize}
+  Computing $E_n^{\mathrm{WA}}(1)/(n-1)$ at $n = 2,3,4$ (bottleneck at $n = 4$:
+  $E_4^{\mathrm{WA}}(1)/3 = 0.634610$, elementary $0.590047$) establishes~\eqref{eq:kappa0-ex}.
+  Finally, dividing~\eqref{eq:wa-int-eq} by $\alpha$ at fixed $\theta \in (0,1)$, sending
+  $\alpha \downarrow 0$ using $\mu(\alpha)/\alpha \to 2$ (noting $\theta\pi^2$ cancels identically),
+  and then letting $\theta \downarrow 0$ yields
+  \[
+    \liminf_{\alpha\downarrow 0} \frac{E_n^{\mathrm{WA}}(\alpha)}{\alpha}
+    \ge \int_0^{1/2} 4(1 - 2R)\,\frac{4}{n-1}\Big(1 - (1 - \pi R^2)^{n-1}\Big)\frac{n}{2 R^2}\, dR,
+  \]
+  which evaluates to $4\pi \approx 12.5664$ at $n = 2$ (recovering the exact two-body perturbation
+  slope $4\pi$ on $Q_1$), $17.6159$ at $n = 3$, and $22.1874$ at $n = 4$; dividing by $3$ and $4$
+  proves the dilute-statistics limit in Theorem~\ref{thm:wa-exclusion}.
+\end{proof}
+
+\subsection{Multiplicity-4 Besicovitch Covering, Exact \texorpdfstring{$9/8$}{9/8} Poincar\'e--\texorpdfstring{$L^1$}{L\textasciicircum 1} Sobolev, and Proof of Theorem~\ref{thm:lt-trap}}
+
+\begin{lemma}[Multiplicity-4 Besicovitch square covering and exact $\frac{9}{8}$ Poincar\'e--$L^1$ Sobolev inequality]
+  \label{lem:besicovitch-sobolev}
+  \mbox{}
+  \begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+    \item \emph{(Multiplicity-$4$ Besicovitch square covering.)} Let $\rho \in L^1(\R^2)$ be
+    nonnegative with $\int_{\R^2} \rho = N \ge 2$, fix $K \in (1, N)$, and let $A \subset \R^2$ be
+    compact. Denote $Q(x,r) := (x_1 - r/2, x_1 + r/2) \times (x_2 - r/2, x_2 + r/2)$ and
+    $r'(x) := \sup\{r > 0 : \int_{Q(x,r)} \rho \le K\}$. Then there exist finitely many open squares
+    $Q_1,\dots,Q_m$ covering $A$ such that $\int_{Q_k} \rho = K$ for every $k = 1,\dots,m$ and
+    $\sum_{k=1}^m \1_{Q_k}(z) \le 4$ for every $z \in \R^2$.
+    \item \emph{(Exact $\frac{9}{8}$ 2D Poincar\'e--$L^1$ Sobolev inequality.)} For every open
+    square $Q \subset \R^2$ and every $w \in W^{1,1}(Q)$ with $\int_Q w = 0$, and consequently for
+    any nonnegative $\rho$ with $\sqrt{\rho} \in H^1(Q)$ and $\int_Q \rho = K$,
+    \begin{equation}
+      \label{eq:poincare-l1}
+      \|w\|_{L^2(Q)}^2 \le \frac{9}{8}\,\|\nabla w\|_{L^1(Q)}^2,
+      \qquad
+      \int_Q \rho(x)^2\, dx \le \frac{K^2}{|Q|} + \frac{9}{2}\, K \int_Q |\nabla\sqrt{\rho}(x)|^2\, dx.
+    \end{equation}
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  (i) Because $\int_{\R^2}\rho = N > K$ and $r \mapsto \int_{Q(x,r)} \rho$ is continuous and
+  nondecreasing from $0$ to $N$, $r'(x) \in (0,\infty)$ obeys $\int_{Q(x,r'(x))} \rho = K$.
+  Moreover, $r'$ is upper semicontinuous (if $x_\ell \to x$ and $r'(x_\ell) \to r_*$, then
+  $Q(x, r_* - \varepsilon) \subset Q(x_\ell, r'(x_\ell))$ eventually, giving
+  $\int_{Q(x,r_*)} \rho \le K$ and $r'(x) \ge r_*$) and satisfies $r_{\min} := \inf_{x \in A} r'(x) > 0$
+  by compactness of $A$ and absolute continuity of the Lebesgue integral. Inductively define
+  $A_k := A \setminus \bigcup_{j < k} Q_j$ (compact); while $A_k \neq \varnothing$, pick
+  $x_k \in \arg\max_{x \in A_k} r'(x)$ and set $Q_k := Q(x_k, r'(x_k))$. For $j < k$, $x_k \notin Q_j$
+  and $r_j \ge r_k \ge r_{\min}$ force $\|x_k - x_j\|_\infty \ge r_{\min}/2$, so compactness of $A$
+  terminates the greedy selection in finitely many steps $m$. Now fix $z \in \R^2$ and partition
+  $\R^2$ into the four closed quadrants around $z$. If $z \in Q_i \cap Q_j$ with $i < j$ (so
+  $r_i \ge r_j$) and both centers $x_i, x_j$ lie in the same quadrant relative to $z$, then
+  $x_{i,\nu} - z_\nu$ and $x_{j,\nu} - z_\nu$ have the same sign and magnitudes strictly below
+  $r_i/2$ for $\nu = 1,2$, giving $|x_{j,\nu} - x_{i,\nu}| < r_i/2$ and hence $x_j \in Q_i$,
+  contradicting greedy selection. Thus at most one square per quadrant contains $z$, proving
+  $\sum_{k=1}^m \1_{Q_k}(z) \le 4$.
+
+  (ii) Both sides of~\eqref{eq:poincare-l1} are translation- and scale-invariant in 2D, so by
+  density we take $Q = Q_1 = (0,1)^2$ and $w \in C^1(\overline{Q_1})$ with $\int_{Q_1} w = 0$.
+  Put $\bar{w}_1(y) := \int_0^1 w(x,y)\, dx$, $f(y) := \int_0^1 |\partial_1 w(s,y)|\, ds$, and
+  $b(y) := |\bar{w}_1(y)|$. Then $|w(x,y)| \le |w(x,y) - \bar{w}_1(y)| + b(y) \le f(y) + b(y)$.
+  Since $\int_0^1 \bar{w}_1(y')\, dy' = 0$, Tonelli's theorem gives
+  \begin{align*}
+    \int_0^1 b(y)\, dy
+    &= \int_0^1 \left|\int_0^1 \big(\bar{w}_1(y) - \bar{w}_1(y')\big)\, dy'\right| dy \\
+    &\le \int_0^1 \left(\int_0^1 \1_{\{s \text{ between } y,y'\}}\, dy\, dy'\right) |\bar{w}_1'(s)|\, ds
+    = \int_0^1 2s(1 - s)\, |\bar{w}_1'(s)|\, ds
+    \le \frac{1}{2} B,
+  \end{align*}
+  where $B := \|\partial_2 w\|_{L^1(Q_1)}$ (using $2s(1-s) \le \frac{1}{2}$), while
+  $\int_0^1 f = \|\partial_1 w\|_{L^1(Q_1)} =: A$. Symmetrically, $|w(x,y)| \le g(x) + a(x)$ with
+  $\int_0^1 g = B$ and $\int_0^1 a \le \frac{1}{2} A$. Multiplying and integrating over $Q_1$ gives
+  \[
+    \int_{Q_1} w^2
+    \le \left(A + \frac{1}{2} B\right)\left(B + \frac{1}{2} A\right)
+    = \frac{9}{8}(A^2 + B^2) - \frac{5}{8}(A - B)^2
+    \le \frac{9}{8}(A^2 + B^2)
+    \le \frac{9}{8}\|\nabla w\|_{L^1(Q_1)}^2
+  \]
+  by Minkowski's integral inequality. Setting $w = \rho - K/|Q|$ and applying
+  $\|\nabla\rho\|_{L^1(Q)} = 2\int_Q \sqrt{\rho}|\nabla\sqrt{\rho}| \le 2\sqrt{K}\|\nabla\sqrt{\rho}\|_{L^2(Q)}$
+  yields $\int_Q \rho^2 = \frac{K^2}{|Q|} + \|w\|_2^2 \le \frac{K^2}{|Q|} + \frac{9}{2} K\int_Q |\nabla\sqrt{\rho}|^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lt-trap}]
+  Fix $N \ge 2$, $\alpha \in (0,1]$ ($\alpha = 0$ is trivial), and a normalized $\Psi \in \cC^{\cD}(\R^{2N})$
+  (extending to $\cQ_{0,\alpha}(\R^{2N})$ by closure). Fix $K \in (1, 2)$ (so $K \in (1, N)$ for all
+  $N \ge 2$) and any compact ball $A = \overline{B(0, R_0)} \subset \R^2$, and let $Q_1,\dots,Q_m$
+  be the multiplicity-$4$ Besicovitch squares from Lemma~\ref{lem:besicovitch-sobolev}(i) with
+  $\int_{Q_k} \rho_\Psi = K$. By the diamagnetic and Hoffmann-Ostenhof inequalities,
+  $\int_{Q_k} |\nabla\sqrt{\rho_\Psi}|^2\, dx \le T_\alpha^{Q_k}[\Psi] := \sum_{j=1}^N \int_{\R^{2N}} \1_{Q_k}(x_j) |D_j^\alpha\Psi|^2\, dX$,
+  and multiplicity $\le 4$ gives $\sum_{k=1}^m T_\alpha^{Q_k}[\Psi] \le 4 T_\alpha[\Psi]$ and
+  $\sum_{k=1}^m \int_{Q_k} |\nabla\sqrt{\rho_\Psi}|^2\, dx \le 4 T_\alpha[\Psi]$.
+
+  \medskip\noindent\textbf{Part (i): Route 1 (direct from the $\alpha^2$-Hardy Theorem~\ref{thm:full-hardy}(i)).}
+  On any square $Q_k$ of side $L_k$ and any configuration $X$ with $n_k := \#\{j : x_j \in Q_k\} \ge 2$,
+  every $x_j \in Q_k$ satisfies $\rho_j(X) \le \operatorname{diam}(Q_k) = \sqrt{2} L_k$, so the
+  pairwise-disjoint disks $B(x_j, \frac{1}{2}\rho_j(X))$ ($x_j \in Q_k$) lie inside
+  $Q_k + B(0, \frac{\sqrt{2}}{2} L_k)$ of area $(1 + 2\sqrt{2} + \frac{\pi}{2})|Q_k|$. Hence
+  $\sum_{x_j \in Q_k} \rho_j(X)^2 \le c_{\mathrm{pack}}^{-1}|Q_k|$, and Cauchy--Schwarz gives
+  \[
+    \sum_{x_j \in Q_k} \frac{1}{\rho_j(X)^2}
+    \ge \frac{n_k^2}{\sum_{x_j \in Q_k} \rho_j(X)^2}
+    \ge \frac{c_{\mathrm{pack}}}{|Q_k|}\, n_k^2\,\1_{\{n_k \ge 2\}}
+    \ge \frac{4 c_{\mathrm{pack}}}{|Q_k|}\,(n_k - 1)_+,
+  \]
+  since $n^2 \1_{\{n \ge 2\}} \ge 4(n-1)_+$ for all $n \in \Z_{\ge 0}$. Taking expectations and using
+  Jensen's inequality $\E_\Psi[(n_k - 1)_+] \ge (\E_\Psi[n_k] - 1)_+ = K - 1$, then summing over
+  $k = 1,\dots,m$ with multiplicity $\le 4$ and applying Theorem~\ref{thm:full-hardy}(i) gives
+  \[
+    \sum_{k=1}^m \frac{K - 1}{|Q_k|}
+    \le \frac{1}{4 c_{\mathrm{pack}}} \sum_{k=1}^m \E_\Psi\!\left[\sum_{x_j \in Q_k} \frac{1}{\rho_j(X)^2}\right]
+    \le \frac{4}{4 c_{\mathrm{pack}}}\, \E_\Psi\!\left[\sum_{j=1}^N \frac{1}{\rho_j(X)^2}\right]
+    \le \frac{1}{c_{\mathrm{pack}} C_{\mathrm{H},1}\alpha^2}\, T_\alpha[\Psi].
+  \]
+  Summing~\eqref{eq:poincare-l1} over $k = 1,\dots,m$ yields
+  \[
+    \int_A \rho_\Psi(x)^2\, dx
+    \le \sum_{k=1}^m \left(\frac{K^2}{|Q_k|} + \frac{9}{2} K \int_{Q_k} |\nabla\sqrt{\rho_\Psi}|^2\, dx\right)
+    \le 4\left(\frac{K^2}{4 c_{\mathrm{pack}} C_{\mathrm{H},1}\alpha^2(K - 1)} + \frac{9}{2} K\right) T_\alpha[\Psi].
+  \]
+  Letting $R_0 \to \infty$ via monotone convergence and optimizing $K \in (1,2)$ gives~\eqref{eq:lt-route1};
+  since $\alpha^2 \le 1$, $C_{\mathrm{LT}}^{(1)}(\alpha)/\alpha^2 \ge C_{\mathrm{LT}}^{(1)}(1) = 7.98629 \times 10^{-4}$
+  for all $\alpha \in (0,1]$.
+
+  \medskip\noindent\textbf{Part (ii): Route 2 (linear-in-$\alpha$ via Theorem~\ref{thm:wa-exclusion}).}
+  Fix $k \in \{1,\dots,m\}$ and decompose $\R^{2N}$ (up to null sets) by the subset
+  $S \subseteq \{1,\dots,N\}$ of particles inside $Q_k$ ($n_k = |S|$). For fixed external
+  coordinates $X_{S^c} \in (\R^2 \setminus \overline{Q_k})^{N - n_k}$, the external statistical
+  vector potential $A_{\mathrm{ext}}(x) := \sum_{\ell \notin S} A(x - x_\ell)$ is smooth and
+  curl-free on the convex (hence simply connected) open square $Q_k$, so there exists
+  $\varphi_{\mathrm{ext}} \in C^\infty(Q_k; \R)$ with $\nabla\varphi_{\mathrm{ext}} = A_{\mathrm{ext}}$
+  on $Q_k$. The symmetric unitary gauge transformation
+  $\widetilde{\Psi}(X_S) := \bigl(\prod_{j \in S} e^{i\alpha\varphi_{\mathrm{ext}}(x_j)}\bigr)\Psi(X_S, X_{S^c})$
+  removes $A_{\mathrm{ext}}$ identically and belongs to $\cQ^{\cN}_{0,\alpha}(n_k, Q_k)$, so
+  Theorem~\ref{thm:wa-exclusion} and scaling yield
+  \begin{align*}
+    \sum_{j \in S} \int_{Q_k^{n_k}} |D_j^\alpha\Psi(X_S, X_{S^c})|^2\, dX_S
+    &\ge E^{\cN}_{0,\alpha}(n_k, Q_k) \int_{Q_k^{n_k}} |\Psi(X_S, X_{S^c})|^2\, dX_S \\
+    &\ge \frac{c_1(\alpha)(n_k - 1)_+}{|Q_k|} \int_{Q_k^{n_k}} |\Psi(X_S, X_{S^c})|^2\, dX_S.
+  \end{align*}
+  Integrating over $X_{S^c}$, summing over $S$, and applying Jensen's inequality gives
+  $T_\alpha^{Q_k}[\Psi] \ge \frac{c_1(\alpha)(K - 1)}{|Q_k|}$. Summing~\eqref{eq:poincare-l1}
+  over $k = 1,\dots,m$ with multiplicity $\le 4$ yields
+  $\int_A \rho_\Psi(x)^2\, dx \le 4\bigl(\frac{K^2}{c_1(\alpha)(K - 1)} + \frac{9}{2} K\bigr) T_\alpha[\Psi]$.
+  Letting $R_0 \to \infty$ and optimizing $K \in (1,2)$ gives~\eqref{eq:lt-route2}. Since
+  $\alpha \le 1$ and $c_1(\alpha)/\alpha \ge c_1(1)$ analytically on $(0,1]$ (Step~3 of the proof
+  of Theorem~\ref{thm:wa-exclusion}), we obtain
+  $C_{\mathrm{LT}}(\alpha)/\alpha \ge C_{\mathrm{LT}}(1) = 0.0180637$ (elementary: $0.0173974$)
+  uniformly for all $\alpha \in (0,1]$, while as $\alpha \downarrow 0$ the optimal $K \to 2$ gives
+  $C_{\mathrm{LT}}(\alpha)/\alpha \to c_1(\alpha)/(16\alpha) \to 7.3958/16 = 0.4622$.
+
+  \medskip\noindent\textbf{Part (iii): Harmonically trapped anyons and sharp global regularity of $\sqrt{c(\alpha)}$.}
+  For any normalized $\Psi \in \cQ_{0,\alpha}(\R^{2N})$, Theorem~\ref{thm:lt-trap}(ii) gives
+  $\langle\Psi, H^{\mathrm{osc}}_{N,\alpha}\Psi\rangle \ge \int_{\R^2} (C_{\mathrm{LT}}(\alpha)\rho_\Psi(x)^2 + \omega^2|x|^2\rho_\Psi(x))\, dx$.
+  Completing the square with chemical potential $\mu > 0$ yields
+  \[
+    C_{\mathrm{LT}}\rho^2 + (\omega^2|x|^2 - \mu)\rho
+    \ge -\frac{(\mu - \omega^2|x|^2)_+^2}{4 C_{\mathrm{LT}}}
+    \implies
+    \langle\Psi, H^{\mathrm{osc}}_{N,\alpha}\Psi\rangle
+    \ge \mu N - \frac{1}{4 C_{\mathrm{LT}}}\int_{\R^2} (\mu - \omega^2|x|^2)_+^2\, dx
+    = \mu N - \frac{\pi \mu^3}{12 C_{\mathrm{LT}}\omega^2}.
+  \]
+  Maximizing at $\mu_* = 2\omega\sqrt{C_{\mathrm{LT}} N / \pi}$ produces
+  $E^{\mathrm{osc}}_{N,\alpha} \ge \frac{2}{3}\mu_* N = \frac{4}{3\sqrt{\pi}}\sqrt{C_{\mathrm{LT}}(\alpha)}\,\omega N^{3/2}$,
+  which at $C_{\mathrm{LT}}(\alpha) \ge 0.0180637\,\alpha$ gives
+  $\frac{4}{3\sqrt{\pi}}\sqrt{0.0180637} = 0.101104 > 0.1011$, proving~\eqref{eq:harmonic-trap-lb}
+  (and matching the exact 2D spinless fermion shell sum $\frac{4\sqrt{2}}{3}\omega N^{3/2}$ at
+  $C_{\mathrm{LT}} = 2\pi$).
+
+  For the asymptotic Thomas--Fermi local-density prefactor $\mathcal{A}(\alpha) = \frac{4}{3\sqrt{\pi}}\sqrt{c(\alpha)}$,
+  combining $c(\alpha) \ge \kappa_0\alpha$ ($\kappa_0 \ge 0.15865$) with Theorem~\ref{thm:global-holder}
+  already upgrades global regularity from $C^{0,1/6}(\R)$ to $C^{0,1/3}(\R)$ via the direct chiral
+  route (splitting $\bar{\gamma} < \delta^{2/3}$ vs.\ $\bar{\gamma} \ge \delta^{2/3}$), and
+  Theorem~\ref{thm:global-two-thirds}(iii) elevates this to the \emph{unimprovable global
+  $C^{0,1/2}(\R)$} and local $C^{0,2/3}_{\mathrm{loc}}(\R \setminus 2\Z)$ regularity.
+\end{proof}
+
+\subsection{Scale-Free Pair Bound and Zero-Log Layer-Cake Jastrow Exponent}
+
+Combining the linear local exclusion bound of Theorem~\ref{thm:wa-exclusion} with its quadratic
+companion~\eqref{eq:quad-neumann-8} yields a scale-free short-range pair count and a zero-logarithm
+layer-cake estimate for the truncated Jastrow exponent of Theorem~\ref{thm:chiral-intertwining}.
+
+\begin{proposition}[Scale-free pair bound and zero-log layer-cake Jastrow exponent]
+  \label{prop:layer-cake}
+  For every $n \ge 2$, $b > 0$, $\ell > 0$, $\beta \in (0, 1]$, and $\Psi \in \cQ^{\cD}_{0,\beta}(n, b)$,
+  \begin{align}
+    \frac{1}{\ell^2}\sum_{1 \le i < k \le n} \int_{Q_b^n} \1_{|x_i - x_k| < \ell}\,|\Psi(X)|^2\, dX
+    &\le \frac{4 C_{\mathrm{pair}}}{\beta}\, q_\beta[\Psi],
+    \label{eq:scale-free-pair}\\
+    \sum_{1 \le i < k \le n} \int_{Q_b^n} \left(\ln\frac{\ell}{|x_i - x_k|}\right)_+ |\Psi(X)|^2\, dX
+    &\le \frac{2 C_{\mathrm{pair}}}{\beta}\,\ell^2\, q_\beta[\Psi],
+    \label{eq:layer-cake-jastrow}
+  \end{align}
+  where $C_{\mathrm{pair}} := 4\max\bigl(\frac{1}{\kappa_0},\, \frac{C_0}{c_1(1)}\bigr)$
+  (giving $C_{\mathrm{pair}} = 94.546$ at $C_0 = 15$ as in~\cite{Helminen2026}, and sharpening to
+  $C_{\mathrm{pair}} = 50.425$ using $C_0 = 8$ from~\eqref{eq:quad-neumann-8}).
+\end{proposition}
+
+\begin{proof}
+  For every integer $m \ge 0$, combining $E^{\cN}_{0,\beta}(m, 1) \ge c_1(1)\beta(m - 1)_+$
+  (Theorem~\ref{thm:wa-exclusion}) and $E^{\cN}_{0,\beta}(m, 1) \ge \kappa_0\beta(m^2 - C_0 m)$
+  (\eqref{eq:quad-neumann-8}) gives $\binom{m}{2} \le C_0(m - 1) \le \frac{C_0}{c_1(1)\beta} E^{\cN}_{0,\beta}(m,1)$
+  when $2 \le m \le 2 C_0$, and $\binom{m}{2} < m^2 - C_0 m \le \frac{1}{\kappa_0\beta} E^{\cN}_{0,\beta}(m,1)$
+  when $m > 2 C_0$. By scaling $E^{\cN}_{0,\beta}(m, 2\ell) = (4\ell^2)^{-1} E^{\cN}_{0,\beta}(m, 1)$,
+  every $m \ge 0$ obeys $\ell^{-2}\binom{m}{2} \le (C_{\mathrm{pair}}/\beta) E^{\cN}_{0,\beta}(m, 2\ell)$.
+  Extend $\Psi$ by zero to $\R^{2n}$ and cover $\R^2$ by the four shifted grids $\cG^{(s)}_\ell$
+  ($s \in \{0,1\}^2$) of open squares of side $2\ell$; every pair with $|x_i - x_k| < \ell$ lies in
+  a single square of at least one grid. On each fixed grid $\cG^{(s)}_\ell$, decomposing $\R^{2n}$
+  into occupation sectors and removing the smooth external vector potential on each convex square
+  (as in the proof of Theorem~\ref{thm:lt-trap}(ii)) yields
+  $\ell^{-2}\sum_a \E_\Psi[\binom{n_a}{2}] \le (C_{\mathrm{pair}}/\beta) q_\beta[\Psi]$.
+  Summing over $s \in \{0,1\}^2$ proves~\eqref{eq:scale-free-pair}. Applying Tonelli's theorem to
+  $(\ln(\ell/|y|))_+ = \int_0^\ell \1_{|y| < r}\,\frac{dr}{r}$ gives
+  $\sum_{i<k}\int (\ln(\ell/|x_i - x_k|))_+ |\Psi|^2\, dX \le \int_0^\ell \frac{4 C_{\mathrm{pair}}}{\beta}\, r\, q_\beta[\Psi]\, dr = \frac{2 C_{\mathrm{pair}}}{\beta}\ell^2 q_\beta[\Psi]$,
+  proving~\eqref{eq:layer-cake-jastrow}.
+\end{proof}
+
+% ============================================================================
+\section{Numerical Verification, Table of Explicit Constants, and Lean Formalization}
+\label{sec:verification}
+
+Every algebraic identity, geometric inequality, PDE/Bessel eigenvalue estimate, Sobolev/HLS bound,
+chiral-intertwining step, and second-difference telescoping inequality across
+Sections~\ref{sec:obstruction}--\ref{sec:wa-lt} has been independently audited by two zero-warning
+verification scripts (run under \texttt{python3 -B -W error}) and their \texttt{pytest} regression
+suites ($6/6$ and $5/5$ passed, $1.3\,$s and $0.89\,$s respectively):\\[2pt]
+\centerline{\footnotesize\texttt{analysis/1960\_anyon\_zero\_exception\_lt\_and\_global\_holder.py}, \quad \texttt{tests/test\_1960\_anyon\_zero\_exception\_lt\_and\_global\_holder.py},}\\[1pt]
+\centerline{\footnotesize\texttt{analysis/1980\_anyon\_annular\_hardy\_and\_improved\_global\_holder.py}, \quad \texttt{tests/test\_1980\_anyon\_annular\_hardy\_and\_improved\_global\_holder.py}.}\vspace{2pt}
+Table~\ref{tab:explicit-constants} compiles the verified local-exclusion, homogeneous,
+Lieb--Thirring, and harmonic-trap constants across $\alpha \in (0,1]$.
+
+\begin{table}[t]
+\centering
+\caption{Explicit verified constants from Theorems~\ref{thm:wa-exclusion} and~\ref{thm:lt-trap}
+across $\alpha \in (0,1]$, compared against Lundholm--Seiringer's uniform bound
+$\kappa_0^{\mathrm{LS}} = 0.147/16 = 0.0091875$~\cite{LundholmSeiringer2018}. Parenthetical
+values use the elementary bound $\mu_{\mathrm{elem}}(\alpha) = \frac{4\alpha(\alpha+1)}{\alpha+2}$.}
+\label{tab:explicit-constants}
+\scriptsize
+\renewcommand{\arraystretch}{0.92}
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}rcccccccc@{}}
+\toprule
+$\alpha$ & $E_2^{\mathrm{WA}}/\alpha$ & $E_3^{\mathrm{WA}}/\alpha$ & $E_4^{\mathrm{WA}}/\alpha$ & $c_1(\alpha)/\alpha$ (elem.) & $\kappa_0(\alpha)$ & Gain vs.\ LS & $C_{\mathrm{LT}}(\alpha)/\alpha$ (elem.) & Trap TF coeff \\
+\midrule
+$\downarrow 0$ & $4\pi \approx 12.566$ & $17.616$ & $22.187$ & $7.3958$ ($7.3958$) & $\mathbf{1.8489}$ & $\mathbf{201.2\times}$ & $\mathbf{0.4622}$ ($0.4622$) & $0.5114\sqrt{\alpha}$ \\
+$0.0001$ & $11.017$ & $15.056$ & $18.550$ & $6.1834$ ($6.1832$) & $\mathbf{1.5458}$ & $\mathbf{168.3\times}$ & $\mathbf{0.3859}$ ($0.3859$) & $0.0047$ \\
+$0.0100$ & $7.355$ & $9.300$ & $10.721$ & $3.5737$ ($3.5667$) & $\mathbf{0.8934}$ & $\mathbf{97.2\times}$ & $\mathbf{0.2070}$ ($0.2066$) & $0.0342$ \\
+$0.1000$ & $4.592$ & $5.260$ & $5.599$ & $1.8664$ ($1.8387$) & $\mathbf{0.4666}$ & $\mathbf{50.8\times}$ & $\mathbf{0.0840}$ ($0.0831$) & $0.0690$ \\
+$0.2500$ & $3.525$ & $3.806$ & $3.877$ & $1.2923$ ($1.2533$) & $\mathbf{0.3231}$ & $\mathbf{35.2\times}$ & $\mathbf{0.0490}$ ($0.0481$) & $0.0833$ \\
+$0.5000$ & $2.772$ & $2.841$ & $2.791$ & $0.9302$ ($0.8854$) & $\mathbf{0.2326}$ & $\mathbf{25.3\times}$ & $\mathbf{0.0306}$ ($0.0297$) & $0.0930$ \\
+$2/3$    & $2.474$ & $2.479$ & $2.398$ & $0.7994$ ($0.7538$) & $\mathbf{0.1999}$ & $\mathbf{21.8\times}$ & $\mathbf{0.0247}$ ($0.0239$) & $0.0966$ \\
+$0.7500$ & $2.355$ & $2.338$ & $2.248$ & $0.7492$ ($0.7036$) & $\mathbf{0.1873}$ & $\mathbf{20.4\times}$ & $\mathbf{0.0226}$ ($0.0219$) & $0.0980$ \\
+$1.0000$ & $2.070$ & $2.010$ & $1.904$ & $\mathbf{0.6346}$ ($0.5900$) & $\mathbf{0.1587}$ & $\mathbf{17.3\times}$ & $\mathbf{0.0181}$ ($0.0174$) & $\mathbf{0.1011}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We summarize the nine independent audit modules across both verification suites:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+  \item \emph{Symbolic identities (\texttt{SymPy}, $10/10$ + $12/12$ exact zeros):}
+  Dilated Gabriel angle, parallelogram contraction, Bessel Neumann algebra, $2\times 2$ induction,
+  exact $\frac{9}{8}$ Poincar\'e--$L^1$ quadratic form, forward/reverse chiral intertwining, $g=2$
+  Pauli inner ODE for $u(s)=e^{\alpha s^2/2}$, $L^{2p}$ Gagliardo--Nirenberg balance, and 2D
+  harmonic Thomas--Fermi calibration at $C_{\mathrm{LT}}=2\pi$ ($10/10$ in the first suite),
+  together with annular divergence and log-polar conformal identities, exact $\frac{R^2}{4}(\ln\frac{L}{R}+1)$
+  integral, $\Delta(|z|^{-1}) = |z|^{-3}$, Lieb's $C_{\mathrm{Lieb}}(2,1) = 2\sqrt{\pi}$, exact
+  $\pi$-cancellation to integers $16$ and $32$, parallelogram and chiral current cancellations,
+  four-rung exponent balances, dyadic telescoping algebra, sharp $\sqrt{c}$ cancellation, and the
+  uniform-disk $\frac{\pi}{2} n$ / Stokes $\frac{\pi^3}{32} L^2$ integrals ($12/12$ in the second
+  suite), all simplify symbolically to $0$.
+  \item \emph{Adversarial 2D point clouds ($115$ clouds, Theorem~\ref{thm:full-hardy} \& Propositions~\ref{prop:conformal-breakdown}--\ref{prop:pentagon-sharpness}):}
+  Across centered $k$-gons ($k\in\{5,6,12,30\}$), perturbed centered pentagon, logarithmic spirals,
+  rays, nested equilateral triples, conformal triangular lattices, and $100$ random clouds, both
+  parts of Theorem~\ref{thm:full-hardy} recorded $0$ degree and $0$ ratio violations, with maximum
+  $r_j^{(2)}$-disk overlap $2\le 2$. On the conformal triangular lattice ($\delta=0.05$,
+  $n=43,109,199$), only $8,12,16$ edges survived in $\cV(2/\sqrt{3})$ with diverging ratio
+  $4.68\to 6.71\to 7.99$, versus flat $0.440\to 0.397\to 0.383$ at $\gamma=1.25$; the perturbed
+  pentagon attained $r/d = 1.0309 < 2/\sqrt{3}$ and $\deg_{\cV(2/\sqrt{3})}(0)=5$.
+  \item \emph{Weinstein--Aronszajn, Besicovitch-4, and Poincar\'e--$L^1$ checks:}
+  On $40$ grid points in $(0,1]$, $\mu_{\mathrm{Neu}}(\alpha)/\mu_{\mathrm{elem}}(\alpha)\ge 1.000000$;
+  $120{,}000$-sample Monte Carlo matched exact $n=2,3,4$ fiber volumes within $1.3\times 10^{-3}$;
+  six sharp-gradient test functions on $Q_1$ gave max $\|w\|_2^2/\|\nabla w\|_1^2 = 0.1998 \le \frac{9}{8}$;
+  greedy Besicovitch covering recorded max overlap $3 \le 4$.
+  \item \emph{Exact radial ODE audit of Theorem~\ref{thm:obstruction}:}
+  Frobenius/Bessel matching on $B(0,1)$ confirmed the $g=0$ peak
+  $(E_{0,\alpha}-E^{\mathrm{ext}}_{R,\alpha})\ln(1/R) = 2.510\to 2.199$ ($R=10^{-2}\to 10^{-6}$,
+  theory $2.066419$) and fixed-$\alpha$ slope $2\alpha$ ($0.9997$ at $\alpha=0.5$, $1.8000$ at
+  $\alpha=0.9$), while $g=2$ Pauli slopes matched $2+2\alpha$ ($m=0$, sign $-$) and $4-2\alpha$
+  ($m=-2$, sign $+$) within $0.005$ across $\alpha\in\{0.1,0.25,0.5,0.75,0.9\}$.
+  \item \emph{Direct 2-body and 3-body checks of Theorem~\ref{thm:chiral-intertwining}:}
+  Across six $(\beta,\alpha)$ pairs on exact 2-body Bessel states (including bosons $\beta=0$ and
+  $\alpha=2/3$), both forward ($L^+$) and reverse ($L^-$) truncated intertwining matched direct
+  integration to relative error $\le 4.00\times 10^{-15}$ with both variational bounds satisfied.
+  On smooth symmetric 3-body wavefunctions for $(\beta,\alpha)\in\{(0,\frac{1}{3}),(\frac{1}{2},\frac{2}{3}),(\frac{2}{3},1)\}$,
+  pointwise evaluation matched~\eqref{eq:intertwine-fwd}--\eqref{eq:intertwine-rev} to maximum
+  relative error $8.09\times 10^{-10}$.
+  \item \emph{Annular log-Hardy and disk mass-loss PDE eigenvalue audit (Theorem~\ref{thm:annular-hardy}):}
+  Finite-difference radial Sturm--Liouville solves across $L/R \in [2, 10^3]$ matched
+  $\frac{4}{\pi^2}(\ln(L/R))^2$ to relative error $1.29\times 10^{-6}$ ($9.8696\times$ tighter than
+  $4$), while disk mass-loss optimal constants stayed strictly below $\frac{R^2}{4}(\ln(L/R)+1)$
+  across $L/R \in [2, 10^4]$ (effective $c_1 \to 0.6315$).
+  \item \emph{Universal 2D Coulomb--Hardy audit across $248$ adversarial clouds and Lieb HLS (Theorem~\ref{thm:coulomb-hardy}):}
+  Across $248$ geometric clouds (hexagonal disks up to $n=475$, concentric rings, tight pairs,
+  spirals, chains, and random ensembles),~\eqref{eq:coulomb-nn}--\eqref{eq:coulomb-pairsum}
+  recorded $0$ violations everywhere (max NN scalar ratio $0.5870$ on the $n=475$ hexagonal disk,
+  max 2-NN ratio $0.1466$, max pair-sum ratio $0.1596$, max $|S_{\mathrm{near}}(j)| = 5 \le 6$),
+  and numerical quadrature on Lieb's 2D HLS optimizer $f(r) = (1 + r^2)^{-3/2}$ matched
+  $2\sqrt{\pi} = 3.544908$ to relative error $6.21\times 10^{-6}$.
+  \item \emph{Exact quantum sharpness checks (Propositions~\ref{prop:weapon1-wall} and~\ref{prop:structural-optimality}):}
+  On exact 2-body Bessel states across $\beta \in [0.005, 0.9]$, the parallelogram identity held
+  with Hellmann--Feynman error $\le 2.2\times 10^{-11}$ and $\beta\langle |A|^2 \rangle_\beta = 3.7181$
+  at $\beta = 0.005$ (theory $3.7104$); exact free-fermion mode sums up to $n = 16{,}000$ converged
+  to $(E^{\cD}_{0,1}(n,\sqrt{n})/n - 2\pi)\sqrt{n} = 9.4912$ (theory $\frac{16\sqrt{\pi}}{3} = 9.4531$);
+  hexagonal-disk vector sums approached $\frac{1}{n^2}\sum_j |A_j|^2 = 1.5639 \to \frac{\pi}{2} = 1.5708$;
+  and Monte Carlo on the Gaussian bosonic clump ($R = 0.05 r_0$) yielded
+  $\E[A_R(x_1 - x_2)\cdot A_R(x_1 - x_3)] = 0.29054$ (matching $\ln(4/3) = 0.28768$).
+  \item \emph{Zygmund dyadic telescoping audit (Lemma~\ref{lem:zygmund-telescoping} \& Theorem~\ref{thm:global-two-thirds}):}
+  Across all $11{,}325$ ordered pairs on a $151$-point grid in $[0,1]$, both the $C^{0,2/3}$ bound
+  \eqref{eq:global-two-thirds-main} (max ratio $0.1218 \le 1$) and the sharp $C^{0,1/2}$ square-root
+  bound~\eqref{eq:sqrt-sharp-half} recorded $0$ violations.
+\end{enumerate}
+
+\paragraph{Lean 4.36.0 / Mathlib formalization and verification scope.}
+Two standalone Lean~4.36.0 / Mathlib modules totaling $5{,}286$ lines and $87$ zero-\texttt{sorry}
+theorems and lemmas formally machine-check the algebraic, geometric, ODE, covering, Wirtinger,
+Frullani, Coulomb--Hardy combinatorial, box-balance, Zygmund telescoping, and sharpness steps
+across Sections~\ref{sec:obstruction}--\ref{sec:wa-lt} (taking standard analytic PDE and
+Hardy--Littlewood--Sobolev inputs---such as Lieb's sharp 2D HLS operator norm $2\sqrt{\pi}$ and
+Lundholm--Seiringer's linear bound $c(u) \le C_2\,\dist(u, 2\Z)$---as explicit hypotheses):
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt,topsep=2pt]
+  \item \texttt{PakPrimes/\allowbreak AnyonGlobalHolder1960.lean} ($1{,}594$ lines, $37$ theorems):
+  certifies the backbone of Sections~\ref{sec:obstruction}, \ref{sec:global-holder}
+  (Subsections~3.1--3.3), \ref{sec:full-hardy}, and~\ref{sec:wa-lt} (Theorems~\ref{thm:obstruction},
+  \ref{thm:chiral-intertwining}, \ref{thm:global-holder}, \ref{thm:full-hardy},
+  \ref{thm:wa-exclusion}, and~\ref{thm:lt-trap}, plus Proposition~\ref{prop:pure-sobolev}),
+  including
+  \texttt{chiral\_\allowbreak jastrow\_\allowbreak intertwining\_\allowbreak fwd}/\texttt{\_rev}
+  (exact two-sided $A_j^{<R}$ cancellation),
+  \texttt{pauli\_\allowbreak g2\_\allowbreak inner\_\allowbreak ode\_\allowbreak exact} (Mathlib
+  \texttt{deriv} proof for $u(s)=e^{\alpha s^2/2}$),
+  \texttt{g0\_\allowbreak flux\_\allowbreak smearing\_\allowbreak nogo\_\allowbreak peak},
+  \texttt{global\_\allowbreak holder\_\allowbreak one\_\allowbreak third\_\allowbreak balance}
+  ($C_A=1778 C_{\mathrm{occ}}$),
+  \texttt{global\_\allowbreak lp\_\allowbreak holder\_\allowbreak exponent},
+  \texttt{dilated\_\allowbreak gabriel\_\allowbreak angle\_\allowbreak bound},
+  \texttt{nn\_\allowbreak tree\_\allowbreak contraction\_\allowbreak parallelogram},
+  \texttt{disjoint\_\allowbreak nn\_\allowbreak disks\_\allowbreak concrete\_\allowbreak constants}
+  ($C_{\mathrm{H},1}\ge 0.02135$ at $\gamma=1.85$ and $\ge 0.02260$ at $\gamma=1.8929$),
+  \texttt{bessel\_\allowbreak neumann\_\allowbreak elem\_\allowbreak algebra},
+  \texttt{weinstein\_\allowbreak aronszajn\_\allowbreak cauchy\_\allowbreak schwarz},
+  \texttt{induction\_\allowbreak 2x2\_\allowbreak neumann\_\allowbreak step} ($2\times 2$ induction),
+  \texttt{besicovitch\_\allowbreak overlap\_\allowbreak card\_\allowbreak le\_\allowbreak four}
+  (full \texttt{Finset.card $\le 4$} injection),
+  \texttt{poincare\_\allowbreak l1\_\allowbreak sobolev\_\allowbreak nine\_\allowbreak eighths},
+  and
+  \texttt{harmonic\_\allowbreak tf\_\allowbreak energy\_\allowbreak and\_\allowbreak global\_\allowbreak one\_\allowbreak third\_\allowbreak lda},
+  with explicit non-vacuity witnesses.
+  \item \texttt{PakPrimes/\allowbreak AnyonGlobalHolderTwoThirds1980.lean} ($3{,}692$ lines, $50$
+  theorems and lemmas, $43$ public): certifies the backbone of Subsection~3.4,
+  Section~\ref{sec:two-thirds}, and Proposition~\ref{prop:layer-cake}
+  (Theorems~\ref{thm:global-two-thirds}, \ref{thm:coulomb-hardy}, \ref{thm:annular-hardy},
+  Corollary~\ref{cor:rung3-half}, Lemma~\ref{lem:zygmund-telescoping}, and
+  Propositions~\ref{prop:weapon1-wall}, \ref{prop:structural-optimality}, \ref{prop:layer-cake}),
+  including
+  \texttt{parallelogram\_\allowbreak many\_\allowbreak body\_\allowbreak sum\_\allowbreak exact}
+  (pointwise second-difference cancellation),
+  \texttt{disk\_\allowbreak mass\_\allowbreak loss\_\allowbreak integral\_\allowbreak exact}
+  (exact $\frac{R^2}{4}(\ln\frac{L}{R}+1)$ radial integral),
+  \texttt{wirtinger\_\allowbreak mixed\_\allowbreak dirichlet\_\allowbreak neumann\_\allowbreak sharp}
+  (full $C^1$ Picone-identity proof of the sharp $\frac{4}{\pi^2}$ constant),
+  \texttt{frullani\_\allowbreak boson\_\allowbreak clump\_\allowbreak constant} (exact
+  $\ln(4/3)$ bosonic-clump wall), disjoint-disk and multiplicity-$\le 2$ 2D Coulomb--Hardy
+  combinatorics including the exact $6$-sector regular-hexagon bound
+  \texttt{s\_\allowbreak near\_\allowbreak card\_\allowbreak le\_\allowbreak six} and exact integer
+  $\pi$-cancellations ($16$, $24$, $64$), optimal box-size balances, the general dyadic telescoping
+  theorem
+  \texttt{one\_\allowbreak sided\_\allowbreak zygmund\_\allowbreak dyadic\_\allowbreak telescoping},
+  global $C^{0,2/3}(\R)$ regularity, optimal global $C^{0,1/2}(\R)$ regularity
+  \texttt{lda\_\allowbreak prefactor\_\allowbreak global\_\allowbreak holder\_\allowbreak half} and
+  sharpness no-go
+  \texttt{lda\_\allowbreak prefactor\_\allowbreak half\_\allowbreak sharp}, structural optimality
+  witnesses
+  \texttt{stokes\_\allowbreak uniform\_\allowbreak field\_\allowbreak obstruction},
+  \texttt{free\_\allowbreak fermion\_\allowbreak weyl\_\allowbreak perimeter\_\allowbreak coeff},
+  and \texttt{ims\_\allowbreak corridor\_\allowbreak tradeoff}, the end-to-end master theorem
+  \texttt{anyon\_\allowbreak global\_\allowbreak holder\_\allowbreak two\_\allowbreak thirds\_\allowbreak end\_\allowbreak to\_\allowbreak end},
+  and explicit non-vacuity witnesses.
+\end{enumerate}
+Both modules build under \texttt{lake build} with zero errors and zero warnings, pass independent
+\texttt{leanchecker} kernel replay and \texttt{lean-forge audit} (\texttt{[CLEAN]}, $0$ issues),
+and depend exclusively on the standard axioms \texttt{[propext, Classical.choice, Quot.sound]}
+(verified across all $37$ declarations in the first module and all $43$ public declarations in the
+second).
+
+\begin{thebibliography}{99}
+\footnotesize
+\setlength{\itemsep}{0.5pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{AFS2026}
+A.~Ataei, S.~Fournais, and J.~P.~Solovej,
+\emph{Existence and continuity of the thermodynamic limit for anyons},
+\href{https://arxiv.org/abs/2612.39050}{arXiv:2612.39050v1} [math-ph] (2026).
+
+\bibitem{Helminen2026}
+J.~Helminen,
+\emph{Sharp Weyl boundary rates, power-law hard-core removal, and explicit local H\"older
+regularity for two-dimensional Abelian anyons},
+companion preprint, \texttt{hexagon:2612.07709} (v2, December 2026).
+
+\bibitem{LarsonLundholm2018}
+S.~Larson and D.~Lundholm,
+\emph{Exclusion bounds for extended anyons},
+Arch.\ Ration.\ Mech.\ Anal.\ \textbf{227} (2018), 309--365.
+
+\bibitem{LeinaasMyrheim1977}
+J.~M.~Leinaas and J.~Myrheim,
+\emph{On the theory of identical particles},
+Nuovo Cimento B \textbf{37} (1977), 1--23.
+
+\bibitem{Lieb1983}
+E.~H.~Lieb,
+\emph{Sharp constants in the Hardy--Littlewood--Sobolev and related inequalities},
+Ann.\ of Math.\ (2) \textbf{118} (1983), 349--374.
+
+\bibitem{LiebYngvason2001}
+E.~H.~Lieb and J.~Yngvason,
+\emph{The ground state energy of a dilute two-dimensional Bose gas},
+J.\ Stat.\ Phys.\ \textbf{103} (2001), 509--526.
+
+\bibitem{LundholmSeiringer2018}
+D.~Lundholm and R.~Seiringer,
+\emph{Fermionic behavior of ideal anyons},
+Lett.\ Math.\ Phys.\ \textbf{108} (2018), 2523--2541.
+
+\bibitem{LundholmSolovej2013a}
+D.~Lundholm and J.~P.~Solovej,
+\emph{Hardy and Lieb--Thirring inequalities for anyons},
+Comm.\ Math.\ Phys.\ \textbf{322} (2013), 883--908.
+
+\bibitem{LundholmSolovej2013b}
+D.~Lundholm and J.~P.~Solovej,
+\emph{Local exclusion principle for identical particles obeying intermediate and fractional statistics},
+Phys.\ Rev.\ A \textbf{88} (2013), 062106.
+
+\bibitem{LundholmSolovej2014}
+D.~Lundholm and J.~P.~Solovej,
+\emph{Local exclusion and Lieb--Thirring inequalities for intermediate and fractional statistics},
+Ann.\ Henri Poincar\'e \textbf{15} (2014), 1061--1107.
+
+\bibitem{Watson1944}
+G.~N.~Watson,
+\emph{A Treatise on the Theory of Bessel Functions}, 2nd ed.,
+Cambridge University Press, Cambridge, 1944.
+
+\bibitem{Wilczek1982}
+F.~Wilczek,
+\emph{Quantum mechanics of fractional-spin particles},
+Phys.\ Rev.\ Lett.\ \textbf{49} (1982), 957--959.
+
+\end{thebibliography}
+
+\end{document}
